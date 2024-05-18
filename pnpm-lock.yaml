@@ -17,6 +17,9 @@ devDependencies:
   '@unocss/reset':
     specifier: ^0.60.2
     version: 0.60.2
+  '@unocss/svelte-scoped':
+    specifier: ^0.60.2
+    version: 0.60.2
   prettier:
     specifier: ^3.1.1
     version: 3.2.5
@@ -1038,6 +1041,15 @@ packages:
 
   /@unocss/scope@0.60.2:
     resolution: {integrity: sha512-pdwNZzQBb6rllgCwirPPrydDZH2XL0DI8/W7iM1RKYiNeDYjoDAWdVD46CrRmxadiHesrhdIwDL6rQz7Q7bl0w==}
+    dev: true
+
+  /@unocss/svelte-scoped@0.60.2:
+    resolution: {integrity: sha512-6deas8Os0gVKXePqS/PSRIU0rDbPZ1s1cRsxMsHNLwIaHE55I9hLAu2UZ8WxpvMhgafwBRhjv/Wa2z83XUUvdg==}
+    dependencies:
+      '@unocss/config': 0.60.2
+      '@unocss/reset': 0.60.2
+      css-tree: 2.3.1
+      magic-string: 0.30.10
     dev: true
 
   /@unocss/transformer-attributify-jsx-babel@0.60.2:
