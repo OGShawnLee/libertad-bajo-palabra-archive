@@ -1,0 +1,12 @@
+<header class="fixed inset-x-0 z-10 h-16 bg-white/80 backdrop-filter backdrop-blur-sm border-b-2 border-neutral-200">
+  <div class="max-w-5xl h-full mx-auto flex items-center">
+    <div class="w-full flex items-center justify-between">
+      <a class="text-3xl font-bold" href="/">
+        LBP
+      </a>
+      <a href="/dashboard/news/create">
+        Nueva Noticia
+      </a>
+    </div>
+  </div>
+</header>

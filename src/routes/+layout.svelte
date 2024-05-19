@@ -1,0 +1,35 @@
+<script>
+  import "uno.css";
+  import "@unocss/reset/tailwind-compat.css";
+  import { Header } from "$lib/layout";
+</script>
+
+<Header />
+
+<div class="min-h-100vh flex flex-col gap-12">
+  <div class="max-w-5xl mx-auto mt-24 mb-12">
+    <slot />
+  </div>
+</div>
+
+<style>
+  :global(html) {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Cool Scrollbar */
+
+	:global(::-webkit-scrollbar) {
+		width: 0.65rem;
+		/* min-width: 0.5rem; */
+		@apply bg-white;
+	}
+
+	:global(::-webkit-scrollbar-thumb) {
+		@apply bg-neutral-300;
+	}
+
+	:global(::-webkit-scrollbar-thumb:hover) {
+		@apply bg-datetime-color;
+	}
+</style>

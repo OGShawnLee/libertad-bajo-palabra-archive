@@ -1,2 +1,22 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://kit.svelte.dev">kit.svelte.dev</a> to read the documentation</p>
+<script>
+  export let data;
+</script>
+
+<svelte:head>
+  <title> Libertad Bajo Palabra </title>
+</svelte:head>  
+
+<section>
+  <h2> Noticias </h2>
+  <ul class="grid gap-12">
+    {#each data.collection as { id, title, content, created_at }}
+      <li>
+        <section {id}>
+          <h3 class="mb-1.76 text-2xl font-semibold"> {title} </h3>
+          <time class="block mb-4.5"> {created_at} </time>
+          <p class="whitespace-pre-wrap"> {content} </p>
+        </section>
+      </li>
+    {/each}
+  </ul>
+</section>
