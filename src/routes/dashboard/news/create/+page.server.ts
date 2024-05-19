@@ -1,25 +1,35 @@
 import db from '$lib/db';
 import { fail, redirect } from '@sveltejs/kit';
+import { newsSchema } from '$lib/valibot'
+import { superValidate as useSuperValidate } from 'sveltekit-superforms'
+import { valibot } from 'sveltekit-superforms/adapters'
+
+export async function load() {
+  return { 
+    form: await useSuperValidate(valibot(newsSchema))
+  };
+}
 
 export const actions = {
   async default(event) {
-    const form = await event.request.formData();
-    const title = form.get("title") as string;
-    const content = form.get("content") as string;
-
-    if (title.trim().length == 0 || content.trim().length == 0) {
-      return fail(400);
+    const result = await useSuperValidate(event, valibot(newsSchema));
+    
+    if (result.valid == false) {
+      return fail(400, { form: result.data });
     }
 
-    const { error } = await db.from("news").insert([{ title, content }]);
+    const { error } = await db.from("news").insert([{ 
+      content: result.data.content, 
+      title: result.data.title,
+    }]);
 
     if (error) {
       return {
         status: 500,
         body: { error: error.message }
       };
-    }
-
+    } 
+    
     return redirect(303, "/");
   }
 };

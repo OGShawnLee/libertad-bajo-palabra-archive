@@ -1,26 +1,42 @@
 <script>
 	import { Heading, TextArea } from '$lib/components';
+	import { superForm as useSuperForm } from 'sveltekit-superforms';
+	import { valibotClient } from 'sveltekit-superforms/adapters';
+	import { Field } from 'formsnap';
+	import { newsSchema } from '$lib/valibot';
+
+	export let data;
+
+	const form = useSuperForm(data.form, {
+		validators: valibotClient(newsSchema)
+	});
+
+	const { form: input, enhance } = form;
 </script>
 
 <div class="min-w-5xl">
 	<Heading title="Nueva Noticia" />
-	<form class="flex flex-col gap-14" method="POST">
-		<div class="grid gap-12">
+	<form class="flex flex-col gap-14" method="POST" use:enhance>
+		<Field {form} name="title" let:constraints>
 			<TextArea
-				id="title"
 				label="Titulo"
-				minlength={40}
-				maxlength={480}
-				placeholder="¿Cuál es el titulo de la noticia?"
+				placeholder="¿Cuál es el título de la noticia?"
+				minlength={32}
+				maxlength={512}
+				{constraints}
+				bind:value={$input.title}
 			/>
+		</Field>
+		<Field {form} name="content" let:constraints>
 			<TextArea
-				id="content"
 				label="Contenido"
-				minlength={10}
-				maxlength={4098}
-				placeholder="¿Cuál es el contenido de la noticia?"
+				placeholder="¿Qué quieres contar en la noticia?"
+				minlength={256}
+				maxlength={4096}
+				{constraints}
+				bind:value={$input.content}
 			/>
-		</div>
+		</Field>
 		<button type="submit" class="w-fit px-12 h-12 bg-black text-white font-medium rounded-md">
 			Crear Noticia
 		</button>

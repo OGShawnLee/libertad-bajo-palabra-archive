@@ -1,14 +1,16 @@
 <script lang="ts">
-	import CharCount from "./CharCount.svelte";
-	import { handleExpandableArea } from "$lib";
+	import CharCount from './CharCount.svelte';
+	import type { InputConstraint } from 'sveltekit-superforms';
+	import { Control, FieldErrors, Label } from 'formsnap';
+	import { handleExpandableArea } from '$lib';
 
-	export let id: string;
-	export let name = id;
-	export let label = id;
-	export let placeholder = id;
-	export let minlength: number;
+	export let constraints: InputConstraint | undefined;
+	export let label: string;
 	export let maxlength: number;
-	
+	export let minlength: number;
+	export let placeholder: string;
+	export let value: string;
+
 	let charCount = 0;
 
 	function handleInput(this: HTMLTextAreaElement) {
@@ -18,15 +20,21 @@
 </script>
 
 <div class="flex flex-col gap-3">
-	<div class="flex justify-between">
-		<label for={id} class="capitalize text-2xl font-semibold">{label}</label>
-		<CharCount {maxlength} {minlength} {charCount} />
-	</div>
-	<textarea
-		{id} {name} {placeholder} {minlength} {maxlength}
-		on:input={handleInput}
-		cols="10"
-		rows="1"
-		class="p-2 mt-1 border border-light-500 rounded-sm"
-	/>
+	<Control let:attrs>
+		<div class="flex justify-between">
+			<Label class="capitalize text-2xl font-semibold">{label}</Label>
+			<CharCount {maxlength} {minlength} {charCount} />
+		</div>
+		<textarea
+			{...attrs}
+			{...constraints}
+			{placeholder}
+			cols="10"
+			rows="1"
+			bind:value
+			on:input={handleInput}
+			class="p-2 mt-1 border border-light-500 rounded-sm"
+		/>
+	</Control>
+	<FieldErrors class="text-sm text-zinc-600" />
 </div>
