@@ -26,11 +26,11 @@ devDependencies:
     specifier: ^3.0.0
     version: 3.1.0(svelte@4.2.17)(vite@5.2.11)
   '@unocss/reset':
-    specifier: ^0.60.2
-    version: 0.60.2
+    specifier: ^0.58
+    version: 0.58.9
   '@unocss/svelte-scoped':
-    specifier: ^0.60.2
-    version: 0.60.2
+    specifier: ^0.58
+    version: 0.58.9
   formsnap:
     specifier: ^1.0.0
     version: 1.0.0(svelte@4.2.17)(sveltekit-superforms@2.13.1)
@@ -1203,20 +1203,8 @@ packages:
       unconfig: 0.3.13
     dev: true
 
-  /@unocss/config@0.60.2:
-    resolution: {integrity: sha512-EEgivE1xEnamAsYMcmjUmLJjOa9dBdV2zygT/blSFyX6rMfA4OuRlZ8hgfeWrHImZGiTXUU0jV2EaRmK9jEImQ==}
-    engines: {node: '>=14'}
-    dependencies:
-      '@unocss/core': 0.60.2
-      unconfig: 0.3.13
-    dev: true
-
   /@unocss/core@0.58.9:
     resolution: {integrity: sha512-wYpPIPPsOIbIoMIDuH8ihehJk5pAZmyFKXIYO/Kro98GEOFhz6lJoLsy6/PZuitlgp2/TSlubUuWGjHWvp5osw==}
-    dev: true
-
-  /@unocss/core@0.60.2:
-    resolution: {integrity: sha512-9i+eAJAqvy9bv0vrQxUU7VtR+wO6Vfk6dqrPHKRV/vlbwRT18v/C++dQ2L6PLM1CKxgNTeld0iTlpo8J3xZlxQ==}
     dev: true
 
   /@unocss/extractor-arbitrary-variants@0.58.9:
@@ -1314,10 +1302,6 @@ packages:
     resolution: {integrity: sha512-nA2pg3tnwlquq+FDOHyKwZvs20A6iBsKPU7Yjb48JrNnzoaXqE+O9oN6782IG2yKVW4AcnsAnAnM4cxXhGzy1w==}
     dev: true
 
-  /@unocss/reset@0.60.2:
-    resolution: {integrity: sha512-kM0DYAcbmzpAyHefa/W+cifBTScWeZGsNpKagMQ6vci6OlTUiDB1GcmhQZ6dC0Ks59GtPmRbzZLaK1MgG6ayrA==}
-    dev: true
-
   /@unocss/rule-utils@0.58.9:
     resolution: {integrity: sha512-45bDa+elmlFLthhJmKr2ltKMAB0yoXnDMQ6Zp5j3OiRB7dDMBkwYRPvHLvIe+34Ey7tDt/kvvDPtWMpPl2quUQ==}
     engines: {node: '>=14'}
@@ -1330,11 +1314,11 @@ packages:
     resolution: {integrity: sha512-BIwcpx0R3bE0rYa9JVDJTk0GX32EBvnbvufBpNkWfC5tb7g+B7nMkVq9ichanksYCCxrIQQo0mrIz5PNzu9sGA==}
     dev: true
 
-  /@unocss/svelte-scoped@0.60.2:
-    resolution: {integrity: sha512-6deas8Os0gVKXePqS/PSRIU0rDbPZ1s1cRsxMsHNLwIaHE55I9hLAu2UZ8WxpvMhgafwBRhjv/Wa2z83XUUvdg==}
+  /@unocss/svelte-scoped@0.58.9:
+    resolution: {integrity: sha512-PKuc6kG1bo4tQDGNiw6eCWQLKk+vGzBhVidZaON2RWrK2X1i1VpeGg/BsbJWd/C5S64+nkyQ1RxdAxGK7bmDCw==}
     dependencies:
-      '@unocss/config': 0.60.2
-      '@unocss/reset': 0.60.2
+      '@unocss/config': 0.58.9
+      '@unocss/reset': 0.58.9
       css-tree: 2.3.1
       magic-string: 0.30.10
     dev: true
