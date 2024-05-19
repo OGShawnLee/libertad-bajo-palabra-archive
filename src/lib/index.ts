@@ -21,16 +21,16 @@ function getPercentage(amount: number, max: number) {
 
 export function getCharCountColour(charCount: number, min: number, max: number) {
   // chararacter count hasn't reached the minimum
-  if (isAround(charCount, 0, min)) return "text-gray-400";
+  if (isAround(charCount, 0, min)) return "text-neutral-800";
 
   const percentage = getPercentage(charCount, max);
   
   // character count is between the minimum and 50% 
-  if (isAround(percentage, 0, 50)) return "text-lime-400";
+  if (isAround(percentage, 0, 75)) return "text-green-800";
 
   // character count is between 50% and 80%
-  if (isAround(percentage, 50, 80)) return "text-orange-400";
+  if (isAround(percentage, 75, 95)) return "text-orange-800";
 
   // character count has reached the maximum
-  return "text-rose-400";
+  return "text-red-800";
 }
