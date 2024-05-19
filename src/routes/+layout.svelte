@@ -20,16 +20,16 @@
   /* Cool Scrollbar */
 
 	:global(::-webkit-scrollbar) {
-		width: 0.65rem;
+		width: 0.75rem;
 		/* min-width: 0.5rem; */
-		@apply bg-white;
+		@apply bg-neutral-200;
 	}
 
 	:global(::-webkit-scrollbar-thumb) {
-		@apply bg-neutral-300;
+		@apply bg-neutral-400;
 	}
 
 	:global(::-webkit-scrollbar-thumb:hover) {
-		@apply bg-datetime-color;
+		@apply bg-neutral-500;
 	}
 </style>
