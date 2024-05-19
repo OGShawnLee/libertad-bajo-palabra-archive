@@ -14,9 +14,9 @@
 	const { form: input, enhance } = form;
 </script>
 
-<div class="min-w-5xl">
+<div>
 	<Heading title="Nueva Noticia" />
-	<form class="flex flex-col gap-14" method="POST" use:enhance>
+	<form class="flex flex-col gap-9" method="POST" use:enhance>
 		<Field {form} name="title" let:constraints>
 			<TextArea
 				label="Titulo"

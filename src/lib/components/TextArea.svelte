@@ -33,8 +33,8 @@
 			rows="1"
 			bind:value
 			on:input={handleInput}
-			class="p-2 mt-1 border border-light-500 rounded-sm"
+			class="p-2 mt-1 border-1 border-neutral-200 rounded-md"
 		/>
 	</Control>
-	<FieldErrors class="text-sm text-zinc-600" />
+	<FieldErrors class="text-sm text-neutral-600" />
 </div>
