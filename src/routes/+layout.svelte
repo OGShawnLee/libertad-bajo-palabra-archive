@@ -14,7 +14,7 @@
 
 <style>
   :global(html) {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Merryweather', serif;
   }
 
   /* Cool Scrollbar */

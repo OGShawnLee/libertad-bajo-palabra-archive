@@ -14,8 +14,12 @@
 	const { form: input, enhance } = form;
 </script>
 
+<svelte:head>
+	<title> Libertad Bajo Palabra - Creando Nueva Noticia </title>
+</svelte:head>
+
 <div>
-	<Heading title="Nueva Noticia" />
+	<Heading title="Creando Nueva Noticia" />
 	<form class="flex flex-col gap-9" method="POST" use:enhance>
 		<Field {form} name="title" let:constraints>
 			<TextArea
@@ -37,7 +41,7 @@
 				bind:value={$input.content}
 			/>
 		</Field>
-		<button type="submit" class="w-fit px-12 h-12 bg-black text-white font-medium rounded-md">
+		<button type="submit" class="w-fit px-12 h-12 bg-black font-medium text-white font-inter rounded-md">
 			Crear Noticia
 		</button>
 	</form>
