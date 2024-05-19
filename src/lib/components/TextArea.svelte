@@ -15,7 +15,7 @@
 
 	function handleInput(this: HTMLTextAreaElement) {
 		handleExpandableArea(this);
-		charCount = this.value.length;
+		charCount = this.value.trim().length;
 	}
 </script>
 
