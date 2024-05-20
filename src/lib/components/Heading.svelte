@@ -2,7 +2,7 @@
   export let title = "";
 </script>
 
-<header class="relative h-16 mb-12 flex items-center">
+<header class="relative h-16 mb-6 flex items-center">
   <h1 class="text-3xl font-inter font-semibold">
     <slot> {title} </slot>
   </h1>

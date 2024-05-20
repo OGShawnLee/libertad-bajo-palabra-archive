@@ -4,9 +4,14 @@
       <a class="text-2xl font-bold font-merry" href="/">
         Libertad Bajo Palabra
       </a>
-      <a class="font-inter" href="/dashboard/news/create">
-        Nueva Noticia
-      </a>
+      <div class="flex items-center gap-9">
+        <a class="font-inter" href="/dashboard/news/create">
+          Nueva Noticia
+        </a>
+        <a class="font-inter" href="/auth/sign-in">
+          Iniciar Sesión
+        </a>
+      </div>
     </div>
   </div>
 </header>

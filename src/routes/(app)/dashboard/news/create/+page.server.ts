@@ -18,10 +18,10 @@ export const actions = {
       return fail(400, { form: result.data });
     }
 
-    const { error } = await db.from("news").insert([{ 
+    const { data, error } = await db.from("news").insert([{ 
       content: result.data.content, 
       title: result.data.title,
-    }]);
+    }]).select("id").single();
 
     if (error) {
       return {
@@ -30,6 +30,6 @@ export const actions = {
       };
     } 
     
-    return redirect(303, "/");
+    return redirect(303, "/news/" + data.id );
   }
 };
