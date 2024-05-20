@@ -21,6 +21,7 @@
 		"@unocss/svelte-scoped": "^0.58",
 		"formsnap": "^1.0.0",
 		"lucide-svelte": "^0.378.0",
+		"malachite-ui": "^0.10.1",
 		"prettier": "^3.1.1",
 		"prettier-plugin-svelte": "^3.1.2",
 		"svelte": "^4.2.7",

@@ -40,6 +40,9 @@ devDependencies:
   lucide-svelte:
     specifier: ^0.378.0
     version: 0.378.0(svelte@4.2.17)
+  malachite-ui:
+    specifier: ^0.10.1
+    version: 0.10.1(svelte@4.2.17)
   prettier:
     specifier: ^3.1.1
     version: 3.2.5
@@ -2186,6 +2189,14 @@ packages:
     engines: {node: '>=8'}
     dependencies:
       semver: 6.3.1
+    dev: true
+
+  /malachite-ui@0.10.1(svelte@4.2.17):
+    resolution: {integrity: sha512-ciceMiJC3g34aBxkASel9TngHlq+Je7xnubdemZjnnWy4viefbZNgvETdtovCC980Cm8/Vz/631z8jRLh3bXuQ==}
+    peerDependencies:
+      svelte: ^3.0.0
+    dependencies:
+      svelte: 4.2.17
     dev: true
 
   /mdn-data@2.0.30:
