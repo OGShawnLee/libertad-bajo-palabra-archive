@@ -30,22 +30,24 @@
 
 <div class="flex flex-col gap-3 font-inter">
 	<Control let:attrs>
-		<div class="flex justify-between">
-			<Label class="capitalize {small ? 'text-lg' : 'text-2xl'} font-semibold">{label}</Label>
-			<CharCount {maxlength} {minlength} {charCount} />
-		</div>
-		<div class={$$slots.default ? "h-12 flex stretch gap-3 justify-between" : "contents"}>
-			<input
-				{type}
-				{...attrs}
-				{...constraints}
-				{placeholder}
-				on:input={handleInput}
-				bind:this={input}
-				class="h-12 w-full px-3 bg-light-500 rounded-md font-medium placeholder-neutral-600 shadow-md"
-			/>
-			<slot {setInputType} {type} />
+		<div class="grid gap-1.75">
+			<div class="flex justify-between">
+				<Label class="capitalize {small ? 'text-normal' : 'text-2xl'} font-semibold">{label}</Label>
+				<CharCount {maxlength} {minlength} {charCount} />
+			</div>
+			<div class={$$slots.default ? 'h-12 flex stretch gap-3 justify-between' : 'contents'}>
+				<input
+					{type}
+					{...attrs}
+					{...constraints}
+					{placeholder}
+					on:input={handleInput}
+					bind:this={input}
+					class="h-12 w-full px-3 bg-light-500 rounded-md font-medium placeholder-neutral-600 shadow-md"
+				/>
+				<slot {setInputType} {type} />
+			</div>
 		</div>
 	</Control>
-	<FieldErrors class="text-sm text-neutral-600" />
+	<FieldErrors class="text-xs text-red-700 font-medium" />
 </div>

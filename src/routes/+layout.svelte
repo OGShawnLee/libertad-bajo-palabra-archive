@@ -1,9 +1,18 @@
 <script>
   import "virtual:uno.css";
   import "@unocss/reset/tailwind-compat.css";
+	import { Toaster } from '$lib/layout';
+	import { client, user } from "$lib/state"
+	
+	export let data;
+
+	$: user.set(data.user);
+	$: client.set(data.client);
 </script>
 
 <slot />
+
+<Toaster />
 
 <style>
   :global(html) {
