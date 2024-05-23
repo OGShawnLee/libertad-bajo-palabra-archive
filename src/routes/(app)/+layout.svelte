@@ -5,7 +5,7 @@
 <Header />
 
 <div class="min-h-100vh">
-  <div class="flex flex-col max-w-5xl mx-auto mt-24 mb-12">
+  <div class="flex flex-col md:max-w-4xl xl:max-w-5xl mx-auto mt-24 mb-12">
     <slot />
   </div>
 </div>
