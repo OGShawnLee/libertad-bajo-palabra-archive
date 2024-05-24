@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { SiteSearchInput } from '$lib/layout';
-	import { Dialog, DialogContent } from 'malachite-ui';
-	import { FilePlus, Search, UserCircle } from 'lucide-svelte';
-	import { user } from '$lib/state';
+	import { SiteSearchInput } from "$lib/layout";
+	import { Dialog, DialogContent } from "malachite-ui";
+	import { FilePlus, Search, UserCircle } from "lucide-svelte";
+	import { user } from "$lib/state";
 
 	let open = false;
 </script>

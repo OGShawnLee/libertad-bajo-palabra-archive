@@ -1,8 +1,8 @@
 <script lang="ts">
-	import CharCount from './CharCount.svelte';
-	import type { InputConstraint } from 'sveltekit-superforms';
-	import { Control, FieldErrors, Label } from 'formsnap';
-	import { handleExpandableArea } from '$lib';
+	import CharCount from "./CharCount.svelte";
+	import type { InputConstraint } from "sveltekit-superforms";
+	import { Control, FieldErrors, Label } from "formsnap";
+	import { handleExpandableArea } from "$lib";
 
 	export let constraints: InputConstraint | undefined;
 	export let label: string;

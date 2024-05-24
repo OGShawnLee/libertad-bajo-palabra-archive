@@ -1,5 +1,5 @@
 export function load(event) {
-  return {
-    session: event.locals.session
-  };
+	return {
+		session: event.locals.session
+	};
 }

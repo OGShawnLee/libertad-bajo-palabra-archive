@@ -1,9 +1,9 @@
 <script>
-  import "virtual:uno.css";
-  import "@unocss/reset/tailwind-compat.css";
-	import { Toaster } from '$lib/layout';
-	import { client, user } from "$lib/state"
-	
+	import "virtual:uno.css";
+	import "@unocss/reset/tailwind-compat.css";
+	import { Toaster } from "$lib/layout";
+	import { client, user } from "$lib/state";
+
 	export let data;
 
 	$: user.set(data.user);
@@ -15,11 +15,11 @@
 <Toaster />
 
 <style>
-  :global(html) {
-    font-family: 'Merryweather', serif;
-  }
+	:global(html) {
+		font-family: "Merryweather", serif;
+	}
 
-  /* Cool Scrollbar */
+	/* Cool Scrollbar */
 
 	:global(::-webkit-scrollbar) {
 		width: 0.75rem;

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getCharCountColour } from '$lib';
+	import { getCharCountColour } from "$lib";
 
 	export let maxlength: number;
 	export let minlength: number;

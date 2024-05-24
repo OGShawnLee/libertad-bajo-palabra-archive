@@ -1,5 +1,5 @@
-import db from '$lib/db';
-import { error } from '@sveltejs/kit';
+import db from "$lib/db";
+import { error } from "@sveltejs/kit";
 
 export async function load(event) {
 	const term = event.url.searchParams.get("term") ?? "";

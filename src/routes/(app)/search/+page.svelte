@@ -1,7 +1,7 @@
 <script>
-	import { Heading } from '$lib/components';
-	import { SiteSearchInput } from '$lib/layout';
-	import { Search } from 'lucide-svelte';
+	import { Heading } from "$lib/components";
+	import { SiteSearchInput } from "$lib/layout";
+	import { Search } from "lucide-svelte";
 
 	export let data;
 </script>

@@ -1,23 +1,24 @@
-import type { EmailOtpType } from '@supabase/supabase-js';
-import { redirect } from '@sveltejs/kit';
+import type { EmailOtpType } from "@supabase/supabase-js";
+import { redirect } from "@sveltejs/kit";
 
 export async function GET(event) {
-  const tokenHash = event.url.searchParams.get('token-hash');
-  const type = event.url.searchParams.get('type') as EmailOtpType | null;
+	const tokenHash = event.url.searchParams.get("token-hash");
+	const type = event.url.searchParams.get("type") as EmailOtpType | null;
 
-  if (!tokenHash || !type) {
-    return redirect(303, "/auth/error");
-  }
+	if (!tokenHash || !type) {
+		return redirect(303, "/auth/error");
+	}
 
-  const { error } = await event.locals.db.auth.verifyOtp({
-    type, token_hash: tokenHash
-  });
+	const { error } = await event.locals.db.auth.verifyOtp({
+		type,
+		token_hash: tokenHash
+	});
 
-  if (error) {
-    return redirect(303, "/auth/error");
-  }
+	if (error) {
+		return redirect(303, "/auth/error");
+	}
 
-  return redirect(303, "/");
+	return redirect(303, "/");
 }
 
 // export const GET: RequestHandler = async ({ url, locals: { db } }) => {

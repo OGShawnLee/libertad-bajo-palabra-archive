@@ -1,11 +1,11 @@
 <script lang="ts">
-	import AuthPage from '../AuthPage.svelte';
-	import { Input, Password } from '$lib/components';
-	import { Field } from 'formsnap';
-	import { toast } from '$lib/layout';
-	import { superForm as useSuperForm } from 'sveltekit-superforms';
-	import { valibotClient } from 'sveltekit-superforms/adapters';
-	import { userSchema } from '$lib/valibot';
+	import AuthPage from "../AuthPage.svelte";
+	import { Input, Password } from "$lib/components";
+	import { Field } from "formsnap";
+	import { toast } from "$lib/layout";
+	import { superForm as useSuperForm } from "sveltekit-superforms";
+	import { valibotClient } from "sveltekit-superforms/adapters";
+	import { userSchema } from "$lib/valibot";
 
 	export let data;
 
@@ -14,17 +14,17 @@
 		onResult(event) {
 			if (event.result.type !== "success") return;
 			toast.push({
-				type: 'warning',
+				type: "warning",
 				title: "Cuenta Creada",
-				message: "Verifique su correo electronico antes de iniciar sesión.",
+				message: "Verifique su correo electronico antes de iniciar sesión."
 			});
 		},
 		onError() {
 			toast.push({
-				type: 'error',
+				type: "error",
 				title: "Cuenta no Creada",
 				message: "No se ha podido crear su cuenta, intente más tarde."
-			});			
+			});
 		}
 	});
 
@@ -73,4 +73,3 @@
 		<AuthFormFooter variant="sign-up" />
 	</form>
 </AuthPage>
-

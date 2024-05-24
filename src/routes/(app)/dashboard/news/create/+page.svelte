@@ -1,9 +1,9 @@
 <script>
-	import { Heading, TextArea } from '$lib/components';
-	import { superForm as useSuperForm } from 'sveltekit-superforms';
-	import { valibotClient } from 'sveltekit-superforms/adapters';
-	import { Field } from 'formsnap';
-	import { newsSchema } from '$lib/valibot';
+	import { Heading, TextArea } from "$lib/components";
+	import { superForm as useSuperForm } from "sveltekit-superforms";
+	import { valibotClient } from "sveltekit-superforms/adapters";
+	import { Field } from "formsnap";
+	import { newsSchema } from "$lib/valibot";
 
 	export let data;
 
@@ -15,7 +15,7 @@
 </script>
 
 <svelte:head>
-	<title> Libertad Bajo Palabra - Creando Nueva Noticia </title>
+	<title>Libertad Bajo Palabra - Creando Nueva Noticia</title>
 </svelte:head>
 
 <div>
@@ -41,7 +41,10 @@
 				bind:value={$input.content}
 			/>
 		</Field>
-		<button type="submit" class="w-fit px-12 h-12 bg-black font-medium text-white font-inter rounded-md">
+		<button
+			type="submit"
+			class="w-fit px-12 h-12 bg-black font-medium text-white font-inter rounded-md"
+		>
 			Crear Noticia
 		</button>
 	</form>

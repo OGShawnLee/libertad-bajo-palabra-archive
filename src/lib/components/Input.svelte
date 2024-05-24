@@ -1,15 +1,15 @@
 <script lang="ts">
-	import CharCount from './CharCount.svelte';
-	import type { InputConstraint } from 'sveltekit-superforms';
-	import { Control, FieldErrors, Label } from 'formsnap';
+	import CharCount from "./CharCount.svelte";
+	import type { InputConstraint } from "sveltekit-superforms";
+	import { Control, FieldErrors, Label } from "formsnap";
 
 	export let constraints: InputConstraint | undefined = undefined;
 	export let label: string;
 	export let maxlength: number;
 	export let minlength: number;
 	export let placeholder: string;
-	export let value = '';
-	export let type = 'text';
+	export let value = "";
+	export let type = "text";
 	export let small = false;
 
 	let input: HTMLInputElement | undefined;
@@ -35,7 +35,7 @@
 				<Label class="capitalize {small ? 'text-normal' : 'text-2xl'} font-semibold">{label}</Label>
 				<CharCount {maxlength} {minlength} {charCount} />
 			</div>
-			<div class={$$slots.default ? 'h-12 flex stretch gap-3 justify-between' : 'contents'}>
+			<div class={$$slots.default ? "h-12 flex stretch gap-3 justify-between" : "contents"}>
 				<input
 					{type}
 					{...attrs}

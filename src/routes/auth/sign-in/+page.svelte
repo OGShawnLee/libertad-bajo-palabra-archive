@@ -1,11 +1,11 @@
 <script lang="ts">
-	import AuthPage from '../AuthPage.svelte';
-	import { Input, Password } from '$lib/components';
-	import { Field } from 'formsnap';
-	import { toast } from '$lib/layout';
-	import { superForm as useSuperForm } from 'sveltekit-superforms';
-	import { valibotClient } from 'sveltekit-superforms/adapters';
-	import { loginSchema } from '$lib/valibot';
+	import AuthPage from "../AuthPage.svelte";
+	import { Input, Password } from "$lib/components";
+	import { Field } from "formsnap";
+	import { toast } from "$lib/layout";
+	import { superForm as useSuperForm } from "sveltekit-superforms";
+	import { valibotClient } from "sveltekit-superforms/adapters";
+	import { loginSchema } from "$lib/valibot";
 
 	export let data;
 
@@ -23,7 +23,7 @@
 			}
 
 			toast.push({
-				type: 'error',
+				type: "error",
 				title: title,
 				message: event.result.error.message
 			});
