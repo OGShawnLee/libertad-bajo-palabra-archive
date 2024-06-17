@@ -7,6 +7,6 @@
 
 <style>
   :global(body) {
-    @apply text-zinc-300 bg-zinc-950;
+    @apply text-neutral-900 font-roboto;
   }
 </style>

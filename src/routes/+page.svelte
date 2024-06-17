@@ -13,10 +13,10 @@
       {@const date = new Date(article.xata.createdAt)}
       <article>
         <header class="mb-4.5">
-          <h2 class="text-white text-3xl font-bold">
+          <h2 class="text-black text-3xl font-bold">
             {article.title}
           </h2>
-          <time class="text-zinc-400 text-sm font-medium" datetime={date.toISOString()}>
+          <time class="text-neutral-400 text-sm font-medium" datetime={date.toISOString()}>
             {formatter.format(date)}
           </time>
         </header>
