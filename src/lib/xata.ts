@@ -27,6 +27,21 @@ const tables = [
       },
     ],
   },
+  {
+    name: "draft",
+    columns: [
+      { name: "title", type: "text", notNull: true, defaultValue: "" },
+      { name: "content", type: "text", notNull: true, defaultValue: "" },
+      { name: "image", type: "file", file: { defaultPublicAccess: true } },
+      { name: "image_source", type: "string", defaultValue: "WEB" },
+      {
+        name: "image_description",
+        type: "text",
+        notNull: true,
+        defaultValue: "",
+      },
+    ],
+  },
 ] as const;
 
 export type SchemaTables = typeof tables;
@@ -35,8 +50,12 @@ export type InferredTypes = SchemaInference<SchemaTables>;
 export type Article = InferredTypes["article"];
 export type ArticleRecord = Article & XataRecord;
 
+export type Draft = InferredTypes["draft"];
+export type DraftRecord = Draft & XataRecord;
+
 export type DatabaseSchema = {
   article: ArticleRecord;
+  draft: DraftRecord;
 };
 
 const DatabaseClient = buildClient();
