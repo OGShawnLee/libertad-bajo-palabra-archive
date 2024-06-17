@@ -6,6 +6,10 @@
   });
 </script>
 
+<svelte:head>
+  <title>Libertad Bajo Palabra</title>
+</svelte:head>
+
 <main class="px-4 sm:max-w-xl sm:px-0 md:max-w-2xl lg:max-w-4xl mx-auto py-24 font-roboto">
   <h1>Noticias</h1>
   <div class="grid gap-9">
