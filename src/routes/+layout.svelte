@@ -7,6 +7,6 @@
 
 <style>
   :global(body) {
-    @apply text-neutral-900 font-roboto;
+    @apply text-neutral-950 font-roboto;
   }
 </style>
