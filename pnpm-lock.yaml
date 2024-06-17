@@ -36,6 +36,9 @@ importers:
       lucide-svelte:
         specifier: ^0.395.0
         version: 0.395.0(svelte@4.2.18)
+      malachite-ui:
+        specifier: ^0.10.1
+        version: 0.10.1(svelte@4.2.18)
       prettier:
         specifier: ^3.1.1
         version: 3.3.2
@@ -1032,6 +1035,11 @@ packages:
 
   magic-string@0.30.10:
     resolution: {integrity: sha512-iIRwTIf0QKV3UAnYK4PU8uiEc4SRh5jX0mwpIwETPpHdhVM4f53RSwS/vXvN1JhGX+Cs7B8qIq3d6AH49O5fAQ==}
+
+  malachite-ui@0.10.1:
+    resolution: {integrity: sha512-ciceMiJC3g34aBxkASel9TngHlq+Je7xnubdemZjnnWy4viefbZNgvETdtovCC980Cm8/Vz/631z8jRLh3bXuQ==}
+    peerDependencies:
+      svelte: ^3.0.0
 
   mdn-data@2.0.30:
     resolution: {integrity: sha512-GaqWWShW4kv/G9IEucWScBx9G1/vsFZZJUO+tD26M8J8z3Kw5RDQjaoZe03YAClgeS/SWPOcb4nkFBTEi5DUEA==}
@@ -2514,6 +2522,10 @@ snapshots:
   magic-string@0.30.10:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.4.15
+
+  malachite-ui@0.10.1(svelte@4.2.18):
+    dependencies:
+      svelte: 4.2.18
 
   mdn-data@2.0.30: {}
 
