@@ -1,2 +1,28 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://kit.svelte.dev">kit.svelte.dev</a> to read the documentation</p>
+<script>
+  export let data;
+
+  const formatter = new Intl.DateTimeFormat("es-ES", {
+    dateStyle: "long",
+  });
+</script>
+
+<main class="max-w-sm sm:max-w-xl md:max-w-2xl lg:max-w-4xl mx-auto mt-12 font-roboto">
+  <h1>Noticias</h1>
+  <div class="grid gap-9">
+    {#each data.articles as article (article.id)}
+      {@const date = new Date(article.xata.createdAt)}
+      <article>
+        <header class="mb-4.5">
+          <h2 class="text-white text-3xl font-bold">
+            {article.title}
+          </h2>
+          <time class="text-zinc-400 text-sm font-medium" datetime={date.toISOString()}>
+            {formatter.format(date)}
+          </time>
+        </header>
+        <img src={article.image?.url} alt="">
+        <p class="font-lora whitespace-pre-wrap">{article.content}</p>
+      </article>
+    {/each}
+  </div>
+</main>
