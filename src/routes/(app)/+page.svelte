@@ -23,7 +23,7 @@
             </a>
           </h2>
           <time class="text-neutral-400 text-sm font-medium" datetime={date.toISOString()}>
-            {formatter.format(date)}
+            Publicado el {formatter.format(date)}
           </time>
         </header>
         <img src={article.image?.url} alt="">

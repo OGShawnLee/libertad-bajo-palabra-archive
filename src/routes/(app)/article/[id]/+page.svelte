@@ -16,8 +16,8 @@
     <h1 class="text-black text-4xl font-bold">
       {data.article.title}
     </h1>
-    <time class="text-neutral-400 font-medium" datetime={date.toISOString()}>
-      {formatter.format(date)}
+    <time class="text-neutral-400" datetime={date.toISOString()}>
+      Publicado el {formatter.format(date)}
     </time>
   </header>
   <img src={data.article.image?.url} alt="">
