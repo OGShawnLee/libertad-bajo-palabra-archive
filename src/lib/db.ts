@@ -1,12 +1,13 @@
-import { XataClient } from "$lib/xata"
+import { XataClient } from '$lib/xata';
+import { XATA_API_KEY, XATA_BRANCH } from '$env/static/private';
 
 let instance: XataClient | undefined = undefined;
 
 export function getXataClient() {
-  if (instance) return instance;
-  instance = new XataClient({
-    apiKey: import.meta.env.VITE_XATA_API_KEY,
-    branch: import.meta.env.VITE_XATA_BRANCH,
-  });
-  return instance;
-};
+	if (instance) return instance;
+	instance = new XataClient({
+		apiKey: XATA_API_KEY,
+		branch: XATA_BRANCH
+	});
+	return instance;
+}
