@@ -6,7 +6,7 @@
   });
 </script>
 
-<main class="max-w-sm sm:max-w-xl md:max-w-2xl lg:max-w-4xl mx-auto mt-12 font-roboto">
+<main class="px-4 sm:max-w-xl sm:px-0 md:max-w-2xl lg:max-w-4xl mx-auto py-24 font-roboto">
   <h1>Noticias</h1>
   <div class="grid gap-9">
     {#each data.articles as article (article.id)}
