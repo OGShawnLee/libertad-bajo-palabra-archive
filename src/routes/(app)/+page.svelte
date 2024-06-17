@@ -18,7 +18,9 @@
       <article>
         <header class="mb-4.5">
           <h2 class="text-black text-3xl font-bold">
-            {article.title}
+            <a href="/article/{article.id}">
+              {article.title}
+            </a>
           </h2>
           <time class="text-neutral-400 text-sm font-medium" datetime={date.toISOString()}>
             {formatter.format(date)}
