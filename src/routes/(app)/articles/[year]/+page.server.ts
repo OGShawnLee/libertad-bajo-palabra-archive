@@ -6,8 +6,8 @@ import { lte, gte } from '@xata.io/client';
 export async function load(event) {
 	const client = getXataClient();
 	const result = await useAwait(() => {
-    const max = new Date(event.params.year + '-12-31T01:23:59Z');
-    const min = new Date(event.params.year +'-01-01T01:00:00Z');
+    const max = new Date(event.params.year + '-12-31T23:59:59Z');
+    const min = new Date(event.params.year +'-01-01T00:00:00Z');
 		return client.db.article
 			.select(['*'])
 			.filter({
