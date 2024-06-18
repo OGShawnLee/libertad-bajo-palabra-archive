@@ -23,6 +23,9 @@ importers:
       '@unocss/reset':
         specifier: ^0.61.0
         version: 0.61.0
+      '@unocss/svelte-scoped':
+        specifier: ^0.61.0
+        version: 0.61.0
       edgedb:
         specifier: ^1.5.7
         version: 1.5.7
@@ -591,6 +594,9 @@ packages:
 
   '@unocss/scope@0.61.0':
     resolution: {integrity: sha512-uDk84LX2meZHskSvy0Mad7jgF0Be6el16F9DKYYvxlUxlzu/mCj6PQpQrXi8uZ2+O3akneHFqAbO6ewYShKdQA==}
+
+  '@unocss/svelte-scoped@0.61.0':
+    resolution: {integrity: sha512-dEX8ThJcgBozC4nmIhDD0iuKmHETcz6fDcwG/LhVuDYnpIz4W2goJhNSwlPkXYGwKtXREMe05gFLXzT+7hdKnQ==}
 
   '@unocss/transformer-attributify-jsx-babel@0.61.0':
     resolution: {integrity: sha512-D9z28MQM4w8oowMZRiz7kxEVlor1/XUfaVBTujAS6Ks7Ly+0/91LuOLSHU9uC7vcKmMRI0Q2+Ww2hsVNf2z7ww==}
@@ -1880,6 +1886,13 @@ snapshots:
       magic-string: 0.30.10
 
   '@unocss/scope@0.61.0': {}
+
+  '@unocss/svelte-scoped@0.61.0':
+    dependencies:
+      '@unocss/config': 0.61.0
+      '@unocss/reset': 0.61.0
+      css-tree: 2.3.1
+      magic-string: 0.30.10
 
   '@unocss/transformer-attributify-jsx-babel@0.61.0':
     dependencies:
