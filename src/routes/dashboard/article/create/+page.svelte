@@ -1,10 +1,10 @@
 <script>
 	import { ArticleSchema } from '$lib/schema';
 	import { TextArea } from '$lib/components';
-	import { CirclePlus, X } from 'lucide-svelte';
+	import { X } from 'lucide-svelte';
 	import { superForm as useSuperForm } from 'sveltekit-superforms';
 	import { valibot } from 'sveltekit-superforms/adapters';
-	import { Control, Field, FieldErrors, Label } from 'formsnap';
+	import { Field } from 'formsnap';
 
 	export let data;
 
@@ -60,73 +60,7 @@
 				<button class="w-full button button--rectangle button--side button--text" type="submit">
 					Guardar como borrador
 				</button>
-				<!-- <button
-					class="w-full px-8 py-3 bg-blue-100 outline-none border-2 border-transparent rounded-md uppercase text-sm tracking-widest font-semibold text-blue-600 focus:border-blue-300 focus:bg-blue-100"
-					type="submit"
-					formaction="?/publish"
-				>
-					Continuar
-				</button> -->
-				<!-- <button
-					class="w-full px-8 py-3 bg-neutral-100 outline-none border-2 border-transparent rounded-md uppercase text-sm tracking-widest font-semibold text-neutral-600 focus:border-neutral-300 focus:bg-neutral-100"
-					type="submit"
-					formaction="?/draft"
-				>
-					Guardar como borrador
-				</button> -->
 			</footer>
 		</form>
 	</main>
 </div>
-
-<!-- <div class="min-h-screen grid place-content-center bg-black font-roboto">
-	<main class="min-w-3xl text-white">
-		<header class="h-24 px-8 flex items-center justify-between border-b-2 border-dark-900">
-			<h1 class="uppercase font-roboto font-semibold text-2xl tracking-wide">Creando nueva noticia</h1>
-		</header>
-		<form class="p-6" method="post" use:enhance>
-			<div class="grid gap-4.5">
-				<div>
-					<Field {form} name="title" let:constraints>
-						<Control let:attrs>
-							<Label class="text-sm font-roboto">Titulo</Label>
-							<textarea
-								{...constraints}
-								{...attrs}
-                cols={10}
-                rows={1}
-								placeholder="¿Cuál sera el titulo de la noticia?"
-								bind:value={$input.title}
-								class="px-3 py-1.75 w-full bg-dark-800 text-white border-2 border-dark-900"
-							/>
-							<FieldErrors />
-						</Control>
-					</Field>
-				</div>
-				<div>
-					<Field {form} name="content" let:constraints>
-						<Control let:attrs>
-							<Label class="font-roboto font-medium">Contenido</Label>
-							<textarea
-								{...constraints}
-								{...attrs}
-                cols={10}
-                rows={1}
-								placeholder="¿Cuál sera el contenido de la noticia?"
-								bind:value={$input.content}
-								class="px-3 py-1.75 w-full bg-dark-800 text-white border-2 border-dark-900"
-							/>
-							<FieldErrors />
-						</Control>
-					</Field>
-				</div>
-			</div>
-			<button
-				class="mt-4.5 w-full px-6 py-3 uppercase font-semibold text-xs text-black tracking-widest"
-				type="submit"
-			>
-				Continuar
-			</button>
-		</form>
-	</main>
-</div> -->
