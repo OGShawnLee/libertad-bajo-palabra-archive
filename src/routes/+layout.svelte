@@ -15,7 +15,7 @@
 	}
 
 	:global(::-webkit-scrollbar-thumb) {
-		@apply bg-neutral-300;
+		@apply bg-neutral-400;
 	}
 
 	:global(::-webkit-scrollbar-thumb:hover) {
