@@ -32,6 +32,6 @@ export const actions = {
       throw error(500, { message: "No ha sido posible crear noticia. Intente más tarde." });
     }
 
-    throw redirect(303, "/");
+    throw redirect(303, "/article/" + result.data.id);
   }
 }
