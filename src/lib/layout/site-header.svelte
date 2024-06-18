@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CirclePlus } from 'lucide-svelte';
+	import { CirclePlus, Search } from 'lucide-svelte';
 </script>
 
 <header class="fixed inset-x-0 top-0 z-10 h-16 bg-white/90 backdrop-filter backdrop-blur-sm shadow-md">
@@ -12,6 +12,16 @@
 			<span class="text-blue-600"> Noticias </span>
 		</a>
 		<div class="flex items-center gap-3">
+			<form class="flex items-center gap-1.25" action="/search" method="get">
+				<label class="sr-only" for="term">Termino de busqueda</label>
+				<input class="textarea h-9" type="text" id="term" name="term" placeholder="Busqueda...">
+				<button 
+					class="button button--square button--main" 
+					type="submit"
+				>
+					<Search />
+				</button>
+			</form>
 			<a
 				class="button button--square button--main"
 				aria-label="Crear nueva noticia"
@@ -19,20 +29,7 @@
 				href="/dashboard/article/create"
 			>
 				<CirclePlus />
-				<!-- Nueva noticia -->
 			</a>
-			<!-- <a
-				class="px-6 py-3 flex items-center gap-1.25 bg-orange-900 rounded-md uppercase text-xs text-white font-medium font-roboto tracking-widest outline-none focus:(bg-orange-600 ring-2 ring-orange-300) hover:bg-orange-300"
-				aria-label="Crear nueva noticia"
-				title="Crear nueva noticia"
-				href="/dashboard/article/create"
-			>
-			<span>
-
-				Nueva noticia
-			</span>
-				<CirclePlus size={22}/>
-			</a> -->
 		</div>
 	</div>
 </header>

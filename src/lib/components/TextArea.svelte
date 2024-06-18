@@ -37,7 +37,7 @@
 			<CharCount {maxlength} {minlength} {charCount} />
 		</div>
 		<textarea
-			class="p-3 bg-neutral-100 outline-none rounded-0.75 placeholder-neutral-400 text-neutral-900 focus:(ring-2 ring-neutral-600)"
+			class="textarea"
 			{...constraints}
 			{...attrs}
 			rows={1}
