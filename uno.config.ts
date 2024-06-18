@@ -10,7 +10,7 @@ export default defineConfig({
     "button--main": "bg-blue-600 text-white focus:(bg-white text-blue-600 ring-2 ring-blue-600) hover:(bg-blue-300)",
     "button--side": "bg-neutral-100 text-neutral-600 focus:(bg-white text-neutral-600 ring-2 ring-neutral-600) hover:(bg-neutral-200)",
     "textarea": "p-3 bg-neutral-100 outline-none rounded-md placeholder-neutral-400 text-neutral-900 focus:(ring-2 ring-neutral-600)",
-    "dashboard-link": "h-9 px-4 grid place-content-center rounded-0.75 hover:(bg-neutral-100) focus:(ring-2 ring-black)",
+    "grid-center": "grid place-content-center",
   },
   presets: [
     presetUno(),
