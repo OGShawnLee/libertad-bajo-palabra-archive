@@ -25,4 +25,6 @@ module default {
       )
     ))
   }
+
+  type Draft extending Article {}
 }

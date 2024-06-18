@@ -13,7 +13,7 @@ export async function load() {
 }
 
 export const actions = {
-  async default(event) {
+  async publish(event) {
     const validation = await useSuperValidate(event, valibot(ArticleSchema));
 
     if (validation.valid == false) {
@@ -33,5 +33,26 @@ export const actions = {
     }
 
     throw redirect(303, "/article/" + result.data.id);
-  }
+  },
+  async draft(event) {
+    const validation = await useSuperValidate(event, valibot(ArticleSchema));
+
+    if (validation.valid == false) {
+      return fail(400, { form: validation.data });
+    }
+
+    const client = createClient();
+    const result = await useAwait(() => {
+      return e.insert(e.Draft, {
+        title: validation.data.title,
+        content: validation.data.content,
+      }).run(client);
+    });
+
+    if (result.failed) {
+      throw error(500, { message: "No ha sido posible crear noticia. Intente más tarde." });
+    }
+
+    throw redirect(303, "/dashboard/drafts");
+  },
 }

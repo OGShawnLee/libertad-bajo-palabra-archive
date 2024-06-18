@@ -15,13 +15,14 @@ export async function load(event) {
         id: event.params.id
       }
     })).run(client);
-  }); 
+  });
 
   if (result.failed) {
     throw error(500, { message: "No ha sido posible cargar la noticia. Intente más tarde." })
   }
 
   if (result.data) {
+    event.setHeaders({ 'Cache-Control': 'max-age=3600' });
     return { article: result.data };
   }
 

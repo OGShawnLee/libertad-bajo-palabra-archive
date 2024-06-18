@@ -54,10 +54,18 @@
 				</Field>
 			</div>
 			<footer class="flex flex-col md:flex-row gap-4.5">
-				<button class="w-full button button--rectangle button--main button--text" type="submit">
+				<button 
+					class="w-full button button--rectangle button--main button--text" 
+					type="submit"
+					formaction="?/publish"
+				>
 					Continuar
 				</button>
-				<button class="w-full button button--rectangle button--side button--text" type="submit">
+				<button 
+					class="w-full button button--rectangle button--side button--text" 
+					type="submit"
+					formaction="?/draft"
+				>
 					Guardar como borrador
 				</button>
 			</footer>
