@@ -6,6 +6,7 @@
 		"dev": "vite dev",
 		"build": "pnpm generate && vite build",
 		"preview": "vite preview",
+		"migrate": "edgedb migration create && edgedb migrate",
 		"generate": "npx @edgedb/generate edgeql-js --output-dir src/lib/edgeql-js",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
