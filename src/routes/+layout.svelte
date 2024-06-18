@@ -1,6 +1,8 @@
 <script>
-  import "virtual:uno.css";
-  import "@unocss/reset/tailwind-compat.css"; 
+	import 'virtual:uno.css';
+	import '@unocss/reset/tailwind-compat.css';
 </script>
 
-<slot/>
+<div class="min-h-screen bg-light-300 font-roboto text-neutral-700">
+	<slot />
+</div>
