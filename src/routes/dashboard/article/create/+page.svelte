@@ -1,10 +1,10 @@
 <script>
-	import { ArticleSchema } from '$lib/schema';
-	import { Input, TextArea, Uploader } from '$lib/components';
-	import { X } from 'lucide-svelte';
-	import { fileProxy, superForm as useSuperForm } from 'sveltekit-superforms';
-	import { valibot } from 'sveltekit-superforms/adapters';
-	import { Field } from 'formsnap';
+	import { ArticleSchema } from "$lib/schema";
+	import { Input, TextArea, Uploader } from "$lib/components";
+	import { X } from "lucide-svelte";
+	import { fileProxy, superForm as useSuperForm } from "sveltekit-superforms";
+	import { valibot } from "sveltekit-superforms/adapters";
+	import { Field } from "formsnap";
 
 	export let data;
 
@@ -13,7 +13,7 @@
 	});
 
 	const { form: input, enhance, errors, submitting } = form;
-	const file = fileProxy(form, 'image');
+	const file = fileProxy(form, "image");
 </script>
 
 <svelte:head>
@@ -59,7 +59,7 @@
 								placeholder="¿De dónde proviene la imagen?"
 								minlength={3}
 								maxlength={64}
-								bind:value={$input['image-src']}
+								bind:value={$input["image-src"]}
 							/>
 						</Field>
 						<Field {form} name="image-description" let:constraints>
@@ -70,7 +70,7 @@
 								placeholder="¿Qué se muestra en la imagen?"
 								minlength={6}
 								maxlength={256}
-								bind:value={$input['image-description']}
+								bind:value={$input["image-description"]}
 							/>
 						</Field>
 					</div>

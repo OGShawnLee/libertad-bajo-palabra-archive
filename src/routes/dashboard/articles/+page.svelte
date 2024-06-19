@@ -1,9 +1,9 @@
 <script>
 	export let data;
 
-	const formatter = new Intl.DateTimeFormat('es-MX', {
-		dateStyle: 'long',
-		timeZone: 'America/Mexico_City'
+	const formatter = new Intl.DateTimeFormat("es-MX", {
+		dateStyle: "long",
+		timeZone: "America/Mexico_City"
 	});
 </script>
 
@@ -18,7 +18,7 @@
 			<article>
 				<header class="mb-4.5">
 					<h2 class="text-black text-3xl font-bold font-lato">
-            <a href="/article/{article.id}">
+						<a href="/article/{article.id}">
 							{article.title}
 						</a>
 					</h2>

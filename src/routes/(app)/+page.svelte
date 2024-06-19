@@ -1,9 +1,9 @@
 <script>
 	export let data;
 
-	const formatter = new Intl.DateTimeFormat('es-MX', {
-		dateStyle: 'long',
-		timeZone: 'America/Mexico_City'
+	const formatter = new Intl.DateTimeFormat("es-MX", {
+		dateStyle: "long",
+		timeZone: "America/Mexico_City"
 	});
 </script>
 

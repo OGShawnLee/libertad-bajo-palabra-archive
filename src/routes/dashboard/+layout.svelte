@@ -1,20 +1,20 @@
 <script lang="ts">
-	import { CirclePlus, PanelTopOpen, PanelTopClose } from 'lucide-svelte';
-	import { DashboardLink, SiteLogo } from '$lib/components';
-	import { Dialog, DialogContent } from 'malachite-ui';
+	import { CirclePlus, PanelTopOpen, PanelTopClose } from "lucide-svelte";
+	import { DashboardLink, SiteLogo } from "$lib/components";
+	import { Dialog, DialogContent } from "malachite-ui";
 
 	function hideScrollbar() {
-		document.body.style.overflow = 'hidden';
+		document.body.style.overflow = "hidden";
 		return {
 			destroy() {
-				document.body.style.overflow = '';
+				document.body.style.overflow = "";
 			}
 		};
 	}
 
 	const links = [
-		{ pathname: '/dashboard/articles', title: 'Articulos' },
-		{ pathname: '/dashboard/drafts', title: 'Borradores' }
+		{ pathname: "/dashboard/articles", title: "Articulos" },
+		{ pathname: "/dashboard/drafts", title: "Borradores" }
 	];
 
 	let open = false;

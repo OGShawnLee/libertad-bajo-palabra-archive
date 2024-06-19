@@ -1,7 +1,7 @@
 <script lang="ts">
-	import SiteLogo from '$lib/components/site-logo.svelte';
-	import { CirclePlus, Search } from 'lucide-svelte';
-	import { page } from '$app/stores';
+	import SiteLogo from "$lib/components/site-logo.svelte";
+	import { CirclePlus, Search } from "lucide-svelte";
+	import { page } from "$app/stores";
 </script>
 
 <header
@@ -12,7 +12,7 @@
 	>
 		<SiteLogo variant="main" />
 		<div class="flex items-center gap-3">
-			{#if $page.url.pathname != '/search'}
+			{#if $page.url.pathname != "/search"}
 				<form class="hidden sm:flex items-center gap-1.25" action="/search" method="get">
 					<label class="sr-only" for="term">Termino de busqueda</label>
 					<input class="textarea h-9" type="text" id="term" name="term" placeholder="Busqueda..." />

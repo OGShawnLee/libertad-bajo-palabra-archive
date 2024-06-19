@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { InputConstraint } from 'sveltekit-superforms';
-	import CharCount from './CharCount.svelte';
-	import { Control, FieldErrors, Label } from 'formsnap';
+	import type { InputConstraint } from "sveltekit-superforms";
+	import CharCount from "./CharCount.svelte";
+	import { Control, FieldErrors, Label } from "formsnap";
 
 	export let constraints: InputConstraint | undefined;
 	export let title: string;

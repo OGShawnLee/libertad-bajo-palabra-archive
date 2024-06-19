@@ -1,6 +1,6 @@
 <script>
-	import 'virtual:uno.css';
-	import '@unocss/reset/tailwind-compat.css';
+	import "virtual:uno.css";
+	import "@unocss/reset/tailwind-compat.css";
 </script>
 
 <div class="min-h-screen bg-light-300 font-roboto text-neutral-700">
@@ -8,7 +8,7 @@
 </div>
 
 <style>
-	  :global(::-webkit-scrollbar) {
+	:global(::-webkit-scrollbar) {
 		width: 0.75rem;
 		/* min-width: 0.5rem; */
 		@apply bg-neutral-200;

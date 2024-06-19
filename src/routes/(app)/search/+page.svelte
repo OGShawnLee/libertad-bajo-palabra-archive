@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { Search } from 'lucide-svelte';
+	import { Search } from "lucide-svelte";
 
 	export let data;
-	
-	const formatter = new Intl.DateTimeFormat('es-MX', {
-		dateStyle: 'long',
-		timeZone: 'America/Mexico_City'
+
+	const formatter = new Intl.DateTimeFormat("es-MX", {
+		dateStyle: "long",
+		timeZone: "America/Mexico_City"
 	});
 
 	function plural(amount: number, singular: string, plural: string) {
@@ -15,7 +15,9 @@
 
 <svelte:head>
 	{#if data.count}
-		<title>{plural(data.count, "Resultado", "Resultados")} de busqueda para "{data.term}" - LBP Noticias</title>
+		<title
+			>{plural(data.count, "Resultado", "Resultados")} de busqueda para "{data.term}" - LBP Noticias</title
+		>
 	{:else}
 		<title>Busqueda - LBP Noticias</title>
 	{/if}
@@ -64,7 +66,7 @@
 	{#if data.count}
 		<section>
 			<h2>
-				{plural(data.count, "Resultado", "Resultados")} para 
+				{plural(data.count, "Resultado", "Resultados")} para
 				<strong> {data.term} </strong> ({data.count})
 			</h2>
 			<div class="grid gap-9">

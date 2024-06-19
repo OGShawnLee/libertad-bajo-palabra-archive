@@ -1,21 +1,21 @@
 <script lang="ts">
-	import { Image, X } from 'lucide-svelte';
-	import { isString } from 'malachite-ui/predicate';
+	import { Image, X } from "lucide-svelte";
+	import { isString } from "malachite-ui/predicate";
 
 	function isInvalidImageFileType(type: string) {
-		return !(type === 'image/jpeg' || type === 'image/jpg' || type === 'image/png');
+		return !(type === "image/jpeg" || type === "image/jpg" || type === "image/png");
 	}
 
 	function getImageFilePathURL(file: File) {
 		return new Promise<string>((resolve, reject) => {
-			if (isInvalidImageFileType(file.type)) return reject('Invalid Image File');
+			if (isInvalidImageFileType(file.type)) return reject("Invalid Image File");
 
 			const reader = new FileReader();
 			reader.readAsDataURL(file);
 			reader.onload = ({ target }) => {
 				const imageResult = target?.result;
 				if (isString(imageResult)) resolve(imageResult);
-				else reject('Invalid Image');
+				else reject("Invalid Image");
 			};
 		});
 	}
@@ -29,8 +29,7 @@
 	$: if (files && files.length > 0) {
 		const item = files.item(0);
 		if (item instanceof File) {
-			getImageFilePathURL(item)
-				.then((imagePath) => (imagePathURL = imagePath));
+			getImageFilePathURL(item).then((imagePath) => (imagePathURL = imagePath));
 		}
 	}
 </script>
@@ -40,11 +39,11 @@
 	<div class="relative w-full h-40 bg-neutral-100 rounded-0.75 overflow-hidden">
 		{#if imagePathURL}
 			<img class="w-full h-full object-cover object-center" src={imagePathURL} alt="Imagen" />
-			<button 
-				class="button button--square button--side text-black ring-black absolute top-3 left-3" 
+			<button
+				class="button button--square button--side text-black ring-black absolute top-3 left-3"
 				type="button"
 				aria-label="Eliminar imagen"
-				on:click={() => (imagePathURL = '')}
+				on:click={() => (imagePathURL = "")}
 			>
 				<X />
 			</button>

@@ -1,14 +1,14 @@
 <script lang="ts">
-	export let variant: 'main' | 'dashboard' | 'dashboard-mobile-menu';
+	export let variant: "main" | "dashboard" | "dashboard-mobile-menu";
 </script>
 
-{#if variant === 'main'}
+{#if variant === "main"}
 	<a class="uppercase text-2xl text-black font-roboto tracking-widest" href="/">
 		<span class="font-black"> LBP </span>
 		<span class="text-neutral-600"> | </span>
 		<span class="text-blue-600"> Noticias </span>
 	</a>
-{:else if variant === 'dashboard'}
+{:else if variant === "dashboard"}
 	<a class="uppercase text-2xl text-black font-roboto tracking-widest" href="/">
 		<span class="font-black"> LBP </span>
 		<span class="text-neutral-600"> | </span>
