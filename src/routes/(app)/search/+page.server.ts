@@ -20,11 +20,11 @@ interface SearchResult {
 
 export async function load(event) {
   const term = event.url.searchParams.get('term');
-
+  
   if (isNullish(term) || isEmpty(term)) {
-    throw redirect(303, "/");
+    return { articles: [], count: 0, term: "" };
   }
-
+  
   const client = createClient();
   const result = await useAwait(() => {
     return client.query<SearchResult>(`

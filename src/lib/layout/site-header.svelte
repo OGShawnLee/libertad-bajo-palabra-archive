@@ -9,7 +9,7 @@
 	>
 		<SiteLogo variant="main"/>
 		<div class="flex items-center gap-3">
-			<form class="flex items-center gap-1.25" action="/search" method="get">
+			<form class="hidden sm:flex items-center gap-1.25" action="/search" method="get">
 				<label class="sr-only" for="term">Termino de busqueda</label>
 				<input class="textarea h-9" type="text" id="term" name="term" placeholder="Busqueda...">
 				<button 
@@ -19,6 +19,13 @@
 					<Search />
 				</button>
 			</form>
+			<a
+				class="sm:hidden button button--square button--main" 
+				aria-label="Busque noticias"
+				href="/search"
+			>
+				<Search />
+			</a>
 			<a
 				class="button button--square button--main"
 				aria-label="Crear nueva noticia"

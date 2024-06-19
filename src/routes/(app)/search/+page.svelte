@@ -12,7 +12,27 @@
 </svelte:head>
 
 <main>
-  <h1>{data.count} {data.count > 1 ? "Resultados" : "Resultado"} de busqueda para <em>{data.term}</em></h1>
+  <h1>
+		{#if data.term}
+			{data.count} {data.count > 1 ? "Resultados" : "Resultado"} de busqueda para <em>{data.term}</em>
+		{:else} 
+			Busqueda
+		{/if}
+	</h1>
+	
+	<form class="sm:hidden my-4.5 flex items-center gap-3" method="get">
+		<label for="term" class="sr-only">Termino de busqueda</label>
+		<input 
+			class="h-10 w-full px-3 bg-transparent outline-none rounded-0.75 border-2 border-neutral-400 text-neutral-900 placeholder-neutral-400 focus:(border-0 ring-2 ring-neutral-600)" 
+			type="text" 
+			id="term" 
+			name="term" 
+			placeholder="Busqueda..." 
+			value={data.term}
+		>
+		<button class="button button--rectangle button--text button--main" type="submit">Buscar</button>
+	</form>
+
 	<div class="grid gap-9">
 		{#each data.articles as article (article.id)}
 			<article>
