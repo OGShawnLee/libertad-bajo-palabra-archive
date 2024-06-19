@@ -9,7 +9,7 @@ export default defineConfig({
     "button--text": "uppercase text-xs font-roboto font-semibold tracking-widest",
     "button--main": "bg-blue-600 text-white focus:(bg-white text-blue-600 ring-2 ring-blue-600) hover:(bg-blue-300)",
     "button--side": "bg-neutral-100 text-neutral-600 focus:(bg-white text-neutral-600 ring-2 ring-neutral-600) hover:(bg-neutral-200)",
-    "textarea": "p-3 bg-neutral-100 outline-none rounded-md placeholder-neutral-400 text-neutral-900 focus:(ring-2 ring-neutral-600)",
+    "textarea": "p-3 bg-neutral-100 outline-none rounded-0.75 placeholder-neutral-400 text-neutral-900 focus:(ring-2 ring-neutral-600)",
     "grid-center": "grid place-content-center",
   },
   presets: [
