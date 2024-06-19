@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SiteLogo from "$lib/components/site-logo.svelte";
 	import { CirclePlus, Search } from 'lucide-svelte';
 </script>
 
@@ -6,11 +7,7 @@
 	<div
 		class="px-4 sm:max-w-xl sm:px-0 md:max-w-2xl lg:max-w-4xl h-full mx-auto flex items-center justify-between"
 	>
-		<a class="uppercase text-2xl text-black font-roboto tracking-widest" href="/"> 
-			<span class="font-black"> LBP </span>
-			<span class="text-neutral-600"> | </span>
-			<span class="text-blue-600"> Noticias </span>
-		</a>
+		<SiteLogo variant="main"/>
 		<div class="flex items-center gap-3">
 			<form class="flex items-center gap-1.25" action="/search" method="get">
 				<label class="sr-only" for="term">Termino de busqueda</label>
