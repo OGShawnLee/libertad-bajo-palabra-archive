@@ -1,25 +1,25 @@
 module default {
-  type Article {
+  abstract type Record {
     required title: str {
       constraint min_len_value(16);
       constraint max_len_value(256);
     }
-    required content: str {
+    content: str {
       constraint min_len_value(256);
       constraint max_len_value(4096);
     }
     required created_at: datetime {
       default := datetime_of_statement();
     }
-    required image_url: str {
+    image_url: str {
       constraint max_len_value(256);
     }
-    required image_source: str {
+    image_source: str {
       constraint min_len_value(3);
       constraint max_len_value(64);
       default := "WEB";
     }
-    required image_description: str {
+    image_description: str {
       constraint min_len_value(6);
       constraint max_len_value(256);
     }
@@ -38,5 +38,12 @@ module default {
     ))
   }
 
-  type Draft extending Article {}
+  type Article extending Record {
+    overloaded required content: str;
+    overloaded required image_url: str;
+    overloaded required image_source: str;
+    overloaded required image_description: str;
+  }
+
+  type Draft extending Record {}
 }
