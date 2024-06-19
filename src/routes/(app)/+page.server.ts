@@ -12,6 +12,8 @@ export async function load() {
 				title: true,
 				content: true,
 				created_at: true,
+				image_description: true,
+				image_url: true,
 				order_by: {
 					expression: article.created_at,
 					direction: e.DESC

@@ -1,10 +1,7 @@
 <script>
-	export let data;
+	import { Article } from "$lib/components";
 
-	const formatter = new Intl.DateTimeFormat("es-MX", {
-		dateStyle: "long",
-		timeZone: "America/Mexico_City"
-	});
+	export let data;
 </script>
 
 <svelte:head>
@@ -12,25 +9,25 @@
 </svelte:head>
 
 <main>
-	<h1>Noticias</h1>
-	<div class="grid gap-9">
-		{#each data.articles as article (article.id)}
-			<article>
-				<header class="mb-4.5">
-					<h2 class="text-black text-3xl font-bold font-lato">
-						<a href="/article/{article.id}">
-							{article.title}
-						</a>
-					</h2>
-					<time
-						class="text-neutral-600 text-sm font-medium"
-						datetime={article.created_at.toISOString()}
-					>
-						Publicado el {formatter.format(article.created_at)}
-					</time>
-				</header>
-				<p class="font-lora whitespace-pre-wrap">{article.content}</p>
-			</article>
-		{/each}
-	</div>
+	<h1 class="sr-only">LBP Noticias</h1>
+	<section class="flex flex-col gap-3">
+		<h2 class="uppercase text-black font-medium tracking-widest sm:text-xl">Avenida Principal</h2>
+		<div class="flex flex-col gap-9 sm:(grid grid-cols-12 gap-3)">
+			<div class="flex flex-col gap-9 sm:col-span-6">
+				<Article variant="large" article={data.articles[0]} />
+			</div>
+			<div class="flex flex-col gap-6 sm:(col-span-3)">
+				<Article variant="medium" article={data.articles[1]} />
+				<Article variant="medium" article={data.articles[2]} />
+			</div>
+			<div class="flex flex-col gap-6 sm:(col-span-3 gap-3)">
+				<Article variant="small" article={data.articles[3]} />
+				<Article variant="small" article={data.articles[4]} />
+				<Article variant="small" article={data.articles[5]} />
+				<Article variant="small" article={data.articles[6]} />
+				<Article variant="small" article={data.articles[7]} />
+				<Article variant="small" article={data.articles[8]} />
+			</div>
+		</div>
+	</section>
 </main>
