@@ -54,6 +54,9 @@ importers:
       svelte:
         specifier: ^4.2.7
         version: 4.2.18
+      svelte-bricks:
+        specifier: ^0.2.1
+        version: 0.2.1
       svelte-check:
         specifier: ^3.6.0
         version: 3.8.1(@babel/core@7.24.7)(postcss@8.4.38)(svelte@4.2.18)
@@ -1363,6 +1366,9 @@ packages:
   supports-color@5.5.0:
     resolution: {integrity: sha512-QjVjwdXIt408MIiAqCX4oUKsgU2EqAGzs2Ppkm4aQYbjm+ZEWEcW4SfFNTr4uMNZma0ey4f5lgLrkB0aX0QMow==}
     engines: {node: '>=4'}
+
+  svelte-bricks@0.2.1:
+    resolution: {integrity: sha512-cc3XK3j5ViPyZ3K183+Sr53B2e8mJaiV3POyoJtjmm1dYc/TBMy7jOUMt8MW/snJzodpACfqwFzokBQbrZ297w==}
 
   svelte-check@3.8.1:
     resolution: {integrity: sha512-KlQ0TRVe01mdvh49Ylkr9FQxO/UWbQOtaIrccl3gjgkvby1TxY41VkT7ijCl6i29FjaJPE4m6YGmhdqov0MfkA==}
@@ -2931,6 +2937,10 @@ snapshots:
   supports-color@5.5.0:
     dependencies:
       has-flag: 3.0.0
+
+  svelte-bricks@0.2.1:
+    dependencies:
+      svelte: 4.2.18
 
   svelte-check@3.8.1(@babel/core@7.24.7)(postcss@8.4.38)(svelte@4.2.18):
     dependencies:
