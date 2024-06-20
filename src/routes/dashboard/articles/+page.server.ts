@@ -11,6 +11,9 @@ export async function load() {
 				id: true,
 				title: true,
 				content: true,
+				image_url: true,
+				image_description: true,
+				image_source: true,
 				created_at: true,
 				order_by: {
 					expression: draft.created_at,

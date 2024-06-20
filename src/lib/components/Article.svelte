@@ -11,8 +11,33 @@
 	}
 
 	export let article: Article;
-	export let variant: "large" | "medium" | "small" | "search";
+	export let variant: "card" | "large" | "medium" | "small" | "search";
 </script>
+
+{#if variant === "card"}
+	<article>
+		<header>
+			<div class="flex flex-col-reverse">
+				<h2 class="text-lg tracking-tight leading-tight font-bold font-lato">
+					<a class="text-black hover:text-blue-600" href="/article/{article.id}">
+						{article.title}
+					</a>
+				</h2>
+				<time
+					class="text-neutral-600 text-xs font-medium"
+					datetime={article.created_at.toISOString()}
+				>
+					{formatter.format(article.created_at)}
+				</time>
+				<img
+					class="mb-1.75 w-full aspect-ratio-auto object-cover object-center rounded-0.75"
+					src={article.image_url}
+					alt={article.image_description}
+				/>
+			</div>
+		</header>
+	</article>
+{/if}
 
 {#if variant === "large"}
 	{@const brief = article.content.split(".")[0] + "."}
