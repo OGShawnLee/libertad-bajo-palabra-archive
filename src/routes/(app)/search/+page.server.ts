@@ -14,6 +14,8 @@ interface SearchResult {
 	id: string;
 	title: string;
 	content: string;
+	image_url: string;
+	image_description: string;
 	created_at: Date;
 	score: number;
 }
@@ -31,7 +33,7 @@ export async function load(event) {
       with res := (
         select fts::search(Article, '${term}', language := 'spa')
       )
-      select res.object { id, title, content, created_at, score := res.score }
+      select res.object { id, title, content, created_at, image_url, image_description, score := res.score }
       order by res.object.created_at desc
     `);
 	});

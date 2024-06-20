@@ -11,7 +11,7 @@
 	}
 
 	export let article: Article;
-	export let variant: "large" | "medium" | "small";
+	export let variant: "large" | "medium" | "small" | "search";
 </script>
 
 {#if variant === "large"}
@@ -58,5 +58,30 @@
 				{article.title}
 			</a>
 		</h3>
+	</article>
+{/if}
+
+{#if variant === "search"}
+	{@const brief = article.content.split(".")[0] + "."}
+	<article class="flex flex-col items-center gap-3 sm:(grid grid-cols-12)">
+		<img
+			class="aspect-ration-video rounded-0.75 sm:(col-span-5 sm:w-80) md:col-span-4"
+			src={article.image_url}
+			alt={article.image_description}
+		/>
+		<div class="sm:col-span-7 md:col-span-8">
+			<h3 class="leading-tight text-black font-roboto font-bold lg:text-xl">
+				<a href="/article/{article.id}">
+					{article.title}
+				</a>
+			</h3>
+			<time
+				class="text-neutral-600 text-xs font-medium"
+				datetime={article.created_at.toISOString()}
+			>
+				{formatter.format(article.created_at)}
+			</time>
+			<p class="text-sm font-lora whitespace-pre-wrap lg:(mt-3 text-normal)">{brief}</p>
+		</div>
 	</article>
 {/if}

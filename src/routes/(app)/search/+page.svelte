@@ -1,13 +1,9 @@
 <script lang="ts">
+	import { Article } from "$lib/components";
 	import { Search } from "lucide-svelte";
 
 	export let data;
-
-	const formatter = new Intl.DateTimeFormat("es-MX", {
-		dateStyle: "long",
-		timeZone: "America/Mexico_City"
-	});
-
+	
 	function plural(amount: number, singular: string, plural: string) {
 		return amount === 1 ? singular : plural;
 	}
@@ -64,29 +60,14 @@
 		</form>
 	</div>
 	{#if data.count}
-		<section>
+		<section class="grid gap-4.5">
 			<h2>
 				{plural(data.count, "Resultado", "Resultados")} para
 				<strong> {data.term} </strong> ({data.count})
 			</h2>
 			<div class="grid gap-9">
 				{#each data.articles as article (article.id)}
-					<article>
-						<header class="mb-4.">
-							<h3 class="text-black text-3xl font-bold font-lato">
-								<a href="/article/{article.id}">
-									{article.title}
-								</a>
-							</h3>
-							<time
-								class="text-neutral-600 text-sm font-medium"
-								datetime={article.created_at.toISOString()}
-							>
-								Publicado el {formatter.format(article.created_at)}
-							</time>
-						</header>
-						<p class="font-lora whitespace-pre-wrap">{article.content}</p>
-					</article>
+					<Article variant="search" article={article} />	
 				{/each}
 			</div>
 		</section>
