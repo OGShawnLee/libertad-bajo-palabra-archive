@@ -6,8 +6,8 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"migrate": "edgedb migration create && edgedb migration apply",
-		"codegen": "npx @edgedb/generate edgeql-js --out src/lib/edgedb-js",
+		"migrate": "edgedb migration create && edgedb migration apply && pnpm codegen",
+		"codegen": "npx @edgedb/generate edgeql-js --output-dir src/lib/edgeql-js",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check .",
@@ -30,7 +30,7 @@
 		"tslib": "^2.4.1",
 		"typescript": "^5.0.0",
 		"unocss": "^0.61.0",
-		"valibot": "^0.33.3",
+		"valibot": "^0.32",
 		"vite": "^5.0.3"
 	},
 	"type": "module"
