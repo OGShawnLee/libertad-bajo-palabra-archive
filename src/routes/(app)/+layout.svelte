@@ -1,0 +1,47 @@
+<script lang="ts">
+	import { SiteLogo } from "$lib/components";
+	import { Plus } from "lucide-svelte";
+</script>
+
+<header class="fixed-header">
+	<div class="wrapper">
+		<div class="h-14 flex items-center justify-between">
+			<div class="flex items-center gap-9">
+				<SiteLogo title="Noticias" />
+				<a class="link" href="/">Inicio</a>
+			</div>
+			<div class="flex items-center gap-3">
+				<a class="hover:text-blue-500" href="/dashboard/article/create">
+					<Plus />
+				</a>
+			</div>
+		</div>
+		<div class="h-14 flex items-center overflow-x-auto">
+			<nav class="w-full flex items-center justify-between gap-12 text-neutral-500">
+				<div class="flex gap-9">
+					<a class="link" href="/"> Noticias </a>
+					<a class="link" href="/"> Opinion </a>
+					<a class="link" href="/"> Politica </a>
+					<a class="link" href="/"> Cultura </a>
+					<a class="link" href="/"> Economía </a>
+					<a class="link" href="/"> Tecnología </a>
+				</div>
+				<div class="sm:hidden" role="separator"> | </div>
+				<div class="flex gap-6">
+					<a class="link" href="/"> Estatal </a>
+					<a class="link" href="/"> Nacional </a>
+					<a class="link" href="/"> Internacional </a>
+				</div>
+			</nav>
+		</div>
+	</div>
+</header>
+
+<!-- Spacing is determined by taking the height of the fixed header and adding 14 -->
+<!-- The height of each fixed header container is 14 -->
+<!-- For the bottom spacing we the height of a header container (14) -->
+<!-- 14 + 14 + 14 = 42 -->
+ 
+<div class="wrapper pt-42 pb-14">
+  <slot />
+</div>
