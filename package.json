@@ -28,6 +28,7 @@
 		"tslib": "^2.4.1",
 		"typescript": "^5.0.0",
 		"unocss": "^0.61.0",
+		"valibot": "^0.33.3",
 		"vite": "^5.0.3"
 	},
 	"type": "module"
