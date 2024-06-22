@@ -1,1 +1,21 @@
-// place files you want to import through the `$lib` alias in this folder.
+type Result<Data, Error> = {
+  failed: true,
+  error: Error
+} | {
+  failed: false,
+  data: Data
+}
+
+export async function useAwait<Data, Error>(fn: () => Promise<Data>) {
+  try {
+    return { failed: false, data: await fn() } as Result<Data, Error>
+  } catch (error) {
+    return { failed: true, error } as Result<Data, Error>
+  }
+}
+
+export const formatter = new Intl.DateTimeFormat('es-MX', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+})

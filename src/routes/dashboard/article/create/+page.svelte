@@ -28,7 +28,7 @@
 	</div>
 </header>
 
-<div class="wrapper pt-28 grid gap-6">
+<div class="wrapper pt-28 pb-14 grid gap-6">
 	<h1 class="uppercase font-raleway text-black text-xl tracking-tight">Nuevo Articulo</h1>
 	<form class="grid gap-5" method="post" use:enhance>
 		<div class="grid gap-2.5">
