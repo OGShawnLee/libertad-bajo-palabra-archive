@@ -4,3 +4,10 @@
 </script>
 
 <slot />
+
+<style>
+  :global(body) {
+    @apply font-raleway text-neutral-500;
+
+  }
+</style>
