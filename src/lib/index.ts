@@ -17,5 +17,7 @@ export async function useAwait<Data, Error>(fn: () => Promise<Data>) {
 export const formatter = new Intl.DateTimeFormat('es-MX', {
   year: 'numeric',
   month: 'long',
-  day: 'numeric'
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
 })
