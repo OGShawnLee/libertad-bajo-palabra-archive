@@ -13,7 +13,7 @@
     <h1 class="font-bold text-black text-4xl">
       {data.article.title}
     </h1>
-    <time class="text-sm font-jetbrains" datetime={data.article.created_at.toISOString()}>
+    <time class="time" datetime={data.article.created_at.toISOString()}>
       Publicado el {formatter.format(data.article.created_at)}
     </time>
   </header>
