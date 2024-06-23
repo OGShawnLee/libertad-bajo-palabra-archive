@@ -11,6 +11,9 @@ export async function load(event) {
       title: true,
       content: true,
       created_at: true,
+      image_description: true,
+      image_src: true,
+      image_url: true,
       filter_single: {
         id: event.params.id
       }

@@ -17,6 +17,21 @@
       Publicado el {formatter.format(data.article.created_at)}
     </time>
   </header>
+  <figure class="grid gap-3">
+    <img
+      class="w-full aspect-ratio-auto object-cover object-center rounded-md shadow-md"
+      src={data.article.image_url}
+      alt={data.article.image_url}
+    />
+    <figcaption class="px-4 text-xs font-merri">
+      <span>
+        {data.article.image_description}
+      </span>
+      <span class="uppercase" aria-hidden>
+        {data.article.image_src}
+      </span>
+    </figcaption>
+  </figure>
   <p class="px-4 font-merri whitespace-pre-wrap text-neutral-700">
     {data.article.content}
   </p>
