@@ -1,8 +1,9 @@
 <script>
-	import { SiteLogo, TextArea } from '$lib/components';
+	import { SiteLogo, TextArea, Uploader } from '$lib/components';
 	import { ArticleSchema } from '$lib/schema';
 	import { Field } from 'formsnap';
-	import { superForm as useSuperForm } from 'sveltekit-superforms';
+	import { ArrowRight } from 'lucide-svelte';
+	import { fileProxy, superForm as useSuperForm } from 'sveltekit-superforms';
 	import { valibot } from 'sveltekit-superforms/adapters';
 
 	export let data;
@@ -10,7 +11,10 @@
 	const form = useSuperForm(data.form, {
 		validators: valibot(ArticleSchema)
 	});
-	const { form: input, enhance } = form;
+	const { form: input, enhance, submitting } = form;
+	const files= fileProxy(form, 'image');
+
+	$: console.log(files)
 </script>
 
 <svelte:head>
@@ -28,39 +32,74 @@
 	</div>
 </header>
 
-<div class="wrapper pt-28 pb-14 grid gap-6">
+<div class="wrapper pt-28 pb-14 grid gap-12">
 	<h1 class="uppercase font-raleway text-black text-xl tracking-tight">Nuevo Articulo</h1>
-	<form class="grid gap-5" method="post" use:enhance>
-		<div class="grid gap-2.5">
-			<Field {form} name="title" let:constraints>
+	<form class="grid items-start grid-cols-12 gap-12" method="post" enctype="multipart/form-data" use:enhance>
+		<div class="col-span-8 grid gap-9">
+			<div class="grid gap-6">
+				<Field {form} name="title" let:constraints>
+					<TextArea
+						name="title"
+						title="Título"
+						placeholder="Escribe el título del articulo"
+						minlength={16}
+						maxlength={256}
+						bind:value={$input.title}
+						{constraints}
+					/>
+				</Field>
+				<Field {form} name="content" let:constraints>
+					<TextArea
+						name="content"
+						title="Contenido"
+						placeholder="Escribe el contenido del articulo"
+						minlength={256}
+						maxlength={4096}
+						bind:value={$input.content}
+						{constraints}
+					/>
+				</Field>
+			</div>
+			<footer>
+				<button 
+					class="button-form button-form--submit w-1/2" 
+					type="submit"
+					disabled={$submitting}
+					aria-disabled={$submitting}
+				>
+					Continuar
+					<ArrowRight class="button-form-icon" />
+				</button>
+			</footer>
+		</div>
+		<div class="col-span-4 grid gap-9">
+			<Field {form} name="image">
+				<Uploader bind:files={$files} />
+			</Field>
+			<Field {form} name="image-description" let:constraints>
 				<TextArea
-					name="title"
-					title="Titulo"
-					placeholder="Escribe el titulo del articulo"
-					minlength={16}
+					name="image-description"
+					title="Descripción"
+					placeholder="Describe la imagen"
+					minlength={6}
 					maxlength={256}
-					bind:value={$input.title}
+					smallText
+					bind:value={$input['image-description']}
 					{constraints}
 				/>
 			</Field>
-			<Field {form} name="content" let:constraints>
+			<Field {form} name="image-src" let:constraints>
 				<TextArea
-					name="content"
-					title="Contenido"
-					placeholder="Escribe el contenido del articulo"
-					minlength={256}
-					maxlength={4096}
-					bind:value={$input.content}
+					name="image-src"
+					title="Fuente"
+					placeholder="Escribe de donde proviene"
+					minlength={3}
+					maxlength={64}
+					smallText
+					bind:value={$input['image-src']}
 					{constraints}
 				/>
 			</Field>
 		</div>
-		<footer>
-			<button
-				class="px-8 h-12 | bg-blue-600 outline-none border-2 border-transparent uppercase text-white font-raleway font-semibold hover:bg-blue-400 focus:(bg-white border-blue-600 text-blue-600)"
-			>
-				Continuar
-			</button>
-		</footer>
 	</form>
 </div>

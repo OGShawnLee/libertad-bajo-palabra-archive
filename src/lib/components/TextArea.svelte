@@ -10,6 +10,7 @@
 	export let name: string;
 	export let placeholder: string;
 	export let value: string;
+	export let smallText = false;
 
 	let charCount = 0;
 
@@ -28,16 +29,17 @@
 	}
 </script>
 
-<div class="grid gap-1.25">
+<div class="input-group-container">
 	<Control let:attrs>
-		<div class="flex items-center justify-between font-raleway">
-			<Label class="text-black">
+		<div class="input-group-label-container">
+			<Label class="input-group-label">
 				{title}
 			</Label>
 			<CharCount {maxlength} {minlength} {charCount} />
 		</div>
 		<textarea
-			class=" p-4 | outline-none border-2 border-neutral-200 font-merri text-black placeholder-text-neutral-400 focus:border-blue-600"
+			class="input-group-input"
+			class:text-base={smallText}
 			{...constraints}
 			{...attrs}
 			rows={1}
@@ -47,6 +49,6 @@
 			on:input={handleInput}
 			bind:value
 		/>
-		<FieldErrors class="text-xs text-neutral-600" />
+		<FieldErrors class="input-group-error" />
 	</Control>
 </div>
