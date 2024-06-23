@@ -34,8 +34,8 @@
 
 <div class="wrapper pt-28 pb-14 grid gap-12">
 	<h1 class="uppercase font-raleway text-black text-xl tracking-tight">Nuevo Articulo</h1>
-	<form class="grid items-start grid-cols-12 gap-12" method="post" enctype="multipart/form-data" use:enhance>
-		<div class="col-span-8 grid gap-9">
+	<form class="grid items-start md:grid-cols-12 gap-12" method="post" enctype="multipart/form-data" use:enhance>
+		<div class="md:col-span-7 lg:col-span-8 grid gap-9">
 			<div class="grid gap-6">
 				<Field {form} name="title" let:constraints>
 					<TextArea
@@ -60,9 +60,9 @@
 					/>
 				</Field>
 			</div>
-			<footer>
+			<footer class="hidden md:block">
 				<button 
-					class="button-form button-form--submit w-1/2" 
+					class="button-form button-form--submit w-full lg:w-1/2" 
 					type="submit"
 					disabled={$submitting}
 					aria-disabled={$submitting}
@@ -72,7 +72,7 @@
 				</button>
 			</footer>
 		</div>
-		<div class="col-span-4 grid gap-9">
+		<div class="md:col-span-5 lg:col-span-4 grid gap-9">
 			<Field {form} name="image">
 				<Uploader bind:files={$files} />
 			</Field>
@@ -101,5 +101,16 @@
 				/>
 			</Field>
 		</div>
+		<footer class="md:hidden">
+			<button 
+				class="w-full button-form button-form--submit" 
+				type="submit"
+				disabled={$submitting}
+				aria-disabled={$submitting}
+			>
+				Continuar
+				<ArrowRight class="button-form-icon" />
+			</button>
+		</footer>
 	</form>
 </div>
