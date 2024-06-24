@@ -19,7 +19,7 @@
 	<div class="flex flex-col gap-8 lg:(grid grid-cols-12)">
 		<div class="lg:col-span-6">
 			<article class="flex flex-col gap-4">
-				<img class="md:col-span-6" src={data.articles[0].image_url} alt={data.articles[0].image_description} />
+				<img class="rounded-xl md:col-span-6" src={data.articles[0].image_url} alt={data.articles[0].image_description} />
 				<div class="flex flex-col gap-4 md:col-span-6">
 					<h3 class="px-2 font-bold text-black text-xl md:text-3xl">
 						<a class="link-dark" href="/article/{data.articles[0].id}">
@@ -35,7 +35,7 @@
 		<div class="flex flex-col gap-6 md:(grid grid-cols-2) lg:(col-span-3 flex)">
 			<article class="grid grid-cols-12 gap-2 md:(flex flex-col)">
 				<img
-					class="col-span-5"
+					class="col-span-5 rounded-lg"
 					src={data.articles[1].image_url}
 					alt={data.articles[1].image_description}
 				/>
@@ -47,7 +47,7 @@
 			</article>
 			<article class="grid grid-cols-12 gap-2 md:(flex flex-col)">
 				<img
-					class="col-span-5"
+					class="col-span-5 rounded-lg"
 					src={data.articles[2].image_url}
 					alt={data.articles[2].image_description}
 				/>

@@ -19,7 +19,7 @@
   </header>
   <figure class="grid gap-3">
     <img
-      class="w-full aspect-ratio-auto object-cover object-center rounded-0.75"
+      class="w-full aspect-ratio-auto object-cover object-center rounded-lg"
       src={data.article.image_url}
       alt={data.article.image_url}
     />
