@@ -5,7 +5,6 @@
 </script>
 
 <main class="grid gap-4">
-	
   <header class="grid">
 		<h2 class="uppercase font-roboto text-black text-xl tracking-tight">Avenida Principal</h2>
     <span class="text-sm">

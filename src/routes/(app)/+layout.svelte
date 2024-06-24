@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { SiteLogo } from "$lib/components";
-	import { Plus } from "lucide-svelte";
+	import { Plus, Search } from "lucide-svelte";
+	import { page } from "$app/stores";
 </script>
 
 <header class="fixed-header">
@@ -11,6 +12,11 @@
 				<a class="link" href="/">Inicio</a>
 			</div>
 			<div class="flex items-center gap-3">
+				{#if $page.url.pathname != "/search"}
+					<a class="hover:text-blue-500" href="/search">
+						<Search size={20} strokeWidth={2.4} />
+					</a>
+				{/if}
 				<a class="hover:text-blue-500" href="/dashboard/article/create">
 					<Plus />
 				</a>

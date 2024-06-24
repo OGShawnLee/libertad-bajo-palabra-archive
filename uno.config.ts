@@ -4,6 +4,7 @@ import { defineConfig } from 'unocss/vite'
 
 export default defineConfig({
   shortcuts: {
+    "article-collection": "grid sm:grid-cols-2 lg:grid-cols-3 gap-8",
     "fixed-header": "fixed inset-x-0 top-0 z-10 bg-white border-b-2 border-neutral-200",
     "link": "font-medium hover:text-blue-500",
     "link-dark": "hover:text-blue-900",
