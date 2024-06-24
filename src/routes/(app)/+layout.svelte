@@ -25,7 +25,7 @@
 		<div class="h-14 flex items-center overflow-x-auto">
 			<nav class="w-full flex items-center justify-between gap-12 text-neutral-500">
 				<div class="flex gap-9">
-					<a class="link" href="/"> Noticias </a>
+					<a class="link" href="/articles"> Noticias </a>
 					<a class="link" href="/"> Opinion </a>
 					<a class="link" href="/"> Politica </a>
 					<a class="link" href="/"> Cultura </a>
