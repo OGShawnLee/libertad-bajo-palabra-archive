@@ -23,7 +23,7 @@
       src={data.article.image_url}
       alt={data.article.image_url}
     />
-    <figcaption class="px-4 text-xs font-merri">
+    <figcaption class="px-4 font-tinos text-sm">
       <span>
         {data.article.image_description}
       </span>
@@ -32,7 +32,7 @@
       </span>
     </figcaption>
   </figure>
-  <p class="px-4 whitespace-pre-wrap font-merri sm:text-lg text-neutral-800">
+  <p class="px-4 whitespace-pre-wrap font-tinos sm:text-lg text-neutral-800">
     {data.article.content}
   </p>
 </main>

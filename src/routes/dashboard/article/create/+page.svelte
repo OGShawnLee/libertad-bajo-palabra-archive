@@ -33,7 +33,7 @@
 </header>
 
 <div class="wrapper pt-28 pb-14 grid gap-12">
-	<h1 class="uppercase font-raleway text-black text-xl tracking-tight">Nuevo Articulo</h1>
+	<h1 class="uppercase font-roboto text-black text-xl tracking-tight">Nuevo Articulo</h1>
 	<form class="grid items-start md:grid-cols-12 gap-12" method="post" enctype="multipart/form-data" use:enhance>
 		<div class="md:col-span-7 lg:col-span-8 grid gap-9">
 			<div class="grid gap-6">

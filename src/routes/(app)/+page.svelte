@@ -8,7 +8,7 @@
 
 <main class="grid gap-4">
 	<header class="flex items-center justify-between">
-		<h2 class="uppercase font-raleway text-black text-xl tracking-tight">Avenida Principal</h2>
+		<h2 class="uppercase font-roboto text-black text-xl tracking-tight">Avenida Principal</h2>
 		<a
 			class="px-3 h-8 grid place-content-center text-blue-600 hover:(text-blue-300)"
 			href="/articles/"
@@ -26,7 +26,7 @@
 							{data.articles[0].title}
 						</a>
 					</h3>
-					<p class="px-2 whitespace-pre-wrap font-merri text-neutral-800 text-sm md:text-lg">
+					<p class="px-2 whitespace-pre-wrap font-tinos text-neutral-800 text-sm md:text-lg">
 						{data.articles[0].content.slice(0, 256) + '...'}
 					</p>
 				</div>

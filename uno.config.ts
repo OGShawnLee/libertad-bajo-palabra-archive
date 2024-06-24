@@ -8,11 +8,11 @@ export default defineConfig({
     "link": "font-medium hover:text-blue-500",
     "link-dark": "hover:text-blue-900",
     "wrapper": "px-4 sm:max-w-xl sm:px-0 md:max-w-2xl lg:max-w-4xl xl:max-w-6xl mx-auto",
-    "time": "text-sm font-merri",
+    "time": "text-sm font-tinos",
     "input-group-container": "grid gap-2",
     "input-group-label-container": "px-4 flex items-center justify-between",
     "input-group-label": "text-lg text-black",
-    "input-group-input": "p-4 | outline-none border-b-2 border-neutral-200 font-merri text-neutral-700 text-base lg:text-lg placeholder-text-neutral-400 focus:border-blue-600",
+    "input-group-input": "p-4 | outline-none border-b-2 border-neutral-200 font-tinos text-neutral-700 text-base lg:text-lg placeholder-text-neutral-400 focus:border-blue-600",
     "input-group-error": "text-xs text-neutral-600",
     "button-form": "relative px-8 h-12 | bg-white outline-none uppercase font-roboto font-semibold tracking-widest",
     "button-form--submit": "border-b-4 border-neutral-700 text-neutral-700 hover:(border-black text-black) focus:(border-blue-600 text-blue-600)",
@@ -25,9 +25,8 @@ export default defineConfig({
       provider: 'google',
       fonts: {
         jetbrains: "JetBrains Mono",
-        raleway: "Raleway",
-        merri: "Merriweather",
-        roboto: "Roboto",
+        roboto: "Roboto Condensed",
+        tinos: "Tinos",
       }
     })
   ]
