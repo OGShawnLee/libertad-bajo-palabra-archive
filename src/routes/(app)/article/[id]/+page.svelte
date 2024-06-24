@@ -19,7 +19,7 @@
   </header>
   <figure class="grid gap-3">
     <img
-      class="w-full aspect-ratio-auto object-cover object-center rounded-md shadow-md"
+      class="w-full aspect-ratio-auto object-cover object-center rounded-0.75"
       src={data.article.image_url}
       alt={data.article.image_url}
     />
@@ -32,7 +32,7 @@
       </span>
     </figcaption>
   </figure>
-  <p class="px-4 font-merri whitespace-pre-wrap text-neutral-700">
+  <p class="px-4 whitespace-pre-wrap font-merri sm:text-lg text-neutral-800">
     {data.article.content}
   </p>
 </main>
