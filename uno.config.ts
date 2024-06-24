@@ -8,7 +8,7 @@ export default defineConfig({
     "link": "font-medium hover:text-blue-500",
     "link-dark": "hover:text-blue-900",
     "wrapper": "px-4 sm:max-w-xl sm:px-0 md:max-w-2xl lg:max-w-4xl xl:max-w-6xl mx-auto",
-    "time": "text-sm font-tinos",
+    "time": "text-sm",
     "input-group-container": "grid gap-2",
     "input-group-label-container": "px-4 flex items-center justify-between",
     "input-group-label": "text-lg text-black",

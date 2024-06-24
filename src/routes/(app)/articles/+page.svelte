@@ -17,7 +17,7 @@
       <article class="flex flex-col gap-4">
         <img class="rounded-t-xl" src={article.image_url} alt={article.image_description} />
         <div class="px-2 flex flex-col gap-2">
-          <time class="text-sm" datetime={article.created_at.toISOString()}>
+          <time class="time" datetime={article.created_at.toISOString()}>
             Publicado el {formatter.format(article.created_at)}
           </time>
           <h3 class="font-bold text-black text-xl lg:text-2xl">
