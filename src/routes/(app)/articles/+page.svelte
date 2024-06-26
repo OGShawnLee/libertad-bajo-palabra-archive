@@ -4,6 +4,10 @@
   export let data;
 </script>
 
+<svelte:head>
+  <title>Avenida Principal - LBP Noticias</title>
+</svelte:head>
+
 <main class="grid gap-4">
   <header class="grid">
 		<h2 class="uppercase font-roboto text-black text-xl tracking-tight">Avenida Principal</h2>
