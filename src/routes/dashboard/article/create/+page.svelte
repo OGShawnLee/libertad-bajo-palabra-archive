@@ -1,5 +1,5 @@
 <script>
-	import { SiteLogo, TextArea, Uploader } from '$lib/components';
+	import { TextArea, Uploader } from '$lib/components';
 	import { ArticleSchema } from '$lib/schema';
 	import { Field } from 'formsnap';
 	import { ArrowRight } from 'lucide-svelte';
@@ -21,18 +21,7 @@
 	<title>Nuevo Articulo - LBP Noticias</title>
 </svelte:head>
 
-<header class="fixed-header">
-	<div class="wrapper">
-		<div class="h-14 flex items-center justify-between">
-			<div class="flex items-center gap-9">
-				<SiteLogo title="Dashboard" />
-				<a class="link" href="/">Inicio</a>
-			</div>
-		</div>
-	</div>
-</header>
-
-<div class="wrapper pt-28 pb-14 grid gap-12">
+<div class="grid gap-12">
 	<h1 class="uppercase font-roboto text-black text-xl tracking-tight">Nuevo Articulo</h1>
 	<form class="grid items-start md:grid-cols-12 gap-12" method="post" enctype="multipart/form-data" use:enhance>
 		<div class="md:col-span-7 lg:col-span-8 grid gap-9">

@@ -9,10 +9,10 @@
 	export let minlength: number;
 	export let name: string;
 	export let placeholder: string;
-	export let value: string;
+	export let value = "";
 	export let smallText = false;
 
-	let charCount = 0;
+	$: charCount = value.trim().length;
 
 	function handleExpandableArea(element: HTMLTextAreaElement) {
 		const scrollPosition = window.scrollY;
@@ -25,7 +25,6 @@
 
 	function handleInput(this: HTMLTextAreaElement) {
 		handleExpandableArea(this);
-		charCount = this.value.trim().length;
 	}
 </script>
 
@@ -52,3 +51,9 @@
 		<FieldErrors class="input-group-error" />
 	</Control>
 </div>
+
+<style>
+	textarea {
+		field-sizing: content;
+	}
+</style>

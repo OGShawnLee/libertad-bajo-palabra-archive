@@ -3,8 +3,9 @@
 	import { ImageUp } from 'lucide-svelte';
 
 	export let files: FileList;
-
-	let imagePathURL: string;
+	export let imageURL = "";
+	
+	let imagePathURL = imageURL;
 	let inputRef: HTMLInputElement;
 
 	$: if (files && files.length > 0) {
@@ -59,6 +60,7 @@
 			</button>
       {/if}
       
+			<input type="hidden" name="image-url" value={imageURL} />
 			<input
 				class="hidden"
 				type="file"

@@ -4,18 +4,18 @@ module default {
       constraint min_len_value(16);
       constraint max_len_value(256);
     }
-    required content: str {
+    content: str {
       constraint min_len_value(128);
       constraint max_len_value(4096);
     }
-    required image_url: str {
+    image_url: str {
       constraint max_len_value(256);
     }
-    required image_description: str {
+    image_description: str {
       constraint min_len_value(6);
       constraint max_len_value(256);
     }
-    required image_src: str {
+    image_src: str {
       constraint min_len_value(3);
       constraint max_len_value(64);
       default := "WEB";
@@ -23,8 +23,8 @@ module default {
     required created_at: datetime {
       default := datetime_of_statement();
     }
-    required updated_at: datetime {
-      default := datetime_of_statement();
+    updated_at: datetime {
+      rewrite update using(datetime_of_statement())
     }
 
     index fts::index on ((
@@ -41,5 +41,12 @@ module default {
     ))
   }
 
-  type Article extending Record {}
+  type Article extending Record {
+    overloaded required content;
+    overloaded required image_url;
+    overloaded required image_description;
+    overloaded required image_src;
+  }
+
+  type Draft extending Record {}
 }
