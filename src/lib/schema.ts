@@ -1,4 +1,4 @@
-import { instance, maxLength, maxSize, minLength, object, optional, pipe, string, trim } from "valibot"
+import { instance, maxLength, maxSize, minLength, object, optional, pipe, string, trim, picklist, check } from "valibot"
 
 const TitleSchema = pipe(
   string(),
@@ -45,7 +45,29 @@ const ImageURLSchema = pipe(
   minLength(3, "URL de imagen debe tener al menos 3 caracteres"),
   maxLength(256, "URL de imagen debe tener menos de 256 caracteres"),
   trim()
-); 
+);
+
+export const GEOReach = [
+  {
+    english: "LOCAL",
+    spanish: "Local",
+  },
+  {
+    english: "STATAL",
+    spanish: "Estatal"
+  },
+  {
+    english: "NATIONAL",
+    spanish: "Nacional"
+  },
+  {
+    english: "INTERNATIONAL",
+    spanish: "Internacional"
+  },
+] as const;
+
+const GEOReachSchema =
+  picklist(GEOReach.map((reach) => reach.english), "Alcance debe ser uno de los valores permitidos.");
 
 /**
  * Article Schema
@@ -78,14 +100,16 @@ export const ArticleSchema = object({
  * @field image - the image file to upload
  * @field image-description - the description of the image
  * @field image-src - the source of the image
+ * @field geographic-reach - the geographic reach of the article (INTERNATIONAL, NATIONAL, STATE)
 */
 export const UploadArticleSchema = object({
   title: TitleSchema,
   content: ContentSchema,
   image: ImageFileSchema,
   "image-description": ImageDescriptionSchema,
-  "image-src": ImageSourceSchema
-}); 
+  "image-src": ImageSourceSchema,
+  "geographic-reach": GEOReachSchema
+});
 
 /**
  * Update Article Schema
@@ -97,6 +121,7 @@ export const UploadArticleSchema = object({
  * @field image-url - the url of the original image returned by uploadthing
  * @field image-description - the description of the image
  * @field image-src - the source of the image
+ * @field geographic-reach - the geographic reach of the article (INTERNATIONAL, NATIONAL, STATE)
  * 
  * @note if image is not provided, the original image will be kept. 
  * @note if image is provided, image-key and image-url must be present to delete the original image
@@ -109,6 +134,7 @@ export const UpdateArticleSchema = object({
   "image-url": ImageURLSchema,
   "image-description": ImageDescriptionSchema,
   "image-src": ImageSourceSchema,
+  "geographic-reach": GEOReachSchema
 })
 
 export const DraftSchema = object({

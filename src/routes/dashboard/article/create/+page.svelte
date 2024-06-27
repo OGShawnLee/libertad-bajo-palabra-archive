@@ -1,20 +1,20 @@
 <script>
-	import { TextArea, Uploader } from '$lib/components';
-	import { UploadArticleSchema } from '$lib/schema';
+	import { Select, TextArea, Uploader } from '$lib/components';
+	import { GEOReach, UploadArticleSchema } from '$lib/schema';
 	import { Field } from 'formsnap';
 	import { ArrowRight } from 'lucide-svelte';
 	import { fileProxy, superForm as useSuperForm } from 'sveltekit-superforms';
 	import { valibot } from 'sveltekit-superforms/adapters';
 
 	export let data;
-	
+
 	const form = useSuperForm(data.form, {
 		validators: valibot(UploadArticleSchema)
 	});
 	const { form: input, enhance, submitting } = form;
 	const files = fileProxy(form, 'image');
 
-	$: console.log(files)
+	$: console.log(files);
 </script>
 
 <svelte:head>
@@ -23,7 +23,12 @@
 
 <div class="grid gap-12">
 	<h1 class="uppercase font-roboto text-black text-xl tracking-tight">Nuevo Articulo</h1>
-	<form class="grid items-start md:grid-cols-12 gap-12" method="post" enctype="multipart/form-data" use:enhance>
+	<form
+		class="grid items-start md:grid-cols-12 gap-12"
+		method="post"
+		enctype="multipart/form-data"
+		use:enhance
+	>
 		<div class="md:col-span-7 lg:col-span-8 grid gap-9">
 			<div class="grid gap-6">
 				<Field {form} name="title" let:constraints>
@@ -50,8 +55,8 @@
 				</Field>
 			</div>
 			<footer class="hidden md:block">
-				<button 
-					class="button-form button-form--submit w-full lg:w-1/2" 
+				<button
+					class="button-form button-form--submit w-full lg:w-1/2"
 					type="submit"
 					disabled={$submitting}
 					aria-disabled={$submitting}
@@ -89,10 +94,19 @@
 					{constraints}
 				/>
 			</Field>
+			<div>
+				<Field {form} name="geographic-reach">
+					<Select
+						name="geographic-reach"
+						options={GEOReach.map(({ english, spanish }) => ({ value: english, label: spanish }))}
+						default="NATIONAL"
+					/>
+				</Field>
+			</div>
 		</div>
 		<footer class="md:hidden">
-			<button 
-				class="w-full button-form button-form--submit" 
+			<button
+				class="w-full button-form button-form--submit"
 				type="submit"
 				disabled={$submitting}
 				aria-disabled={$submitting}

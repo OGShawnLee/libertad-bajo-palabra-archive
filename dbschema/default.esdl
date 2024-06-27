@@ -1,4 +1,6 @@
 module default {
+  scalar type GEOReach extending enum<LOCAL, STATAL, NATIONAL, INTERNATIONAL>;
+
   type Record {
     required title: str {
       constraint min_len_value(16);
@@ -20,6 +22,9 @@ module default {
       constraint min_len_value(3);
       constraint max_len_value(64);
       default := "WEB";
+    }
+    geographic_reach: GEOReach {
+      default := GEOReach.NATIONAL;
     }
     required created_at: datetime {
       default := datetime_of_statement();
@@ -48,6 +53,7 @@ module default {
     overloaded required image_url;
     overloaded required image_description;
     overloaded required image_src;
+    overloaded required geographic_reach;
   }
 
   type Draft extending Record {}

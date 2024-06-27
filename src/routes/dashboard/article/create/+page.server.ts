@@ -16,7 +16,7 @@ export async function load() {
 export const actions = {
   async default(event) {
     const form = await useSuperValidate(event, valibot(UploadArticleSchema))
-    
+
     if (form.valid === false) {
       return fail(400, form);
     }
@@ -35,7 +35,8 @@ export const actions = {
           image_key: upload.data.key,
 					image_url: upload.data.url,
 					image_description: form.data["image-description"],
-					image_src: form.data["image-src"]
+					image_src: form.data["image-src"],
+          geographic_reach: form.data["geographic-reach"]
 				})
 				.run(client);
 		});
