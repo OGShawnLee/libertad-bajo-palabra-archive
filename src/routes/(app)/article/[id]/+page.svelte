@@ -27,10 +27,21 @@
 	</header>
 	<figure class="relative grid gap-3">
 		<img
-			class="w-full aspect-ratio-auto object-cover object-center rounded-lg"
+			class="w-full aspect-ratio-auto object-cover object-center"
 			src={data.article.image_url}
 			alt={data.article.image_url}
 		/>
+		<a
+			class="absolute top-0 right-0 h-12 px-8 flex items-center gap-3 outline-none border-2 border-transparent shadow-lg bg-white/75 backdrop-filter backdrop-blur-sm text-neutral-600 focus:(border-blue-600 text-blue-600 ring-1 ring-white) hover:text-blue-600"
+			href="/dashboard/article/edit/{data.article.id}"
+			aria-label="Editar Articulo"
+			title="Editar Articulo"
+		>
+		<span class="uppercase font-medium">
+			Editar Articulo
+		</span>
+			<PencilRuler />
+		</a>
 		<figcaption class="px-4 font-tinos text-sm">
 			<span>
 				{data.article.image_description}
@@ -39,17 +50,6 @@
 				{data.article.image_src}
 			</span>
 		</figcaption>
-		<a
-			class="absolute top-3 right-3 h-12 px-8 flex items-center gap-3 outline-none border-2 border-transparent rounded-lg shadow-lg bg-white/75 backdrop-filter backdrop-blur-sm text-neutral-600 focus:(border-blue-600 text-blue-600 ring-1 ring-white) hover:text-blue-600"
-			href="/dashboard/article/edit/{data.article.id}"
-			aria-label="Editar Articulo"
-			title="Editar Articulo"
-		>
-    <span class="uppercase font-medium">
-      Editar Articulo
-    </span>
-			<PencilRuler />
-		</a>
 	</figure>
 	<p class="px-4 whitespace-pre-wrap font-tinos sm:text-lg text-neutral-800">
 		{data.article.content}

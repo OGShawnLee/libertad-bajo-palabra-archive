@@ -14,7 +14,7 @@
 </script>
 
 <article class="relative flex flex-col gap-4">
-	<img class="rounded-t-xl" src={article.image_url} alt={article.image_description} />
+	<img src={article.image_url} alt={article.image_description} />
 	<div class="px-2 flex flex-col gap-2">
 		<time class="time" datetime={article.created_at.toISOString()}>
 			Publicado el {formatter.format(article.created_at)}
@@ -28,7 +28,7 @@
 			{article.content.slice(0, 256) + '...'}
 		</p>
 		<a
-			class="absolute top-3 right-3 size-10 grid place-content-center outline-none border-2 border-transparent rounded-lg shadow-lg bg-white/75 backdrop-filter backdrop-blur-sm text-neutral-600 focus:(border-blue-600 text-blue-600 ring-1 ring-white) hover:text-blue-600"
+			class="absolute top-0 right-0 size-10 grid place-content-center outline-none border-2 border-transparent shadow-lg bg-white/75 backdrop-filter backdrop-blur-sm text-neutral-600 focus:(border-blue-600 text-blue-600 ring-1 ring-white) hover:text-blue-600"
 			href="/dashboard/article/edit/{article.id}"
 			aria-label="Editar Articulo"
 			title="Editar Articulo"
