@@ -26,17 +26,19 @@
 			<nav class="w-full flex items-center justify-between gap-12 text-neutral-500">
 				<div class="flex gap-9">
 					<a class="link" href="/articles"> Noticias </a>
-					<a class="link" href="/"> Opinion </a>
-					<a class="link" href="/"> Politica </a>
+					<a class="link" href="/"> Opinión </a>
+					<a class="link" href="/"> Política </a>
+					<a class="link" href="/"> Deportes </a>
 					<a class="link" href="/"> Cultura </a>
 					<a class="link" href="/"> Economía </a>
 					<a class="link" href="/"> Tecnología </a>
 				</div>
 				<div class="sm:hidden" role="separator"> | </div>
 				<div class="flex gap-6">
-					<a class="link" href="/"> Estatal </a>
-					<a class="link" href="/"> Nacional </a>
-					<a class="link" href="/"> Internacional </a>
+					<a class="link" href="/articles/local"> Local </a>
+					<a class="link" href="/articles/statal"> Estatal </a>
+					<a class="link" href="/articles/national"> Nacional </a>
+					<a class="link" href="/articles/international"> Internacional </a>
 				</div>
 			</nav>
 		</div>

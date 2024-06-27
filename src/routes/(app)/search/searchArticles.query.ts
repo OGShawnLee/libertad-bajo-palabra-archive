@@ -14,6 +14,7 @@ export type SearchArticlesReturns = Array<{
   "image_url": string;
   "image_description": string;
   "image_src": string;
+  "geographic_reach": ("LOCAL" | "STATAL" | "NATIONAL" | "INTERNATIONAL");
   "score": number;
 }>;
 
@@ -29,6 +30,7 @@ with collection := (
   image_url,
   image_description,
   image_src,
+  geographic_reach,
   score := collection.score
 } order by collection.object.created_at desc;`, args);
 

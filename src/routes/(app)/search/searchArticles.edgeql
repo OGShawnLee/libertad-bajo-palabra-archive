@@ -8,5 +8,6 @@ with collection := (
   image_url,
   image_description,
   image_src,
+  geographic_reach,
   score := collection.score
 } order by collection.object.created_at desc;
