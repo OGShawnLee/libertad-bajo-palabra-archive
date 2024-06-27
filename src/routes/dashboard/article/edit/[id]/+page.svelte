@@ -1,10 +1,11 @@
 <script>
-	import { TextArea, Uploader } from '$lib/components';
+	import { Select, TextArea, Uploader } from '$lib/components';
 	import { UpdateArticleSchema } from '$lib/schema';
 	import { Field } from 'formsnap';
 	import { ArrowRight } from 'lucide-svelte';
 	import { fileProxy, superForm as useSuperForm } from 'sveltekit-superforms';
 	import { valibot } from 'sveltekit-superforms/adapters';
+	import { GEOReach } from '$lib/schema';
 
 	export let data;
 
@@ -96,6 +97,15 @@
 					{constraints}
 				/>
 			</Field>
+			<div>
+				<Field {form} name="geographic-reach">
+					<Select
+						name="geographic-reach"
+						options={GEOReach.map(({ english, spanish }) => ({ value: english, label: spanish }))}
+						default={$input["geographic-reach"]}
+					/>
+				</Field>
+			</div>
 		</div>
 		<footer class="md:hidden">
 			<button

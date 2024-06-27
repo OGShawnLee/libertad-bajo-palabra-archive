@@ -79,6 +79,7 @@ const GEOReachSchema =
  * @field image-url - the url of the image returned by uploadthing
  * @field image-description - the description of the image
  * @field image-src - the source of the image
+ * @field geographic-reach - the geographic reach of the article (LOCAL, INTERNATIONAL, NATIONAL, STATE)
  * 
  * @note image is not requested from the db, it is only used for uploading a new image in the edit route
 */
@@ -89,7 +90,8 @@ export const ArticleSchema = object({
   "image-key": ImageKeySchema,
   "image-url": ImageURLSchema,
   "image-description": ImageDescriptionSchema,
-  "image-src": ImageSourceSchema
+  "image-src": ImageSourceSchema,
+  "geographic-reach": GEOReachSchema
 });
 
 /**
