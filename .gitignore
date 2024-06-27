@@ -23,3 +23,4 @@ vite.config.ts.timestamp-*
 # EdgeDB
 dbschema/migrations
 src/lib/edgeql-js
+src/lib/interfaces.ts
