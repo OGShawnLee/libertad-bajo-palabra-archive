@@ -1,8 +1,10 @@
-<script>
-	import { PencilRuler } from 'lucide-svelte';
+<script lang="ts">
 	import { formatter } from '$lib';
+	import { GEOReach } from '$lib/schema';
 
 	export let data;
+
+	const reach = GEOReach.find(({ english }) => english === data.article.geographic_reach)!.spanish;
 </script>
 
 <svelte:head>
@@ -10,19 +12,26 @@
 </svelte:head>
 
 <main class="grid gap-6 sm:max-w-2xl mx-auto">
-	<header class="px-4 grid gap-3">
+	<header class="px-4 grid gap-5">
 		<h1 class="font-bold text-black text-4xl">
 			{data.article.title}
 		</h1>
-		<div class="flex flex-wrap gap-x-3 gap-y-0">
-			<time class="time" datetime={data.article.created_at.toISOString()}>
+		<div class="flex items-start flex-col gap-2.5">
+			<div class="flex flex-wrap gap-x-3 gap-y-0">
+				<time class="time" datetime={data.article.created_at.toISOString()}>
 				Publicado el {formatter.format(data.article.created_at)}
 			</time>
 			{#if data.article.updated_at}
 				<time class="time" datetime={data.article.updated_at.toISOString()}>
 					Actualizado el {formatter.format(data.article.updated_at)}
 				</time>
-			{/if}
+				{/if}
+			</div>
+			<div class="flex items-center gap-1.25">
+				<a class="tag-link-blue" href="/articles/{data.article.geographic_reach.toLowerCase()}">
+					{reach}
+				</a>
+			</div>
 		</div>
 	</header>
 	<figure class="relative grid gap-3">

@@ -35,6 +35,10 @@ export default defineConfig({
     [/^button-link-(.*)$/, (match) => {
       return f("h-8 px-4 bg-transparent outline-none border-2 border-transparent text-{0}-600 focus:(bg-{0}-50 border-{0}) hover:text-{0}-300", match[1]);
     }],
+    // tag-link-big
+    [/^tag-link-(.*)$/, (match) => {
+      return f("h-8 px-3 grid place-content-center bg-transparent text-{0}-600 uppercase font-semibold text-xs outline-none border-2 border-{0}-100 hover:bg-{0}-50 focus:(border-{0}-600 bg-{0}-50)", match[1]);
+    }]
   ],
   presets: [
     PresetUno(),
