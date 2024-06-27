@@ -7,6 +7,7 @@
 </svelte:head>
 
 <main class="grid gap-4">
+	<h1 class="sr-only">LBP Noticias</h1>
 	<header class="flex items-center justify-between">
 		<h2 class="uppercase font-roboto text-black text-xl tracking-tight">Avenida Principal</h2>
 		<a
