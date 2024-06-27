@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { PencilRuler } from 'lucide-svelte';
 	import { formatter } from '$lib';
 
 	export let article: {
@@ -28,12 +27,12 @@
 			{article.content.slice(0, 256) + '...'}
 		</p>
 		<a
-			class="absolute top-0 right-0 size-10 grid place-content-center outline-none border-2 border-transparent shadow-lg bg-white/75 backdrop-filter backdrop-blur-sm text-neutral-600 focus:(border-blue-600 text-blue-600 ring-1 ring-white) hover:text-blue-600"
+			class="absolute bottom-full right-0 button-link-orange grid place-content-center text-sm"
 			href="/dashboard/article/edit/{article.id}"
 			aria-label="Editar Articulo"
 			title="Editar Articulo"
 		>
-			<PencilRuler />
+			Editar Articulo
 		</a>
 	</div>
 </article>

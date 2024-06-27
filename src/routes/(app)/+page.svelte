@@ -10,7 +10,7 @@
 	<header class="flex items-center justify-between">
 		<h2 class="uppercase font-roboto text-black text-xl tracking-tight">Avenida Principal</h2>
 		<a
-			class="px-3 h-8 grid place-content-center text-blue-600 hover:(text-blue-300)"
+			class="button-link-blue grid place-content-center"
 			href="/articles/"
 		>
 			Ver más

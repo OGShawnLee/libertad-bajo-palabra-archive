@@ -26,22 +26,19 @@
 		</div>
 	</header>
 	<figure class="relative grid gap-3">
+		<a
+			class="absolute bottom-full right-0 button-link-orange grid place-content-center"
+			href="/dashboard/article/edit/{data.article.id}"
+			aria-label="Editar Articulo"
+			title="Editar Articulo"
+		>
+			Editar Articulo
+		</a>
 		<img
 			class="w-full aspect-ratio-auto object-cover object-center"
 			src={data.article.image_url}
 			alt={data.article.image_url}
 		/>
-		<a
-			class="absolute top-0 right-0 h-12 px-8 flex items-center gap-3 outline-none border-2 border-transparent shadow-lg bg-white/75 backdrop-filter backdrop-blur-sm text-neutral-600 focus:(border-blue-600 text-blue-600 ring-1 ring-white) hover:text-blue-600"
-			href="/dashboard/article/edit/{data.article.id}"
-			aria-label="Editar Articulo"
-			title="Editar Articulo"
-		>
-		<span class="uppercase font-medium">
-			Editar Articulo
-		</span>
-			<PencilRuler />
-		</a>
 		<figcaption class="px-4 font-tinos text-sm">
 			<span>
 				{data.article.image_description}
