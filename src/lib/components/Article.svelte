@@ -40,6 +40,6 @@
 
 <style>
 	img {
-		aspect-ratio: 16 / 10;
+		aspect-ratio: 3 / 2;
 	}
 </style>
