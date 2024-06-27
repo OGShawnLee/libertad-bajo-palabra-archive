@@ -14,10 +14,16 @@ const ContentSchema = pipe(
   trim()
 );
 
-const ImageSchema = pipe(
+const ImageFileSchema = pipe(
   instance(File, "Imagen debe ser un archivo"),
   // mimeType(["image/jpg, image/jpeg, image/png", "image/webp"], "Imagen debe ser un archivo de imagen"),
   maxSize(1024 * 1024 * 4, "Imagen debe pesar menos de 4MB")
+);
+
+const ImageKeySchema = pipe(
+  string(),
+  minLength(12, "Clave de imagen debe tener al menos 12 caracteres"),
+  trim()
 );
 
 const ImageDescriptionSchema = pipe(
@@ -34,15 +40,6 @@ const ImageSourceSchema = pipe(
   trim()
 );
 
-
-export const ArticleSchema = object({
-  title: TitleSchema,
-  content: ContentSchema,
-  image: ImageSchema,
-  "image-description": ImageDescriptionSchema,
-  "image-src": ImageSourceSchema
-}); 
-
 const ImageURLSchema = pipe(
   string(),
   minLength(3, "URL de imagen debe tener al menos 3 caracteres"),
@@ -50,10 +47,74 @@ const ImageURLSchema = pipe(
   trim()
 ); 
 
+/**
+ * Article Schema
+ * Used for loading articles from the db and loading them in the edit route
+ * @field title - the title of the article
+ * @field content - the content of the article
+ * @field image - the image file to upload
+ * @field image-key - the key of the image returned by uploadthing
+ * @field image-url - the url of the image returned by uploadthing
+ * @field image-description - the description of the image
+ * @field image-src - the source of the image
+ * 
+ * @note image is not requested from the db, it is only used for uploading a new image in the edit route
+*/
+export const ArticleSchema = object({
+  title: TitleSchema,
+  content: ContentSchema,
+  image: optional(ImageFileSchema),
+  "image-key": ImageKeySchema,
+  "image-url": ImageURLSchema,
+  "image-description": ImageDescriptionSchema,
+  "image-src": ImageSourceSchema
+});
+
+/**
+ * Upload Article Schema
+ * Used for uploading articles
+ * @field title - the title of the article
+ * @field content - the content of the article
+ * @field image - the image file to upload
+ * @field image-description - the description of the image
+ * @field image-src - the source of the image
+*/
+export const UploadArticleSchema = object({
+  title: TitleSchema,
+  content: ContentSchema,
+  image: ImageFileSchema,
+  "image-description": ImageDescriptionSchema,
+  "image-src": ImageSourceSchema
+}); 
+
+/**
+ * Update Article Schema
+ * Used for updating articles
+ * @field title - the title of the article
+ * @field content - the content of the article
+ * @field image - the image optional file to upload and replace the old one with
+ * @field image-key - the key of the original article image returned by uploadthing
+ * @field image-url - the url of the original image returned by uploadthing
+ * @field image-description - the description of the image
+ * @field image-src - the source of the image
+ * 
+ * @note if image is not provided, the original image will be kept. 
+ * @note if image is provided, image-key and image-url must be present to delete the original image
+*/
+export const UpdateArticleSchema = object({
+  title: TitleSchema,
+  content: ContentSchema,
+  image: optional(ImageFileSchema),
+  "image-key": ImageKeySchema,
+  "image-url": ImageURLSchema,
+  "image-description": ImageDescriptionSchema,
+  "image-src": ImageSourceSchema,
+})
+
 export const DraftSchema = object({
   title: TitleSchema,
   content: optional(ContentSchema),
-  image: optional(ImageSchema),
+  image: optional(ImageFileSchema),
   "image-url": optional(ImageURLSchema),
   "image-description": optional(ImageDescriptionSchema),
   "image-src": optional(ImageSourceSchema)

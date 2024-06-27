@@ -1,6 +1,6 @@
 import e from "$lib/edgeql-js"
 import { useAwait } from "$lib";
-import { ArticleSchema } from "$lib/schema"
+import { UploadArticleSchema } from "$lib/schema"
 import { error, redirect } from "@sveltejs/kit";
 import { createClient } from "edgedb";
 import { fail, superValidate as useSuperValidate } from "sveltekit-superforms"
@@ -9,13 +9,13 @@ import { uploadFile, uploadthing } from "$lib/server/uploadthing.js";
 
 export async function load() {
   return {
-    form: await useSuperValidate(valibot(ArticleSchema))
+    form: await useSuperValidate(valibot(UploadArticleSchema))
   }
 }
 
 export const actions = {
   async default(event) {
-    const form = await useSuperValidate(event, valibot(ArticleSchema))
+    const form = await useSuperValidate(event, valibot(UploadArticleSchema))
     
     if (form.valid === false) {
       return fail(400, form);
@@ -32,6 +32,7 @@ export const actions = {
 				.insert(e.Article, {
 					title: form.data.title,
 					content: form.data.content,
+          image_key: upload.data.key,
 					image_url: upload.data.url,
 					image_description: form.data["image-description"],
 					image_src: form.data["image-src"]

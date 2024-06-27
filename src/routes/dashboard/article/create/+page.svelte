@@ -1,18 +1,18 @@
 <script>
 	import { TextArea, Uploader } from '$lib/components';
-	import { ArticleSchema } from '$lib/schema';
+	import { UploadArticleSchema } from '$lib/schema';
 	import { Field } from 'formsnap';
 	import { ArrowRight } from 'lucide-svelte';
 	import { fileProxy, superForm as useSuperForm } from 'sveltekit-superforms';
 	import { valibot } from 'sveltekit-superforms/adapters';
 
 	export let data;
-
+	
 	const form = useSuperForm(data.form, {
-		validators: valibot(ArticleSchema)
+		validators: valibot(UploadArticleSchema)
 	});
 	const { form: input, enhance, submitting } = form;
-	const files= fileProxy(form, 'image');
+	const files = fileProxy(form, 'image');
 
 	$: console.log(files)
 </script>

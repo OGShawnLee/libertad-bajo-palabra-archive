@@ -8,6 +8,7 @@ module default {
       constraint min_len_value(128);
       constraint max_len_value(4096);
     }
+    image_key: str;
     image_url: str {
       constraint max_len_value(256);
     }
@@ -43,6 +44,7 @@ module default {
 
   type Article extending Record {
     overloaded required content;
+    overloaded required image_key;
     overloaded required image_url;
     overloaded required image_description;
     overloaded required image_src;

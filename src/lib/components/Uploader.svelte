@@ -4,6 +4,7 @@
 
 	export let files: FileList;
 	export let imageURL = "";
+	export let imageKey = "";
 	
 	let imagePathURL = imageURL;
 	let inputRef: HTMLInputElement;
@@ -60,6 +61,7 @@
 			</button>
       {/if}
       
+			<input type="hidden" name="image-key" value={imageKey} />
 			<input type="hidden" name="image-url" value={imageURL} />
 			<input
 				class="hidden"

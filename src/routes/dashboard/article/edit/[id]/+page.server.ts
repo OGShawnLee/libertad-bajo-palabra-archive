@@ -4,7 +4,7 @@ import { error, redirect } from "@sveltejs/kit";
 import { createClient } from "edgedb";
 import { fail, withFiles, superValidate as useSuperValidate } from "sveltekit-superforms";
 import { valibot } from "sveltekit-superforms/adapters";
-import { DraftSchema } from "$lib/schema";
+import { ArticleSchema, UpdateArticleSchema } from "$lib/schema";
 import { uploadFile, uploadthing } from "$lib/server/uploadthing";
 
 export async function load(event) {
@@ -15,9 +15,10 @@ export async function load(event) {
       title: true,
       content: true,
       created_at: true,
+      "image-key": article.image_key,
+      "image-url": article.image_url,
       "image-description": article.image_description,
       "image-src": article.image_src,
-      "image-url": article.image_url,
       filter_single: {
         id: event.params.id
       }
@@ -30,7 +31,7 @@ export async function load(event) {
 
   if (result.data) {
     return {
-      form: await useSuperValidate(result.data, valibot(DraftSchema))
+      form: await useSuperValidate(result.data, valibot(ArticleSchema))
     }
   }
 
@@ -39,13 +40,14 @@ export async function load(event) {
 
 export const actions = {
   async default(event) {
-    const form = await useSuperValidate(event, valibot(DraftSchema));
+    const form = await useSuperValidate(event, valibot(UpdateArticleSchema));
 
     if (form.valid === false) {
       return fail(400, form);
     }
 
     let imageURL = form.data["image-url"];
+    let imageKey = form.data["image-key"];
     if (form.data.image) {
       // UPLOAD NEW IMAGE
       const upload = await uploadFile(form.data.image);
@@ -55,9 +57,10 @@ export const actions = {
       }
 
       // DELETE OLD IMAGE
-      if (imageURL) uploadthing.deleteFiles(imageURL);
+      uploadthing.deleteFiles(imageKey);
 
       imageURL = upload.data.url;
+      imageKey = upload.data.key;
     }
 
     const client = createClient();
@@ -68,7 +71,8 @@ export const actions = {
           content: form.data.content,
           image_description: form.data["image-description"],
           image_src: form.data["image-src"],
-          image_url: imageURL
+          image_key: imageKey,
+          image_url: imageURL,
         },
         filter_single: {
           id: event.params.id
@@ -77,7 +81,7 @@ export const actions = {
     });
 
     if (result.failed) {
-      if (imageURL) uploadthing.deleteFiles(imageURL);
+      if (form.data.image) uploadthing.deleteFiles(imageKey);
       throw error(500, { message: "No ha sido posible actualizar noticia. Intente más tarde." });
     }
 
