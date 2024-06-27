@@ -15,7 +15,7 @@
       Mostrando {data.articles.length} articulos
     </span>
   </header>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+  <div class="article-collection">
     {#each data.articles as article (article.id)}
       <Article {article} />
     {/each}
