@@ -4,7 +4,7 @@
 	"private": true,
 	"scripts": {
 		"dev": "vite dev",
-		"build": "vite build",
+		"build": "pnpm codegen && vite build",
 		"preview": "vite preview",
 		"migrate": "edgedb migration create && edgedb migration apply && pnpm codegen",
 		"codegen": "npx @edgedb/generate edgeql-js --output-dir src/lib/edgeql-js",
