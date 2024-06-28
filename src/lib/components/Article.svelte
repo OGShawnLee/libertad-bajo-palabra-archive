@@ -28,12 +28,12 @@
 			<time class="time" datetime={article.created_at.toISOString()}>
 				Publicado el {formatter.format(article.created_at)}
 			</time>
-			<h3 class="font-bold text-black text-xl lg:text-2xl">
+			<h3 class="font-bold text-black text-xl 2xl:text-2xl">
 				<a class="link-dark" href="/article/{article.id}">
 					{article.title}
 				</a>
 			</h3>
-			<p class="whitespace-pre-wrap font-tinos text-neutral-800 md:text-lg">
+			<p class="whitespace-pre-wrap font-tinos text-neutral-800 2xl:text-lg">
 				{article.content.slice(0, 256) + '...'}
 			</p>
 		</div>
