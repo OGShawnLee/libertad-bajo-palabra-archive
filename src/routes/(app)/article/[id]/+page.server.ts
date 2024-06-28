@@ -1,33 +1,20 @@
-import e from "$lib/edgeql-js"
 import { useAwait } from "$lib";
-import { error } from "@sveltejs/kit";
 import { createClient } from "edgedb";
+import { getArticle } from "$lib/queries.js";
+import { error } from "@sveltejs/kit";
 
 export async function load(event) {
   const client = createClient();
-  const result = await useAwait(() => 
-    e.select(e.Article, () => ({
-      id: true,
-      title: true,
-      content: true,
-      created_at: true,
-      updated_at: true,
-      image_description: true,
-      image_src: true,
-      image_url: true,
-      geographic_reach: true,
-      filter_single: {
-        id: event.params.id
-      }
-    })).run(client)
+  const result = await useAwait(() =>
+    getArticle(client, { id: event.params.id })
   );
 
   if (result.failed) {
     throw error(500, { message: "No ha sido posible cargar la noticia, intente más tarde." });
   }
 
-  if (result.data) {
-    return { article: result.data }
+  if (result.data.article) {
+    return result.data as { article: NonNullable<typeof result.data.article>, related: typeof result.data.related };
   }
 
   throw error(404, { message: "La noticia no existe." });
