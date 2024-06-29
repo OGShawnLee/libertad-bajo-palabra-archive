@@ -13,8 +13,6 @@
 	});
 	const { form: input, enhance, submitting } = form;
 	const files = fileProxy(form, 'image');
-
-	$: console.log(files);
 </script>
 
 <svelte:head>
