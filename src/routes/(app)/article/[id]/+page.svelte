@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { Article } from '$lib/components';
 	import { formatter } from '$lib';
-	import { GEOReach } from '$lib/schema';
+	import { GEOReachLabel } from '$lib/schema';
 
 	export let data;
 
-	const reach = GEOReach.find(({ english }) => english === data.article.geographic_reach)!.spanish;
+	const reach = GEOReachLabel[data.article.geographic_reach];
 </script>
 
 <svelte:head>

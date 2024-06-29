@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { Article } from "$lib/interfaces" 
 	import { formatter } from '$lib';
-	import { GEOReach } from '$lib/schema';
+	import { GEOReachLabel } from '$lib/schema';
 
 	export let article: Omit<Article, "image_key">
 
-	const reach = GEOReach.find(({ english }) => english === article.geographic_reach)!.spanish;
+	const reach = GEOReachLabel[article.geographic_reach];
 </script>
 
 <article class="relative">

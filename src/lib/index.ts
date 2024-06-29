@@ -21,3 +21,11 @@ export const formatter = new Intl.DateTimeFormat('es-MX', {
   hour: 'numeric',
   minute: 'numeric',
 })
+
+export function getKeysOf<T extends object>(object: T) {
+  return Object.keys(object) as (keyof T)[];
+}
+
+export function getEntriesOf<T extends object>(object: T) {
+  return Object.entries(object) as [keyof T, T[keyof T]][];
+}

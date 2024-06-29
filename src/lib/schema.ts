@@ -1,3 +1,5 @@
+import type { GEOReach } from "$lib/interfaces"
+import { getEntriesOf, getKeysOf } from "$lib";
 import { instance, maxLength, maxSize, minLength, object, optional, pipe, string, trim, picklist, check } from "valibot"
 
 const TitleSchema = pipe(
@@ -47,27 +49,26 @@ const ImageURLSchema = pipe(
   trim()
 );
 
-export const GEOReach = [
-  {
-    english: "LOCAL",
-    spanish: "Local",
-  },
-  {
-    english: "STATAL",
-    spanish: "Estatal"
-  },
-  {
-    english: "NATIONAL",
-    spanish: "Nacional"
-  },
-  {
-    english: "INTERNATIONAL",
-    spanish: "Internacional"
-  },
-] as const;
+/**
+ * Object mapping of GEOReach values to their Spanish label
+ * @field INTERNATIONAL - International
+ * @field NATIONAL - Nacional
+ * @field STATAL - Estatal
+ * @field LOCAL - Local
+*/
+export const GEOReachLabel: {
+  [P in GEOReach]: string
+} = {
+  INTERNATIONAL: "Internacional",
+  NATIONAL: "Nacional",
+  STATAL: "Estatal",
+  LOCAL: "Local"
+}
+
+export const GEOReachPairings = getEntriesOf(GEOReachLabel);
 
 const GEOReachSchema =
-  picklist(GEOReach.map((reach) => reach.english), "Alcance debe ser uno de los valores permitidos.");
+  picklist(getKeysOf(GEOReachLabel), "Alcance debe ser uno de los valores permitidos.");
 
 /**
  * Article Schema

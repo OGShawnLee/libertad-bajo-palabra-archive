@@ -1,6 +1,6 @@
 <script>
 	import { Select, TextArea, Uploader } from '$lib/components';
-	import { GEOReach, UploadArticleSchema } from '$lib/schema';
+	import { GEOReachPairings, UploadArticleSchema } from '$lib/schema';
 	import { Field } from 'formsnap';
 	import { ArrowRight } from 'lucide-svelte';
 	import { fileProxy, superForm as useSuperForm } from 'sveltekit-superforms';
@@ -96,7 +96,7 @@
 				<Field {form} name="geographic-reach">
 					<Select
 						name="geographic-reach"
-						options={GEOReach.map(({ english, spanish }) => ({ value: english, label: spanish }))}
+						options={GEOReachPairings.map(([english, spanish]) => ({ value: english, label: spanish }))}
 						default="NATIONAL"
 					/>
 				</Field>
