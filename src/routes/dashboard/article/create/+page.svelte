@@ -1,6 +1,6 @@
-<script>
+<script lang="ts">
 	import { Select, TextArea, Uploader } from '$lib/components';
-	import { GEOReachPairings, UploadArticleSchema } from '$lib/schema';
+	import { GEOReachPairings, UploadArticleSchema, getGEOReachValue } from '$lib/schema';
 	import { Field } from 'formsnap';
 	import { ArrowRight } from 'lucide-svelte';
 	import { fileProxy, superForm as useSuperForm } from 'sveltekit-superforms';
@@ -92,15 +92,14 @@
 					{constraints}
 				/>
 			</Field>
-			<div>
-				<Field {form} name="geographic-reach">
-					<Select
-						name="geographic-reach"
-						options={GEOReachPairings.map(([english, spanish]) => ({ value: english, label: spanish }))}
-						default="NATIONAL"
-					/>
-				</Field>
-			</div>
+			<Field {form} name="geographic-reach">
+				<Select
+					label="Alcance Geográfico"
+					placeholder="Seleccione un alcance geográfico"
+					default={getGEOReachValue('NATIONAL')}
+					pairings={GEOReachPairings}
+				/>
+			</Field>
 		</div>
 		<footer class="md:hidden">
 			<button

@@ -70,6 +70,10 @@ export const GEOReachPairings = getEntriesOf(GEOReachLabel);
 const GEOReachSchema =
   picklist(getKeysOf(GEOReachLabel), "Alcance debe ser uno de los valores permitidos.");
 
+export function getGEOReachValue(reach: GEOReach) {
+  return { value: reach, label: GEOReachLabel[reach] };
+}
+
 /**
  * Article Schema
  * Used for loading articles from the db and loading them in the edit route
