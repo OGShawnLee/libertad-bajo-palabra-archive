@@ -36,7 +36,8 @@ export const actions = {
 					image_url: upload.data.url,
 					image_description: form.data["image-description"],
 					image_src: form.data["image-src"],
-          geographic_reach: form.data["geographic-reach"]
+          geographic_reach: form.data["geographic-reach"],
+          topics: form.data.topics
 				})
 				.run(client);
 		});

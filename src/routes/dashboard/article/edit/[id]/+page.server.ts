@@ -20,6 +20,7 @@ export async function load(event) {
       "image-description": article.image_description,
       "image-src": article.image_src,
       "geographic-reach": article.geographic_reach,
+      topics: article.topics,
       filter_single: {
         id: event.params.id
       }
@@ -74,7 +75,8 @@ export const actions = {
           image_src: form.data["image-src"],
           image_key: imageKey,
           image_url: imageURL,
-          geographic_reach: form.data["geographic-reach"]
+          geographic_reach: form.data["geographic-reach"],
+          topics: form.data.topics
         },
         filter_single: {
           id: event.params.id

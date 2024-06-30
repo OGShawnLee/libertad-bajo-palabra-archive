@@ -12,6 +12,7 @@ export function findArticlesByGEOReach(reach: GEOReach, order: typeof e.ASC | ty
     image_src: true,
     geographic_reach: true,
     image_key: false,
+    topics: true,
     filter: e.op(article.geographic_reach, "=", e.GEOReach[reach]),
     order_by: {
       expression: article.created_at,

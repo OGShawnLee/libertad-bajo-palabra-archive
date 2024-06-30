@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Article } from '$lib/components';
 	import { formatter } from '$lib';
-	import { GEOReachLabel } from '$lib/schema';
+	import { GEOReachLabel, TopicLabel } from '$lib/schema';
 
 	export let data;
 
@@ -33,6 +33,11 @@
 					<a class="tag-link-blue" href="/articles/{data.article.geographic_reach.toLowerCase()}">
 						{reach}
 					</a>
+					{#each data.article.topics as topic (topic)}
+						<a class="tag-link-indigo" href="/articles/{topic.toLowerCase()}">
+							{TopicLabel[topic]}
+						</a>
+					{/each}
 				</div>
 			</div>
 		</header>

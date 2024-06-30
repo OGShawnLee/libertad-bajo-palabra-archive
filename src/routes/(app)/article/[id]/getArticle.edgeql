@@ -10,6 +10,7 @@ select {
     image_description,
     image_src,
     geographic_reach,
+    topics,
   }),
   related := (
     select Article {
@@ -21,7 +22,8 @@ select {
         image_url,
         image_description,
         image_src,
-        geographic_reach
+        geographic_reach,
+        topics,
     } filter 
       .id != <uuid>$id and 
       article.geographic_reach = .geographic_reach and

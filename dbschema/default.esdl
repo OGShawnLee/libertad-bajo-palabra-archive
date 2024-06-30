@@ -1,5 +1,8 @@
 module default {
   scalar type GEOReach extending enum<LOCAL, STATAL, NATIONAL, INTERNATIONAL>;
+  scalar type Topic extending enum<
+    CRIME, CULTURE, ECONOMY, EDUCATION, ENTERTAINMENT, ENVIRONMENT, HEALTH, POLITICS, PRESS_RELEASE, SCIENCE, SOCIETY, SPORTS, TECHNOLOGY, OTHER
+  >;
 
   type Record {
     required title: str {
@@ -31,6 +34,12 @@ module default {
     }
     updated_at: datetime {
       rewrite update using(datetime_of_statement())
+    }
+    required topics: array<Topic> {
+      constraint expression on (
+        len(__subject__) >= 1 and len(__subject__) <= 4
+      );
+      default := [Topic.OTHER];
     }
 
     index fts::index on ((

@@ -1,7 +1,7 @@
 import { useAwait } from "$lib";
 import { error } from "@sveltejs/kit";
 import { createClient } from "edgedb";
-import { searchArticles } from "./searchArticles.query"
+import { searchArticles } from "$lib/queries"
 
 function isNullish(value: unknown): value is null | undefined {
   return value === null || value === undefined;
@@ -20,10 +20,9 @@ export async function load(event) {
 
   const client = createClient();
   const collection = await useAwait(() => searchArticles(client, { term }));
-
   if (collection.failed) {
     throw error(500, { message: "No ha sido posible cargar las noticias, intente más tarde." });
   }
-
+  
   return { articles: collection.data, count: collection.data.length, term }
 }

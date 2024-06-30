@@ -27,11 +27,12 @@
 				<div class="flex gap-9">
 					<a class="link min-w-max" href="/articles"> Avenida Principal </a>
 					<a class="link" href="/"> Opinión </a>
-					<a class="link" href="/"> Política </a>
-					<a class="link" href="/"> Deportes </a>
-					<a class="link" href="/"> Cultura </a>
-					<a class="link" href="/"> Economía </a>
-					<a class="link" href="/"> Tecnología </a>
+					<a class="link" href="/articles/politics"> Política </a>
+					<a class="link" href="/articles/crime"> Crimen </a>
+					<a class="link" href="/articles/sports"> Deportes </a>
+					<a class="link" href="/articles/culture"> Cultura </a>
+					<a class="link" href="/articles/economy"> Economía </a>
+					<a class="link" href="/articles/technology"> Tecnología </a>
 				</div>
 				<div class="sm:hidden" role="separator"> | </div>
 				<div class="flex gap-6">

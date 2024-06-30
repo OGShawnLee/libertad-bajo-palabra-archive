@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { Select, TextArea, Uploader } from '$lib/components';
-	import { GEOReachPairings, UploadArticleSchema, getGEOReachValue } from '$lib/schema';
+	import { GEOReachPairings, TopicPairings, UploadArticleSchema, getGEOReachValue, getTopicValue } from '$lib/schema';
 	import { Field } from 'formsnap';
 	import { ArrowRight } from 'lucide-svelte';
 	import { fileProxy, superForm as useSuperForm } from 'sveltekit-superforms';
 	import { valibot } from 'sveltekit-superforms/adapters';
-
+	
 	export let data;
 
 	const form = useSuperForm(data.form, {
@@ -98,6 +98,20 @@
 					placeholder="Seleccione un alcance geográfico"
 					default={getGEOReachValue('NATIONAL')}
 					pairings={GEOReachPairings}
+				/>
+			</Field>
+			<Field {form} name="topics">
+				<Select
+					label="Categorías"
+					placeholder="Seleccione categorías"
+					default={$input["topics"].map(getTopicValue)}
+					pairings={TopicPairings}
+					multiple
+					on:change={(event) => {
+						if (Array.isArray(event.detail)) {
+							$input["topics"] = event.detail.map((topic) => topic.value);
+						}
+					}}
 				/>
 			</Field>
 		</div>
