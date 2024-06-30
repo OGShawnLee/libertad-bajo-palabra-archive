@@ -6,7 +6,7 @@
 		"dev": "vite dev",
 		"build": "pnpm generate && vite build",
 		"preview": "vite preview",
-		"migrate": "edgedb migration create && edgedb migration apply && pnpm codegen",
+		"migrate": "edgedb migration create && edgedb migration apply && pnpm generate",
 		"codegen": "npx @edgedb/generate edgeql-js --output-dir src/lib/edgeql-js",
 		"queries": "npx @edgedb/generate queries --file src/lib/queries",
 		"generate": "pnpm codegen && pnpm queries && pnpm interfaces",
