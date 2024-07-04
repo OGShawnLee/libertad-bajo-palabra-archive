@@ -3,9 +3,9 @@
 	import { ImageUp } from 'lucide-svelte';
 
 	export let files: FileList;
-	export let imageURL = "";
-	export let imageKey = "";
-	
+	export let imageURL = '';
+	export let imageKey = '';
+
 	let imagePathURL = imageURL;
 	let inputRef: HTMLInputElement;
 
@@ -19,21 +19,23 @@
 	}
 
 	function isValidImageType(type: string) {
-    return type === 'image/jpg' || type === 'image/jpeg' || type === 'image/png' || type === 'image/webp';
+		return (
+			type === 'image/jpg' || type === 'image/jpeg' || type === 'image/png' || type === 'image/webp'
+		);
 	}
 
 	function getImageFilePathURL(file: File) {
-    console.log(file)
+		console.log(file);
 		return new Promise<string>((resolve, reject) => {
 			if (isValidImageType(file.type)) {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = () => {
-          resolve(reader.result as string);
-        };
-      } else {
-        reject("Invalid Image Type");
-      }
+				const reader = new FileReader();
+				reader.readAsDataURL(file);
+				reader.onload = () => {
+					resolve(reader.result as string);
+				};
+			} else {
+				reject('Invalid Image Type');
+			}
 		});
 	}
 </script>
@@ -43,35 +45,34 @@
 		<label for="image" class="input-group-label px-4">Imagen</label>
 
 		{#if imagePathURL}
-    <div class="relative">
-
-      <img class="rounded-md shadow-lg" src={imagePathURL} alt="" />
-			<button 
-        class="absolute size-10 top-3 right-3 grid place-content-center outline-none bg-white border-2 border-transparent rounded-md shadow-lg focus:(text-black border-blue-600) hover:text-black" 
-        type="button" 
-        on:click={() => inputRef.click()}
-      >
-        <ImageUp />
-			</button>
-    </div>
+			<div class="relative">
+				<img class="rounded-md shadow-lg" src={imagePathURL} alt="" />
+				<button
+					class="absolute size-10 top-3 right-3 grid place-content-center outline-none bg-white border-2 border-transparent rounded-md shadow-lg focus:(text-black border-blue-600) hover:text-black"
+					type="button"
+					on:click={() => inputRef.click()}
+				>
+					<ImageUp />
+				</button>
+			</div>
 		{:else}
 			<button class="button-form button-form--side" type="button" on:click={() => inputRef.click()}>
 				Subir
 				<ImageUp class="button-form-icon" />
 			</button>
-      {/if}
-      
-			<input type="hidden" name="image-key" value={imageKey} />
-			<input type="hidden" name="image-url" value={imageURL} />
-			<input
-				class="hidden"
-				type="file"
-				accept="image/jpg, image/jpeg, image/png, image/webp"
-				bind:this={inputRef}
-				bind:files
-				{...attrs}
-			/>
-      
+		{/if}
+
+		<input type="hidden" name="image-key" value={imageKey} />
+		<input type="hidden" name="image-url" value={imageURL} />
+		<input
+			class="hidden"
+			type="file"
+			accept="image/jpg, image/jpeg, image/png, image/webp"
+			bind:this={inputRef}
+			bind:files
+			{...attrs}
+		/>
+
 		<FieldErrors class="input-group-error" />
 	</Control>
 </div>
