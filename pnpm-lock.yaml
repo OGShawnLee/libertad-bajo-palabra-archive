@@ -41,6 +41,9 @@ importers:
       lucide-svelte:
         specifier: ^0.396.0
         version: 0.396.0(svelte@4.2.18)
+      mode-watcher:
+        specifier: ^0.3.1
+        version: 0.3.1(svelte@4.2.18)
       prettier:
         specifier: ^3.1.1
         version: 3.3.2
@@ -1148,6 +1151,11 @@ packages:
 
   mlly@1.7.1:
     resolution: {integrity: sha512-rrVRZRELyQzrIUAVMHxP97kv+G786pHmOKzuFII8zDYahFBS7qnHh2AlYSl1GAHhaMPCz6/oHjVMcfFYgFYHgA==}
+
+  mode-watcher@0.3.1:
+    resolution: {integrity: sha512-inghSVSXpEENV0SHM98+AvjDmTOjh9EJIrJXMScK42GNkDm5QJL7a/nZQ8M8i8RK7loFHqsQKBKdlXfw5e5C4w==}
+    peerDependencies:
+      svelte: ^4.0.0 || ^5.0.0-next.1
 
   mri@1.2.0:
     resolution: {integrity: sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA==}
@@ -2755,6 +2763,10 @@ snapshots:
       pathe: 1.1.2
       pkg-types: 1.1.1
       ufo: 1.5.3
+
+  mode-watcher@0.3.1(svelte@4.2.18):
+    dependencies:
+      svelte: 4.2.18
 
   mri@1.2.0: {}
 
