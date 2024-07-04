@@ -1,56 +1,95 @@
 <script lang="ts">
 	import type { Article } from '$lib/interfaces';
-	import { formatter } from '$lib';
-	import { GEOReachLabel, TopicLabel } from '$lib/schema';
+	import Tag from '$lib/components/Tag.svelte';
+	import Time from '$lib/components/Time.svelte';
+	import { CalendarPlus } from 'lucide-svelte';
 
 	export let article: Omit<Article, 'image_key'>;
-
-	const reach = GEOReachLabel[article.geographic_reach];
+	export let variant: 'large' | 'medium' | 'small' | 'smallest';
 </script>
 
-<article class="relative">
-	<div class="flex justify-between">
-		<div class="px-4 h-8 grid place-content-center bg-neutral-100">
-			<span class="uppercase text-neutral-600 text-sm">{reach}</span>
-		</div>
-		<a
-			class="button-link-orange grid place-content-center text-sm"
-			href="/dashboard/article/edit/{article.id}"
-			aria-label="Editar Articulo"
-			title="Editar Articulo"
-		>
-			Editar Articulo
-		</a>
-	</div>
-	<div class="flex flex-col gap-4">
-		<img src={article.image_url} alt={article.image_description} />
-		<div class="px-2 flex flex-col gap-2">
-			<time class="time" datetime={article.created_at.toISOString()}>
-				Publicado el {formatter.format(article.created_at)}
-			</time>
-			<div class="flex flex-col-reverse">
-				<h3 class="font-bold text-black text-xl 2xl:text-2xl">
-					<a class="link-dark" href="/article/{article.id}">
-						{article.title}
-					</a>
-				</h3>
-				<section>
-					<h4 class="sr-only">Categorías</h4>
-					<div class="space-x-2.5">
-						{#each article.topics as topic (topic)}
-						<span class="uppercase text-indigo-600 text-xs">
-							{TopicLabel[topic]}
-						</span>
-						{/each}
-					</div>
-				</section>
+{#if variant === 'large'}
+	<article class="flex flex-col gap-4">
+		<img class="rounded-lg" src={article.image_url} alt={article.image_description} />
+		<header class="px-4">
+			<div class="tag-container">
+				<Tag variant="geo-reach" size="big" value={article.geographic_reach} />
+				{#each article.topics as category (category)}
+					<Tag variant="category" size="big" value={category} />
+				{/each}
 			</div>
-			<p class="mt-2 whitespace-pre-wrap font-tinos text-neutral-800 2xl:text-lg">
-				{article.content.slice(0, 256) + '...'}
-			</p>
+			<h2 class="font-bold text-top-light dark:text-top text-2xl lg:text-4xl">
+				<a class="link-darker" href="/article/{article.id}">
+					{article.title}
+				</a>
+			</h2>
+			<div class="mt-2">
+				<Time time={article.created_at} icon={CalendarPlus} small />
+			</div>
+		</header>
+	</article>
+{/if}
+
+{#if variant === 'medium'}
+	<article class="flex flex-col gap-4">
+		<img class="rounded-lg" src={article.image_url} alt={article.image_description} />
+		<div class="grid gap-2">
+			<header class="px-4">
+				<div class="tag-container">
+				<Tag variant="geo-reach" size="small" value={article.geographic_reach} />
+				{#each article.topics as category (category)}
+					<Tag variant="category" size="small" value={category} />
+				{/each}
+			</div>
+			<h2 class="font-bold text-top-light dark:text-top text-2xl md:text-lg">
+				<a class="link-darker" href="/article/{article.id}">
+					{article.title}
+				</a>
+			</h2>
+		</header>
+		<div class="px-4">
+			<Time time={article.created_at} icon={CalendarPlus} small />
 		</div>
 	</div>
-</article>
+	</article>
+{/if}
+
+{#if variant === 'small'}
+	<article class="flex flex-col gap-4">
+		<img class="rounded-lg" src={article.image_url} alt={article.image_description} />
+		<header class="px-4">
+			<div class="tag-container">
+				<Tag variant="geo-reach" size="small" value={article.geographic_reach} />
+				{#each article.topics as category (category)}
+					<Tag variant="category" size="small" value={category} />
+				{/each}
+			</div>
+			<h2 class="font-bold text-top-light dark:text-top md:text-lg">
+				<a class="link-darker" href="/article/{article.id}">
+					{article.title}
+				</a>
+			</h2>
+		</header>
+	</article>
+{/if}
+
+{#if variant === 'smallest'}
+	<article class="flex flex-col gap-4">
+		<header class="px-4">
+			<div class="tag-container">
+				<Tag variant="geo-reach" size="small" value={article.geographic_reach} />
+				{#each article.topics as category (category)}
+					<Tag variant="category" size="small" value={category} />
+				{/each}
+			</div>
+			<h2 class="font-bold text-top-light dark:text-top">
+				<a class="link-darker" href="/article/{article.id}">
+					{article.title}
+				</a>
+			</h2>
+		</header>
+	</article>
+{/if}
 
 <style>
 	img {

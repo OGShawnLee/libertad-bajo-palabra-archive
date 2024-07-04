@@ -1,5 +1,14 @@
 export { default as Article } from './Article.svelte';
-export { default as Select } from './Select.svelte'; 
+export { default as ArticleColumn } from './article-column.svelte';
+export { default as ArticleSection } from './article-section-2-3.svelte';
+export { default as ArticleSectionColumn } from './article-section-column.svelte';
+export { H1, H2 } from "./Heading";
+export { default as Select } from './Select.svelte';
+export { default as SiteHeadingLink } from './site-header-link.svelte';
 export { default as SiteLogo } from './site-logo.svelte';
+export { default as SiteRoundedBars } from './site-rounded-bars.svelte';
+export { default as ThemeToggle } from './theme-toggle.svelte';
+export { default as Tag } from './Tag.svelte';
 export { default as TextArea } from './TextArea.svelte';
+export { default as Time } from './Time.svelte';
 export { default as Uploader } from './Uploader.svelte';

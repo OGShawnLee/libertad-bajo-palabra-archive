@@ -42,25 +42,16 @@
 
 <div class="input-group-container">
 	<Control let:attrs>
-		<label for="image" class="input-group-label px-4">Imagen</label>
+		<label for="image" class="sr-only">Imagen</label>
 
 		{#if imagePathURL}
-			<div class="relative">
-				<img class="rounded-md shadow-lg" src={imagePathURL} alt="" />
-				<button
-					class="absolute size-10 top-3 right-3 grid place-content-center outline-none bg-white border-2 border-transparent rounded-md shadow-lg focus:(text-black border-blue-600) hover:text-black"
-					type="button"
-					on:click={() => inputRef.click()}
-				>
-					<ImageUp />
-				</button>
-			</div>
-		{:else}
-			<button class="button-form button-form--side" type="button" on:click={() => inputRef.click()}>
-				Subir
-				<ImageUp class="button-form-icon" />
-			</button>
+			<img class="rounded-md" src={imagePathURL} alt="" />		
 		{/if}
+
+		<button class="h-12 px-4 py-2 flex items-center justify-between bg-button-bg-color-light dark:bg-button-bg-color rounded-lg" type="button" on:click={() => inputRef.click()}>
+			{imagePathURL ? "Cambiar" : "Subir"} Imagen
+			<ImageUp />
+		</button>
 
 		<input type="hidden" name="image-key" value={imageKey} />
 		<input type="hidden" name="image-url" value={imageURL} />

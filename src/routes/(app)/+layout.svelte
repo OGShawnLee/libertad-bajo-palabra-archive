@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { SiteLogo } from "$lib/components";
+	// import { toggleMode } from "mode-watcher"
+	import { SiteHeadingLink as Link, SiteLogo, SiteRoundedBars, ThemeToggle } from "$lib/components";
 	import { Plus, Search } from "lucide-svelte";
 	import { page } from "$app/stores";
 </script>
@@ -9,42 +10,46 @@
 		<div class="h-14 flex items-center justify-between">
 			<div class="flex items-center gap-9">
 				<SiteLogo title="Noticias" />
-				<a class="link" href="/">Inicio</a>
+				<a class="hidden sm:block link" href="/">Inicio</a>
 			</div>
 			<div class="flex items-center gap-3">
 				{#if $page.url.pathname != "/search"}
-					<a class="hover:text-blue-500" href="/search">
+					<a class="link" href="/search">
 						<Search size={20} strokeWidth={2.4} />
 					</a>
 				{/if}
-				<a class="hover:text-blue-500" href="/dashboard/article/create">
+				<a class="link" href="/dashboard/article/create">
 					<Plus />
 				</a>
+				<ThemeToggle />
 			</div>
 		</div>
 		<div class="h-14 flex items-center overflow-x-auto">
-			<nav class="w-full flex items-center justify-between gap-12 text-neutral-500">
+			<nav class="w-full flex items-center justify-between gap-12">
 				<div class="flex gap-9">
-					<a class="link min-w-max" href="/articles"> Avenida Principal </a>
-					<a class="link" href="/"> Opinión </a>
-					<a class="link" href="/articles/politics"> Política </a>
-					<a class="link" href="/articles/crime"> Crimen </a>
-					<a class="link" href="/articles/sports"> Deportes </a>
-					<a class="link" href="/articles/culture"> Cultura </a>
-					<a class="link" href="/articles/economy"> Economía </a>
-					<a class="link" href="/articles/technology"> Tecnología </a>
+					<Link href="/articles" title="Avenida Principal" />
+					<Link href="/" title="Opinión" disabled />
+					<Link href="/articles/politics" title="Politica" />
+					<Link href="/articles/crime" title="Crimen" />
+					<Link href="/articles/sports" title="Deportes" />
+					<Link href="/articles/culture" title="Cultura" />
+					<Link href="/articles/economy" title="Economía" />
+					<Link href="/articles/technology" title="Tecnología" />
 				</div>
 				<div class="sm:hidden" role="separator"> | </div>
 				<div class="flex gap-6">
-					<a class="link" href="/articles/local"> Local </a>
-					<a class="link" href="/articles/statal"> Estatal </a>
-					<a class="link" href="/articles/national"> Nacional </a>
-					<a class="link" href="/articles/international"> Internacional </a>
+					<Link href="/articles/local" title="Local" />
+					<Link href="/articles/statal" title="Estatal" />
+					<Link href="/articles/national" title="Nacional" />
+					<Link href="/articles/international" title="Internacional" />
 				</div>
 			</nav>
 		</div>
 	</div>
 </header>
+
+<!-- COOL-ROUNDED-BARS -->
+ <SiteRoundedBars top="top-28" />
 
 <!-- Spacing is determined by taking the height of the fixed header and adding 14 -->
 <!-- The height of each fixed header container is 14 -->

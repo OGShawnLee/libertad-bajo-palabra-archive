@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Article } from '$lib/components';
+  import { Article, H1 } from '$lib/components';
 
   export let data;
 </script>
@@ -10,14 +10,14 @@
 
 <main class="grid gap-4">
   <header class="grid">
-		<h1 class="uppercase font-roboto text-black text-xl tracking-tight">Noticias Estatales</h1>
+		<H1>Estatales</H1>
     <span class="text-sm">
       Mostrando {data.articles.length} noticias estatales
     </span>
   </header>
   <div class="article-collection">
     {#each data.articles as article (article.id)}
-      <Article {article} />
+      <Article variant="medium" {article} />
     {/each}
   </div>
 </main>

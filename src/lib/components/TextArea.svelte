@@ -37,7 +37,7 @@
 			<CharCount {maxlength} {minlength} {charCount} />
 		</div>
 		<textarea
-			class="input-group-input"
+			class="w-full px-4 py-3 bg-button-bg-color-light dark:bg-button-bg-color rounded-lg text-top-light dark:text-top placeholder-text-muted"
 			class:text-base={smallText}
 			{...constraints}
 			{...attrs}

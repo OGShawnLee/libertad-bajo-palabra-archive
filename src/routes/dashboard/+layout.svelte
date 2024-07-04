@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { SiteLogo } from "$lib/components";
+  import { SiteLogo, SiteRoundedBars, ThemeToggle } from "$lib/components";
 </script>
 
 <header class="fixed-header">
@@ -11,9 +11,12 @@
           <a class="link" href="/">Inicio</a>
         </div>
 			</div>
+			<ThemeToggle />
 		</div>
 	</div>
 </header>
+
+<SiteRoundedBars top="top-14" />
 
 <div class="wrapper pt-28 pb-14">
   <slot />

@@ -14,7 +14,11 @@ export async function load(event) {
   }
 
   if (result.data.article) {
-    return result.data as { article: NonNullable<typeof result.data.article>, related: typeof result.data.related };
+    return result.data as { 
+      article: NonNullable<typeof result.data.article>, 
+      featured: typeof result.data.featured,
+      related: typeof result.data.related
+    };
   }
 
   throw error(404, { message: "La noticia no existe." });

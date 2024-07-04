@@ -18,7 +18,7 @@
 
 <div class="input-group-container">
 	<Control let:attrs>
-		<Label class="input-group-label pl-4">{label}</Label>
+		<Label class="input-group-label px-4">{label}</Label>
 		<Select.Root
 			selected={initial}
 			{multiple}
@@ -34,18 +34,19 @@
 				<Select.Input name={attrs.name} />
 			{/if}
 			<Select.Trigger
-				class="h-12 px-4 py-2 flex items-center justify-between bg-white border border-neutral-200 hover:opacity-90"
+				class="h-12 px-4 py-2 flex items-center justify-between bg-button-bg-color-light dark:bg-button-bg-color rounded-lg"
 				{...attrs}
 			>
 				<Select.Value {placeholder} />
 				<ChevronDown />
 			</Select.Trigger>
 			<Select.Content
-				class="z-10 p-1.2 flex flex-col gap-0.25 bg-white border border-neutral-200 focus:ring-0 overflow-y-auto"
+				class="z-10 p-1 flex flex-col gap-1 bg-bot-light dark:bg-bot rounded-lg overflow-y-auto"
+				sideOffset={12}
 			>
 				{#each pairings as [english, spanish] (english)}
 					<Select.Item
-						class="h-9.25 px-4 flex items-center justify-between text-neutral-800 cursor-pointer focus:(z-10 text-blue-600) data-[highlighted]:(bg-blue-100 text-blue-600) data-[selected]:(bg-orange-100 text-orange-600)"
+						class="h-9 px-3 flex items-center justify-between cursor-pointer rounded-md text-text-color-side data-[selected]:(text-main-light dark:text-main bg-bg-color-light dark:bg-bg-color) data-[highlighted]:(text-top-light dark:!text-top)"
 						value={english}
 						label={spanish}
 					>
