@@ -178,6 +178,17 @@ export const UploadArticleSchema = object({
   topics: TopicSchema
 });
 
+export const UploadArticleSchemaEditor = object({
+  image: ImageFileSchema,
+  html: string(),
+  json: string(),
+  text: string(),
+  "image-description": ImageDescriptionSchema,
+  "image-src": ImageSourceSchema,
+  "geographic-reach": GEOReachSchema,
+  topics: TopicSchema
+});
+
 /**
  * Update Article Schema
  * Used for updating articles

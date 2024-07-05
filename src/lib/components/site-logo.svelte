@@ -1,5 +1,5 @@
 <script lang="ts">
-	export let title: "Noticias" | "Dashboard";
+	export let title: "Editor" | "Noticias" | "Dashboard";
 </script>
 
 <a class="relative flex gap-3 | text-2xl" href="/">

@@ -9,6 +9,7 @@
 				<SiteLogo title="Dashboard" />
         <div class="flex items-center gap-4.5">
           <a class="link" href="/">Inicio</a>
+          <a class="link" href="/dashboard/editor">Editor</a>
         </div>
 			</div>
 			<ThemeToggle />

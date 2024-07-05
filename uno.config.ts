@@ -1,7 +1,7 @@
 import PresetWebFont from "unocss/preset-web-fonts"
 import PresetUno from "unocss/preset-uno"
 import { defineConfig } from 'unocss/vite'
-import { transformerVariantGroup } from "unocss";
+import { transformerDirectives ,transformerVariantGroup } from "unocss";
 
 // format string
 function f(str: string, ...args: any[]) {
@@ -75,7 +75,8 @@ export default defineConfig({
     }
   },
   transformers: [
-    transformerVariantGroup()
+    transformerVariantGroup(),
+    transformerDirectives({ applyVariable: ["--uno"] })
   ],
   presets: [
     PresetUno(),
