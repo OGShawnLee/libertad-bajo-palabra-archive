@@ -164,7 +164,8 @@
 				icon={Pilcrow}
 			/>
 		</div>
-		<div class="flex items-center gap-4">
+		<!-- ? editor is not meant to be used in mobile view as of now so this is 'fine' -->
+		<div class="hidden sm:(flex items-center gap-4)">
 			<ThemeToggle />
 			<button
 				class="button-main h-10"
@@ -185,7 +186,7 @@
 		enctype="multipart/form-data"
 		use:enhance
 	>
-		<section class="w-full col-span-8">
+		<section class="w-full lg:col-span-7 xl:col-span-8">
 			<div class="font-tinos" id="editor" bind:this={element}/>
 			<input type="hidden" name="json" value={JSON.stringify(editor?.getJSON())}>
 			<input type="hidden" name="html" value={editor?.getHTML()}>
