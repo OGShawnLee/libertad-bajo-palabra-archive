@@ -1,1 +1,3 @@
-// place files you want to import through the `$lib` alias in this folder.
+export function join(base: string, additional: string) {
+	return (base + ' ' + additional).trim();
+}
