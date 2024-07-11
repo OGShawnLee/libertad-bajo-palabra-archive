@@ -17,6 +17,7 @@
 		"@sveltejs/vite-plugin-svelte": "^3.0.0",
 		"@unocss/reset": "^0.61.3",
 		"bits-ui": "^0.21.12",
+		"mode-watcher": "^0.3.1",
 		"prettier": "^3.1.1",
 		"prettier-plugin-svelte": "^3.1.2",
 		"svelte": "^4.2.7",
