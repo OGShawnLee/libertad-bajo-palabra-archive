@@ -23,7 +23,7 @@
 	<div class="flex flex-col place-items-start gap-10 lg:(grid grid-cols-12)">
 		<article class="col-span-8 grid gap-10">
 			<div class="px-4">
-				<Category.Root variant="column" label="Viernes Contemporaneo" />
+				<Category.Root variant="column" label="Viernes Contemporaneo" href="/columns/column"/>
 				<!-- ARTICLE-HEADING -->
 				<header class="grid gap-4">
 					<div>
@@ -144,7 +144,10 @@
 		</article>
 		<aside class="col-span-4">
 			<ColumnCollection variant="column">
-				<a class="link underline" href="/articles">Viernes Contemporaneo</a>
+				<div class="grid">
+					<span>Más en</span>
+					<Category.Root variant="column" label="Viernes Contemporaneo" href="/columns/column" size="text-2xl md:text-3xl"/>
+				</div>
 			</ColumnCollection>
 		</aside>
 	</div>

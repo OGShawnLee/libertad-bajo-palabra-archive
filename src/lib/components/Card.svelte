@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Image from '$lib/components/Image.svelte';
-	import Paragraph from '$lib/components/Paragraph.svelte';
+	import Paragraph from '$lib/components/Text/Paragraph.svelte';
 	import Time from '$lib/components/Time.svelte';
 	import { Category } from '$lib/components/Category';
 	import { Icon } from '$lib/components/Icon';

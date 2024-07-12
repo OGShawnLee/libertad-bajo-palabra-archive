@@ -6,11 +6,13 @@ export { default as ColumnCollection } from './ColumnCollection.svelte';
 export { default as Separator } from './Separator.svelte';
 export { default as H1 } from './H1.svelte';
 export { default as H2 } from './H2.svelte';
-export { Category } from "./Category"
-export { Icon } from "./Icon"
-export { Input } from "./Input"
+export { Category } from './Category';
+export { Icon } from './Icon';
+export { Input } from './Input';
 export { default as Image } from './Image.svelte';
 export { default as Main } from './Main.svelte';
-export { default as Paragraph } from './Paragraph.svelte';
+export { default as Paragraph } from './Text/Paragraph.svelte';
 export { default as Select } from './Select.svelte';
+export { Social } from './Social';
+export { Text } from "./Text";
 export { default as Time } from './Time.svelte';

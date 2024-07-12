@@ -1,5 +1,5 @@
 <script>
-	import { Button, CardCollection, Category, H1, Icon, Image, Main, Paragraph, Time } from '$lib/components';
+	import { Button, CardCollection, Category, H1, Icon, Image, Main, Text, Time } from '$lib/components';
 </script>
 
 <svelte:head>
@@ -46,8 +46,8 @@
 			</div>
 			<Image variant="figure" />
 			<!-- ARTICLE-CONTENT -->
-			<div class="px-4 sm:px-8 grid gap-4">
-				<Paragraph>
+			<Text.Group>
+				<Text.Paragraph>
 					<strong>En septiembre de 2012, después de perder las elecciones presidenciales frente a Enrique
 						Peña Nieto, López Obrador anunció su salida del Partido de la Revolución Democrática.
 						Ese año, en un mitin realizado en el Zócalo de la CDMX declaro</strong
@@ -60,14 +60,14 @@
 						respaldo y, en correspondencia, considero que les di lo mejor de mí y los representé con
 						entrega y dignidad. Estamos a mano y en paz»</em
 					>.
-				</Paragraph>
-				<Paragraph>
+				</Text.Paragraph>
+				<Text.Paragraph>
 					<strong>Ya para entonces López Obrador venía conformando un movimiento que se llamaría Morena,
 						Movimiento de Regeneración Nacional</strong>. Muchos militantes del PRD se pasaron a Morena, Ahí empezó la debacle del PRD que,
 					después de estas elecciones pierde su registro a nivel nacional al no alcanzar el 3 por
 					ciento de la votación en las elecciones del 2 de junio.
-				</Paragraph>
-				<Paragraph>
+				</Text.Paragraph>
+				<Text.Paragraph>
 					Todavía en 2017 López Obrador hizo un llamado a la dirigencia del PRD para que se unieran
 					a Morena en las elecciones del Estado de México; pero el PRD no hizo caso:<em>
 						«Aquí en el Estado de México lo digo con toda claridad, con franqueza: si en la entidad
@@ -77,8 +77,8 @@
 					</em>.
 					<strong>Hoy muchos perredistas han de estar lamentando no haber hecho caso a ese llamado</strong
 					>.
-				</Paragraph>
-			</div>
+				</Text.Paragraph>
+			</Text.Group>
 		</article>
 		<aside class="col-span-4">
 			<CardCollection variant="column">
