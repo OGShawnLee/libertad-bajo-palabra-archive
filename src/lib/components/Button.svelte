@@ -24,11 +24,11 @@
 	<svelte:element
 		this={href ? 'a' : 'button'}
 		{href}
-		class="{size} grid place-content-center bg-summit border-transparent"
+		class="{size} grid place-content-center bg-summit-light dark:bg-summit text-ground-light dark:text-ground"
 		{type}
 		on:click
 	>
-		<i class="bx {icon} {size === 'size-10' ? 'text-2xl' : 'text-3xl'} text-ground"></i>
+		<i class="bx {icon} {size === 'size-10' ? 'text-2xl' : 'text-3xl'}"></i>
 	</svelte:element>
 	{/if}
 
