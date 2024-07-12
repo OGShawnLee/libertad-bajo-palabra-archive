@@ -5,6 +5,7 @@
 	export let size: 'lg' | 'sm' = 'sm';
 	export let label: 'Publicado' | 'Actualizado' = 'Publicado';
 	export let icon: 'bxs-calendar' | 'bxs-calendar-edit' = 'bxs-calendar';
+	export let duration = 5;
 
   const isLarge = size === "lg";
 </script>
@@ -26,7 +27,7 @@
 	{#if variant === 'reading-time'}
 		<Icon.Icon icon="bxs-book-reader" size={isLarge ? 'text-2xl' : 'text-lg'} />
 		<span class={isLarge ? 'text-base' : 'text-xs'}>
-			{isLarge ? '5 minutos de lectura' : '5 minutos de lectura'}
+			{duration} minutos de lectura
 		</span>
 	{/if}
 	{#if variant === 'join-time'}

@@ -4,7 +4,7 @@
 	import { Icon } from './Icon';
 	import InfiniteLoading from "svelte-infinite-loading"
 
-	export let variant: 'grid-3-4' | 'column' | 'row-collection';
+	export let variant: 'grid-3-4' | "4-columns"  | 'column' | 'row-collection';
 	export let title = '';
 	export let rows = 1;
 	export let loading = false;
@@ -28,6 +28,21 @@
 			<Column variant="smallest" />
 			<Column variant="smallest" />
 			<Column variant="smallest" />
+		</div>
+	{/if}
+
+	{#if variant === "4-columns"}
+		<div class="article-collection place-items-start">
+			<!-- WE WOULD USE THIS MANUALLY IN CONVINATION WITH OTHERS -->
+			{#each ['Viernes Contemporaneo', 'Informe Rojo', 'Linea Caliente', 'Prosa Aprisa'] as column (column)}
+				<section class="grid gap-5">
+					<h3 class="sr-only">{column}</h3>
+					<Column variant="small" {column} />
+					<div class="grid gap-2.5">
+						<Column variant="smallest" {column} />
+					</div>
+				</section>
+			{/each}
 		</div>
 	{/if}
 

@@ -63,7 +63,7 @@
 
 	{#if variant === '4-columns'}
 		<div class="article-collection place-items-start">
-			<!-- WE WOULD USE THIS MANUALLY IN CONVINATION WITH OTHERS -->
+			<!-- WE WOULD USE THIS MANUALLY IN CONINATION WITH OTHERS -->
 			{#each ['Internacional', 'Nacional', 'Estatal', 'Local'] as reach (reach)}
 				<section class="grid gap-5">
 					<h3 class="sr-only">{reach}</h3>

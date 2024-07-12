@@ -62,7 +62,7 @@
 			</div>
 			<Image
 				variant="figure"
-				src="https://libertadbajopalabra.com/wp-content/uploads/2024/07/dgo-690x460.jpg"
+				src="https://utfs.io/f/7ec16c2d-24b5-4d54-bea9-8049cc56011a-utk47a.jpeg"
 				caption="Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno el 25 de julio y otro el 25 de octubre."
 			/>
 			<!-- ARTICLE-CONTENT -->

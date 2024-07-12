@@ -6,6 +6,7 @@
 
 	export let variant: 'large' | 'medium' | 'small' | 'smallest';
 	export let loading = false;
+	export let column = "Viernes Contemporaneo";
 </script>
 
 {#if variant === 'large'}
@@ -13,12 +14,12 @@
 		<div class="col-span-6">
 			<Image
 				variant="image"
-				src="https://libertadbajopalabra.com/wp-content/uploads/2024/07/dgo-690x460.jpg"
+				src="https://utfs.io/f/7ec16c2d-24b5-4d54-bea9-8049cc56011a-utk47a.jpeg"
 			/>
 		</div>
 		<div class="col-span-6 grid gap-3">
 			<div>
-				<Category.Root variant="column" label="Viernes Contemporaneo" />
+				<Category.Root variant="column" label={column} />
 				<h3
 					class="text-2xl sm:text-base lg:text-3xl text-summit-light dark:text-summit font-semibold"
 				>
@@ -40,7 +41,7 @@
 			</span>
 			<Icon.Group>
 				<Time variant="relative" size="lg" />
-				<Time variant="reading-time" size="lg" />
+				<Time variant="reading-time" size="lg" duration={12} />
 			</Icon.Group>
 		</div>
 	</article>
@@ -50,11 +51,11 @@
 	<article class="grid gap-4">
 		<Image
 			variant="image"
-			src="https://libertadbajopalabra.com/wp-content/uploads/2024/07/dgo-690x460.jpg"
+			src="https://utfs.io/f/7ec16c2d-24b5-4d54-bea9-8049cc56011a-utk47a.jpeg"
 		/>
 		<div class="grid gap-3">
 			<div>
-				<Category.Root variant="column" label="Viernes Contemporaneo" />
+				<Category.Root variant="column" label={column} />
 				<h3
 					class="text-3xl lg:text-2xl xl:text-3xl text-summit-light dark:text-summit font-semibold"
 				>
@@ -76,7 +77,7 @@
 			</span>
 			<Icon.Group>
 				<Time variant="relative" size="lg" />
-				<Time variant="reading-time" size="lg" />
+				<Time variant="reading-time" size="lg" duration={12} />
 			</Icon.Group>
 		</div>
 	</article>
@@ -107,11 +108,11 @@
 					<Icon.Group>
 						<Category.Group>
 							<div class="size-3 bg-button-light dark:bg-button"></div>
-							<h-2 class="h-3 w-16 bg-button-light dark:bg-button"></h-2>
+							<div class="h-3 w-16 bg-button-light dark:bg-button"></div>
 						</Category.Group>
 						<Category.Group>
 							<div class="size-3 bg-button-light dark:bg-button"></div>
-							<h-2 class="h-3 w-16 bg-button-light dark:bg-button"></h-2>
+							<div class="h-3 w-16 bg-button-light dark:bg-button"></div>
 						</Category.Group>
 					</Icon.Group>
 				</div>
@@ -121,11 +122,11 @@
 		<article class="grid gap-4">
 			<Image
 				variant="image"
-				src="https://libertadbajopalabra.com/wp-content/uploads/2024/07/dgo-690x460.jpg"
+				src="https://utfs.io/f/7ec16c2d-24b5-4d54-bea9-8049cc56011a-utk47a.jpeg"
 			/>
 			<div class="grid gap-3">
 				<div>
-					<Category.Root variant="column" label="Viernes Contemporaneo" />
+					<Category.Root variant="column" label={column} />
 					<h3 class="text-lg text-summit-light dark:text-summit font-semibold">
 						<a href="/column" class="link">
 							Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños,
@@ -144,8 +145,8 @@
 					</a>
 				</span>
 				<Icon.Group>
-					<Time variant="relative" size="lg" />
-					<Time variant="reading-time" size="lg" />
+					<Time variant="relative" />
+					<Time variant="reading-time" duration={12} />
 				</Icon.Group>
 			</div>
 		</article>
@@ -156,7 +157,7 @@
 	<article class="grid gap-4">
 		<div class="grid gap-3">
 			<div>
-				<Category.Root variant="column" label="Viernes Contemporaneo" size="text-sm" />
+				<Category.Root variant="column" label={column} size="text-sm" />
 				<h3
 					class="text-lg sm:text-base md:text-base lg:text-lg text-summit-light dark:text-summit font-semibold"
 				>
@@ -178,7 +179,7 @@
 			</span>
 			<Icon.Group>
 				<Time variant="relative" size="sm" />
-				<Time variant="reading-time" size="sm" />
+				<Time variant="reading-time" size="sm" duration={12} />
 			</Icon.Group>
 		</div>
 	</article>

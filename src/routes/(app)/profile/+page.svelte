@@ -1,6 +1,7 @@
 <script>
-	import { H1, Icon, Image, Main, Social, Text, Time } from '$lib/components';
-	import { Avatar } from 'bits-ui';
+	import { CardCollection, ColumnCollection, H1, Icon, Image, Main, Social, Text, Time } from '$lib/components';
+	import { Avatar, Tabs } from 'bits-ui';
+	import { page } from "$app/stores"
 </script>
 
 <svelte:head>
@@ -39,8 +40,8 @@
 			<div class="grid gap-4">
 				<Text.Paragraph
 					><strong>Luis Donaldo Ortiz García</strong> es un periodista mexicano reconocido por su versatilidad
-					y su capacidad para analizar teMás complejos de manera clara y concisa. A lo largo de su carrera,
-					ha cubierto una amplia gama de teMás, desde deportes hasta economía y política, siempre con
+					y su capacidad para analizar temas complejos de manera clara y concisa. A lo largo de su carrera,
+					ha cubierto una amplia gama de temas, desde deportes hasta economía y política, siempre con
 					un enfoque riguroso y una búsqueda constante de la verdad.</Text.Paragraph
 				>
 				<Text.Paragraph
@@ -67,4 +68,6 @@
 			</div>
 		</div>
 	</div>
+	<CardCollection variant="row-collection" title="Articulos" />
+	<ColumnCollection variant="row-collection" title="Columnas" />
 </Main>

@@ -38,13 +38,13 @@
 			<Icon.Icon icon="{icon} ml-auto text-lesser-light dark:text-lesser" />
 		</Select.Trigger>
 		<Select.Content
-			class="z-10 w-full p-1 bg-milleu-light/95 dark:bg-milleu/95 border border-button-light dark:border-button"
+			class="z-10 w-full p-1 bg-milleu-light dark:bg-milleu border border-button-light dark:border-button"
 			transition={fade}
 			transitionConfig={{ duration: 150 }}
 			sideOffset={8}
 		>
 			{#each items as { value, label } (value)}
-				<Select.Item class="h-10 px-3 flex items-center justify-between font-general text-lesser-light dark:text-lesser cursor-pointer transition duration-150 data-[highlighted]:(bg-button-light/75 dark:bg-button/75) data-[selected]:(text-summit-light dark:text-summit)" {value} {label}>
+				<Select.Item class="h-10 px-3 flex items-center justify-between font-general text-lesser-light dark:text-lesser cursor-pointer transition duration-150 data-[highlighted]:(bg-button-light dark:bg-button) data-[selected]:(text-summit-light dark:text-summit)" {value} {label}>
 					{label}
 					<Select.ItemIndicator asChild={false}>
 						<Icon.Icon icon="bxs-circle" />

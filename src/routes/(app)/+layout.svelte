@@ -1,12 +1,12 @@
 <script>
-  import { SiteHeader } from "$lib/layout";
+  import { SiteHeader, SiteHeaderLink } from "$lib/layout";
   import { Separator } from "$lib/components";
 </script>
 
 <SiteHeader>
   <div class="flex gap-6">
-    <a class="link min-w-max" href="/articles">Avenida Principal</a>
-    <a class="link" href="/articles">Opinion</a>
+    <SiteHeaderLink href="/articles" text="Avenida Principal" />
+    <SiteHeaderLink href="/columns" text="Opinion" />
     <a class="link" href="/articles">Politica</a>
     <a class="link" href="/articles">Crimen</a>
     <a class="link" href="/articles">Deportes</a>
