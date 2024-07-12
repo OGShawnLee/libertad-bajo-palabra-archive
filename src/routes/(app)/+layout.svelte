@@ -1,5 +1,5 @@
 <script>
-  import { SiteHeader, SiteRoundedBars } from "$lib/layout";
+  import { SiteHeader } from "$lib/layout";
   import { Separator } from "$lib/components";
 </script>
 
@@ -22,8 +22,6 @@
     <a class="link" href="/articles">Internacional</a>
   </div>
 </SiteHeader>
-
-<!-- <SiteRoundedBars top="top-28"/> -->
 
 <div class="wrapper pt-35 sm:pt-42 pb-14">
   <slot/>
