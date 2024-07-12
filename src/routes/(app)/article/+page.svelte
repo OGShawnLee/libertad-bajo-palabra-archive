@@ -46,7 +46,7 @@
 			</div>
 			<Image variant="figure" />
 			<!-- ARTICLE-CONTENT -->
-			<div class="px-4 grid gap-4">
+			<div class="px-4 sm:px-8 grid gap-4">
 				<Paragraph>
 					<strong>En septiembre de 2012, después de perder las elecciones presidenciales frente a Enrique
 						Peña Nieto, López Obrador anunció su salida del Partido de la Revolución Democrática.

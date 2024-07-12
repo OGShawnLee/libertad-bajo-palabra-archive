@@ -4,7 +4,7 @@ import { presetWebFonts, presetUno, transformerDirectives, transformerVariantGro
 export default defineConfig({
 	shortcuts: {
 		'article-collection': 'grid gap-5 sm:grid-cols-2 lg:grid-cols-4',
-		wrapper: 'px-4 sm:max-w-xl sm:px-0 md:max-w-2xl lg:max-w-4xl xl:max-w-6xl mx-auto',
+		wrapper: 'px-4 sm:max-w-xl sm:px-0 md:max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl mx-auto',
 		link: 'hover:text-marque-light hover:dark:text-marque transition duration-150',
 		'input-core':
 			'w-full px-4 outline-none border border-button-light dark:border-button font-general placeholder-text-middle focus:(border-summit-light dark:border-summit)',
@@ -17,6 +17,8 @@ export default defineConfig({
 			'accent-light': '#EA580C',
 			marque: '#38BDF8',
 			'marque-light': '#0284C7',
+			column: '#4AEE80',
+			"column-light": '#16A34A',
 			common: '#E5E5E5',
 			'common-light': '#262626',
 			lesser: '#A3A3A3',
@@ -39,7 +41,7 @@ export default defineConfig({
 			provider: 'fontshare',
 			fonts: {
 				khand: 'Khand',
-				general: "General Sans",
+				general: 'General Sans'
 			}
 		})
 	]

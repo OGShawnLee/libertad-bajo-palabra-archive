@@ -1,4 +1,4 @@
-<p class="font-general leading-relaxed">
+<p class="font-general leading-8">
 	<slot />
 </p>
 

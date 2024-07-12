@@ -1,15 +1,15 @@
 <script lang="ts">
 	export let variant: 'figure' | 'image' | 'profile';
 	export let src = "https://utfs.io/f/12fbf779-8b0f-419b-a71f-6ec6249cd7a5-5aibtm.jpeg";
+	export let caption = "El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso.";
 </script>
 
 {#if variant === 'figure'}
   <figure class="grid gap-2">
-    <svelte:self variant="image" />
-    <figcaption class="px-4 text-sm">
+    <svelte:self variant="image" {src} />
+    <figcaption class="px-4 sm:px-8 text-sm">
       <span class="text-lesser-light dark:text-lesser">
-        El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD. 2017
-        el año en que AMLO los llamó, pero ellos no le hicieron caso. (Fuente: WEB)
+				{caption} (Fuente: WEB)
       </span>
     </figcaption>
   </figure>
