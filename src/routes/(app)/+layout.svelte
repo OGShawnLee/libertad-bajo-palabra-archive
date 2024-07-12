@@ -23,6 +23,6 @@
   </div>
 </SiteHeader>
 
-<div class="wrapper pt-35 sm:pt-42 pb-14">
+<div class="wrapper pt-35 pb-14">
   <slot/>
 </div>

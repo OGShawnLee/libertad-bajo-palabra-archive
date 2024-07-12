@@ -7,7 +7,7 @@
 
 <div class="sm:(min-h-screen grid place-content-center)">
 	<main
-		class="min-h-screen pt-16 p-4 flex flex-col gap-10 bg-ground-light dark:bg-ground dark:border-button sm:(min-h-fit w-lg p-8 border border-button-light)"
+		class="min-h-screen pt-14 p-4 flex flex-col gap-10 bg-ground-light dark:bg-ground dark:border-button sm:(min-h-fit w-lg p-8 border border-button-light)"
 	>
 		<header class="flex items-start justify-between">
 			<H1 variant="page">
