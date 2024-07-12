@@ -14,10 +14,10 @@
         <a href="/" class="link hidden md:inline">Inicio</a>
       </div>
       <div class="flex items-center gap-2">
-        <Button variant="square" size="size-10" icon="bxs-search" href="/search" darker/>
-        <Button variant="square" size="size-10" icon="bxs-file" href="/dashboard" darker/>
+        <Button variant="square" size="size-10" icon="bxs-search" href="/search" />
+        <Button variant="square" size="size-10" icon="bxs-file" href="/dashboard" />
         <SiteModeToggle />
-        <Button variant="square" size="size-10" icon="bxs-log-in-circle" href="/auth/sign-up" darker/>
+        <Button variant="square" size="size-10" icon="bxs-log-in-circle" href="/auth/sign-up" />
       </div>
     {/if}
 
@@ -29,9 +29,9 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <Button variant="square" size="size-10" icon="bxs-file" href="/dashboard" darker/>
+        <Button variant="square" size="size-10" icon="bxs-file" href="/dashboard" />
         <SiteModeToggle />
-        <Button variant="square" size="size-10" icon="bxs-log-in-circle" href="/auth/sign-up" darker/>
+        <Button variant="square" size="size-10" icon="bxs-log-in-circle" href="/auth/sign-up" />
       </div>
     {/if}
   </div>
