@@ -25,7 +25,6 @@
 				variant="square"
 				icon="bx-show"
 				size="size-12"
-				darker
 				on:click={() => (changingType = changingType === 'password' ? 'text' : 'password')}
 			/>
 		{/if}
