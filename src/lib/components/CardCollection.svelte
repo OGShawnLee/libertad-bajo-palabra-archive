@@ -1,10 +1,14 @@
 <script lang="ts">
 	import Card from '$lib/components/Card.svelte';
 	import H2 from '$lib/components/H2.svelte';
+	import { Icon } from '$lib/components/Icon';
+	import InfiniteLoading from "svelte-infinite-loading"
 
 	export let variant: 'landing-hero' | '2-3-grid' | '4-columns' | 'column' | 'row-collection';
 	export let title = '';
 	export let rows = 1;
+	export let loading = false;
+	export let count = 0;
 </script>
 
 <section class="grid gap-5">
@@ -81,7 +85,35 @@
 				<Card variant="medium" />
 				<Card variant="medium" />
 				<Card variant="medium" />
-			{/each}
-		</div>
+				{/each}
+			</div>
+			{#if loading}
+				<InfiniteLoading on:infinite={(event) => {
+					if (count >= 80) {
+						event.detail.loaded();
+						event.detail.complete();
+						return
+					} 
+
+					setTimeout(() => {
+						rows += 1;
+						count += 4;
+						event.detail.loaded();
+					}, 1500)
+				}}>
+					<div class="article-collection" slot="spinner">					
+						<Card variant="medium" loading />
+						<Card variant="medium" loading />
+						<Card variant="medium" loading />
+						<Card variant="medium" loading />
+					</div>
+					<div class="mt-5 flex items-center justify-center" slot="noMore">
+						<Icon.Root>
+							<Icon.Icon icon="bxs-ghost" />
+							<p>No hay más noticias para mostrar.</p>
+						</Icon.Root>
+					</div>
+			</InfiniteLoading>
+		{/if}
 	{/if}
 </section>

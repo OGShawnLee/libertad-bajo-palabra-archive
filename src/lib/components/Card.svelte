@@ -11,6 +11,7 @@
 		'geographic-reach': 'Nacional',
 		topics: ['Politica']
 	};
+	export let loading = false;
 </script>
 
 {#if variant === 'large'}
@@ -52,35 +53,64 @@
 {/if}
 
 {#if variant === 'medium'}
-	<article class="grid gap-3">
-		<Image variant="image" />
-		<div class="px-4 grid gap-3">
-			<div>
+	{#if loading}
+		<div class="w-full grid gap-4 animate-pulse">
+			<div class="bg-button-light dark:bg-button aspect-3/2"></div>
+			<div class="px-4 grid gap-3">
 				<Category.Group>
-					<Category.Root
-						variant="geographic-reach"
-						label={article['geographic-reach']}
-						size="text-sm"
-					/>
-					{#each article.topics as topic (topic)}
-						<Category.Root variant="category" label={topic} size="text-sm" />
-					{/each}
+					<div class="h-2.5 w-10 bg-accent-light/35 dark:bg-accent/35"></div>
+					<div class="h-2.5 w-10 bg-marque-light/35 dark:bg-marque/35"></div>
 				</Category.Group>
-				<header>
-					<h2 class="text-lg text-summit-light dark:text-summit font-semibold">
-						<a href="/article" class="link">
-							El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el
-							PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso
-						</a>
-					</h2>
-				</header>
+				<div class="grid gap-4">
+					<div class="grid gap-2">
+						<div class="h-4 bg-button-light dark:bg-button"></div>
+						<div class="h-4 bg-button-light dark:bg-button"></div>
+						<div class="h-4 w-1/2 bg-button-light dark:bg-button"></div>
+					</div>
+					<Icon.Group>
+						<Category.Group>
+							<div class="size-3 bg-button-light dark:bg-button"></div>
+							<h-2 class="h-3 w-16 bg-button-light dark:bg-button"></h-2>
+						</Category.Group>
+						<Category.Group>
+							<div class="size-3 bg-button-light dark:bg-button"></div>
+							<h-2 class="h-3 w-16 bg-button-light dark:bg-button"></h-2>
+						</Category.Group>
+					</Icon.Group>
+				</div>
 			</div>
-			<Icon.Group>
-				<Time variant="relative" size="sm" />
-				<Time variant="reading-time" size="sm" />
-			</Icon.Group>
 		</div>
-	</article>
+	{:else}
+		<article class="grid gap-3">
+			<Image variant="image" />
+			<div class="px-4 grid gap-3">
+				<div>
+					<Category.Group>
+						<Category.Root
+							variant="geographic-reach"
+							label={article['geographic-reach']}
+							size="text-sm"
+						/>
+						{#each article.topics as topic (topic)}
+							<Category.Root variant="category" label={topic} size="text-sm" />
+						{/each}
+					</Category.Group>
+					<header>
+						<h2 class="text-lg text-summit-light dark:text-summit font-semibold">
+							<a href="/article" class="link">
+								El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el
+								PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso
+							</a>
+						</h2>
+					</header>
+				</div>
+				<Icon.Group>
+					<Time variant="relative" size="sm" />
+					<Time variant="reading-time" size="sm" />
+				</Icon.Group>
+			</div>
+		</article>
+	{/if}
 {/if}
 
 {#if variant === 'smallest'}

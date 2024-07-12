@@ -2,6 +2,8 @@
 	import { Button, CardCollection, H1, H2, Input, Paragraph, Select } from '$lib/components';
 
 	export let data;
+
+	let count = 12;
 </script>
 
 <svelte:head>
@@ -32,13 +34,13 @@
 			</div>
 		</form>
 	</div>
-	<CardCollection variant="row-collection" rows={3}>
+	<CardCollection variant="row-collection" rows={3} loading bind:count>
 		<div slot="heading">
 			<H2>Resultados</H2>
 			{#if data.term}
-				<p>Mostrando <b>12</b> artículos para <b>{data.term}</b></p>
+				<p>Mostrando <b>{count}</b> artículos para <b>{data.term}</b></p>
 			{:else}
-				<p>Mostrando <b>12</b> artículos</p>
+				<p>Mostrando <b>{count}</b> artículos</p>
 			{/if}
 		</div>
 	</CardCollection>

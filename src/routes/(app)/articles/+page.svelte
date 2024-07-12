@@ -1,5 +1,7 @@
 <script>
   import { CardCollection, H1, H2 } from "$lib/components";
+
+  let count = 8;
 </script>
 
 <svelte:head>
@@ -13,10 +15,10 @@
     </H1>
   </CardCollection>
   <CardCollection variant="4-columns" title="En distintas Regiones" />
-  <CardCollection variant="row-collection" rows={2}>
+  <CardCollection variant="row-collection" rows={2} loading bind:count>
     <div slot="heading">
       <H2>Más en Avenida Principal</H2>
-      <p>Mostrando <b>12</b> artículos</p>
+      <p>Mostrando <b>{count}</b> artículos</p>
     </div>
   </CardCollection>
 </main>
