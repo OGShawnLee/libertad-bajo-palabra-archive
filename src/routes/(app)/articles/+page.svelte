@@ -1,5 +1,5 @@
 <script>
-  import { CardCollection, H1, H2 } from "$lib/components";
+  import { CardCollection, H1, H2, Main } from "$lib/components";
 
   let count = 8;
 </script>
@@ -8,7 +8,7 @@
   <title>Avenida Principal</title>
 </svelte:head>
 
-<main class="grid gap-20">
+<Main gap="gap-20">
   <CardCollection variant="2-3-grid">
     <H1 variant="page" slot="heading">
       Avenida Principal
@@ -21,4 +21,4 @@
       <p>Mostrando <b>{count}</b> artículos</p>
     </div>
   </CardCollection>
-</main>
+</Main>

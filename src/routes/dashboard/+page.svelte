@@ -1,12 +1,12 @@
 <script>
-	import { Button, H1, H2, Input, Select } from '$lib/components';
+	import { Button, H1, H2, Input, Main, Select } from '$lib/components';
 </script>
 
 <svelte:head>
 	<title>Nuevo Artículo - LBP Noticias</title>
 </svelte:head>
 
-<main class="grid gap-10">
+<Main gap="gap-10">
 	<H1 variant="page">Nuevo Artículo</H1>
 	<form action="" class="grid items-start gap-10 md:grid-cols-12">
 		<div class="flex flex-col gap-8 md:col-span-8">
@@ -55,4 +55,4 @@
         <Button variant="main" type="submit" size="h-12">Continuar</Button>
       </div>
 	</form>
-</main>
+</Main>

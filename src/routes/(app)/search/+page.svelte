@@ -1,5 +1,5 @@
 <script>
-	import { Button, CardCollection, H1, H2, Input, Paragraph, Select } from '$lib/components';
+	import { Button, CardCollection, H1, H2, Input, Main, Paragraph, Select } from '$lib/components';
 
 	export let data;
 
@@ -10,7 +10,7 @@
 	<title>Busqueda - LBP Noticias</title>
 </svelte:head>
 
-<main class="grid gap-10">
+<Main gap="gap-10">
 	<div class="grid gap-4">
 		<H1 variant="page">Busqueda</H1>
 		<Paragraph>
@@ -44,4 +44,4 @@
 			{/if}
 		</div>
 	</CardCollection>
-</main>
+</Main>

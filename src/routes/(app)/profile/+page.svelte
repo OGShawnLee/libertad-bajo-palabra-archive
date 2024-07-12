@@ -1,5 +1,5 @@
 <script>
-	import { Button, H1, Icon, Image, Paragraph, Separator, Time } from '$lib/components';
+	import { H1, Icon, Image, Main, Paragraph, Time } from '$lib/components';
 	import { Avatar } from 'bits-ui';
 </script>
 
@@ -7,7 +7,7 @@
 	<title>Luis Donaldo Ortiz García - LBP Noticias</title>
 </svelte:head>
 
-<main class="grid gap-20">
+<Main gap="gap-20">
 	<div class="flex flex-col place-items-start gap-10 md:(grid grid-cols-12)">
 		<div class="hidden md:(grid gap-4 col-span-4) lg:col-span-3">
 			<Image variant="profile" />
@@ -74,4 +74,4 @@
 			</div>
 		</div>
 	</div>
-</main>
+</Main>

@@ -8,6 +8,7 @@ export { Category } from "./Category"
 export { Icon } from "./Icon"
 export { Input } from "./Input"
 export { default as Image } from './Image.svelte';
+export { default as Main } from './Main.svelte';
 export { default as Paragraph } from './Paragraph.svelte';
 export { default as Select } from './Select.svelte';
 export { default as Time } from './Time.svelte';

@@ -1,6 +1,5 @@
 <script>
-	import { Button, CardCollection, Category, H1, Icon, Image, Paragraph, Separator, Time } from '$lib/components';
-  import { Tooltip } from "bits-ui";
+	import { Button, CardCollection, Category, H1, Icon, Image, Main, Paragraph, Time } from '$lib/components';
 </script>
 
 <svelte:head>
@@ -10,7 +9,7 @@
 	</title>
 </svelte:head>
 
-<main class="grid gap-20">
+<Main gap="gap-20">
 	<div class="flex flex-col place-items-start gap-10 lg:(grid grid-cols-12)">
 		<article class="col-span-8 grid gap-10">
 			<div class="px-4">
@@ -90,5 +89,4 @@
 	<CardCollection variant="row-collection" rows={2}>
 		Más en <a class="link underline" href="/articles">Nacionales</a>
 	</CardCollection>
-</main>
-
+</Main>
