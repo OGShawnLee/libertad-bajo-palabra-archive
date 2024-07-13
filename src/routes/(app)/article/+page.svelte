@@ -69,7 +69,8 @@
 				</Text.Paragraph>
 				<Text.Paragraph>
 					Todavía en 2017 López Obrador hizo un llamado a la dirigencia del PRD para que se unieran
-					a Morena en las elecciones del Estado de México; pero el PRD no hizo caso:<em>
+					a Morena en las elecciones del Estado de México; pero el PRD no hizo caso:
+					<em>
 						«Aquí en el Estado de México lo digo con toda claridad, con franqueza: si en la entidad
 						en estos días no hay un deslinde de PRD, PT y de Movimiento Ciudadano, y siguen apoyando
 						a (Enrique) Peña Nieto y al régimen corrupto, no va a haber ningún compromiso hacia
