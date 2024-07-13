@@ -28,7 +28,7 @@
 					<Button variant="square-main" size="size-12" icon="bxs-search" type="submit" />
 				</div>
 			</div>
-			<div class="grid gap-2 sm:grid-cols-2">
+			<div class="grid gap-2 md:grid-cols-2">
 				<Select variant="geographic-reach" />
 				<Select variant="categories" />
 			</div>
