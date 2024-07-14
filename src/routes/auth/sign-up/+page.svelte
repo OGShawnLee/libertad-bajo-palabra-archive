@@ -26,12 +26,12 @@
 				href="/auth/sign-in">¿Ya tiene una cuenta?</a
 			>
 			<div class="flex items-center justify-center gap-2">
-				<Button.Square size="12" icon="bxl-apple" />
-				<Button.Square size="12" icon="bxl-google" />
-				<Button.Square size="12" icon="bxl-microsoft" />
-				<Button.Square size="12" icon="bxl-discord" />
-				<Button.Square size="12" icon="bxl-slack" />
-				<Button.Square size="12" icon="bxl-github" />
+				<Button.Square size="12" icon="bxl-apple" label="Registrarse con Apple" />
+				<Button.Square size="12" icon="bxl-google" label="Registrarse con Google" />
+				<Button.Square size="12" icon="bxl-microsoft" label="Registrarse con Microsoft" />
+				<Button.Square size="12" icon="bxl-discord" label="Registrarse con Discord" />
+				<Button.Square size="12" icon="bxl-slack" label="Registrarse con Slack" />
+				<Button.Square size="12" icon="bxl-github" label="Registrarse con GitHub" />
 			</div>
 		</div>
 	</form>

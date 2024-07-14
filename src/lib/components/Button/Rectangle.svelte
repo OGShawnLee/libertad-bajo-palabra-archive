@@ -8,7 +8,7 @@
 <button
 	class="button {height} {main
 		? 'px-8 uppercase font-medium text-lg tracking-widest'
-		: 'px-4'} flex items-center justify-center font-general"
+		: 'px-4 font-general'} flex items-center justify-center"
 	class:button--main={main}
 	{type}
 	on:click

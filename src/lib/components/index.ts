@@ -1,5 +1,4 @@
 export { Button } from './Button';
-// export { default as Button } from './Button.svelte';
 export { default as Card } from './Card.svelte';
 export { default as CardCollection } from './CardCollection.svelte';
 export { default as Column } from './Column.svelte';

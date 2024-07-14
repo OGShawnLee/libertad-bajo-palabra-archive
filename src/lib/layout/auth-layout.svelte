@@ -15,7 +15,7 @@
 					{ variant === "sign-in" ? "Acceda" : "Unase" } a <SiteLogo variant="inline" />
 				</span>
 			</H1>
-			<Button.Square size="10" icon="bx-arrow-back" href="/" />
+			<Button.Square size="10" icon="bx-arrow-back" href="/" label="Salir" />
 		</header>
 		<slot />
 	</main>

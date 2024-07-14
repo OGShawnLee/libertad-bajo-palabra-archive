@@ -1,6 +1,5 @@
 <script>
 	import { Button, Input } from '$lib/components';
-	import Rectangle from '$lib/components/Button/Rectangle.svelte';
 	import { AuthLayout } from '$lib/layout';
 </script>
 
@@ -27,12 +26,12 @@
 				href="/auth/sign-up">¿No tiene una cuenta?</a
 			>
 			<div class="flex items-center justify-center gap-2">
-				<Button.Square size="12" icon="bxl-apple" />
-				<Button.Square size="12" icon="bxl-google" />
-				<Button.Square size="12" icon="bxl-microsoft" />
-				<Button.Square size="12" icon="bxl-discord" />
-				<Button.Square size="12" icon="bxl-slack" />
-				<Button.Square size="12" icon="bxl-github" />
+				<Button.Square size="12" icon="bxl-apple" label="Iniciar Sesión con Apple" />
+				<Button.Square size="12" icon="bxl-google" label="Iniciar Sesión con Google" />
+				<Button.Square size="12" icon="bxl-microsoft" label="Iniciar Sesión con Microsoft" />
+				<Button.Square size="12" icon="bxl-discord" label="Iniciar Sesión con Discord" />
+				<Button.Square size="12" icon="bxl-slack" label="Iniciar Sesión con Slack" />
+				<Button.Square size="12" icon="bxl-github" label="Iniciar Sesión con GitHub" />
 			</div>
 		</div>
 	</form>

@@ -24,6 +24,7 @@
 			<Button.Square
 				icon="bx-show"
 				size="12"
+				label={changingType === 'password' ? 'Mostrar' : 'Ocultar'}
 				on:click={() => (changingType = changingType === 'password' ? 'text' : 'password')}
 			/>
 		{/if}
