@@ -1,6 +1,6 @@
 <script lang="ts">
 	import * as Extensions from '$lib/editor/extensions';
-	import Toggle from '$lib/editor/Toggle.svelte';
+	import { Button } from '$lib/components';
 	import { onMount } from 'svelte';
 	import { Editor } from '@tiptap/core';
 
@@ -69,71 +69,71 @@
 
 <div>
 	<div class="sticky top-14 z-5 flex bg-milleu-light dark:bg-milleu">
-		<Toggle
+		<Button.Toggle
+			label="Negritas"
 			icon="bx-bold"
-			tooltip="Negritas"
 			active={editor?.isActive('bold')}
 			disabled={!editor?.can().toggleBold()}
 			on:click={() => {
 				editor?.chain().focus().toggleBold().run();
 			}}
 		/>
-		<Toggle
+		<Button.Toggle
+			label="Itálicas"
 			icon="bx-italic"
-			tooltip="Itálicas"
 			active={editor?.isActive('italic')}
 			disabled={!editor?.can().toggleItalic()}
 			on:click={() => {
 				editor?.chain().focus().toggleItalic().run();
 			}}
 		/>
-		<Toggle
+		<Button.Toggle
+			label="Subrayado"
 			icon="bx-underline"
-			tooltip="Subrayado"
 			active={editor?.isActive('underline')}
 			disabled={!editor?.can().toggleUnderline()}
 			on:click={() => {
 				editor?.chain().focus().toggleUnderline().run();
 			}}
 		/>
-		<Toggle
+		<Button.Toggle
+			label="Tachado"
 			icon="bx-strikethrough"
-			tooltip="Tachado"
 			active={editor?.isActive('strike')}
 			disabled={!editor?.can().toggleStrike()}
 			on:click={() => {
 				editor?.chain().focus().toggleStrike().run();
 			}}
 		/>
-		<Toggle
+		<Button.Toggle
+			label="Encabezado"
 			icon="bx-heading"
-			tooltip="Encabezado"
 			active={editor?.isActive('heading', { level: 2 })}
 			disabled={!editor?.can().toggleHeading({ level: 2 })}
 			on:click={() => {
 				editor?.chain().focus().toggleHeading({ level: 2 }).run();
 			}}
 		/>
-		<Toggle
+		<Button.Toggle
+			label="Cita"
 			icon="bxs-quote-left"
-			tooltip="Cita"
 			active={editor?.isActive('blockquote')}
 			disabled={!editor?.can().toggleBlockquote()}
 			on:click={() => {
 				editor?.chain().focus().toggleBlockquote().run();
 			}}
 		/>
-		<Toggle
+		<Button.Toggle
+			label="Deshacer"
 			icon="bx-undo"
-			tooltip="Deshacer"
 			disabled={!editor?.can().undo()}
 			on:click={() => {
 				editor?.chain().focus().undo().run();
 			}}
 		/>
-		<Toggle
+		<Button.Toggle
+			label="Rehacer"
 			icon="bx-redo"
-			tooltip="Rehacer"
 			disabled={!editor?.can().redo()}
 			on:click={() => {
 				editor?.chain().focus().redo().run();

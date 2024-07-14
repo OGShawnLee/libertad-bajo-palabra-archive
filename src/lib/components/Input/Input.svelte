@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Button from '$lib/components/Button.svelte';
+	import { Button } from '$lib/components/Button';
 	import { Icon } from '$lib/components/Icon';
 
 	export let id: string;
 	export let placeholder: string;
-	export let type: 'email' | 'password' | 'text' = "text";
+	export let type: 'email' | 'password' | 'text' = 'text';
 	export let variant: 'input' | 'search-input' = 'input';
 
 	let changingType = type;
@@ -21,10 +21,9 @@
 			required
 		/>
 		{#if type === 'password'}
-			<Button
-				variant="square"
+			<Button.Square
 				icon="bx-show"
-				size="size-12"
+				size="12"
 				on:click={() => (changingType = changingType === 'password' ? 'text' : 'password')}
 			/>
 		{/if}

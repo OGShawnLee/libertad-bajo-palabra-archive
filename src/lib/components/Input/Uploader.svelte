@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Button from "../Button.svelte";
 	import Image from "../Image.svelte";
   import Label from "./Label.svelte";
   import Root from "./Root.svelte";
+  import { Button } from "../Button";
   import { Icon } from "../Icon";
 
   let files: FileList;
@@ -46,10 +46,10 @@
   {#if imagePathURL}
     <Image variant="image" src={imagePathURL} />
   {/if}
-  <Button variant="lesser" size="h-12" icon="bxs-image-add" on:click={() => inputRef.click()}>
-    {imagePathURL ? "Cambiar" : "Subir"} Imagen
-    <Icon.Icon icon="bxs-image-add ml-auto text-lesser-light dark:text-lesser" />
-  </Button>
+	<Button.Rectangle height="h-12" on:click={() => inputRef.click()}>
+		{imagePathURL ? "Cambiar" : "Subir"} Imagen
+		<Icon.Icon icon="bxs-image-add ml-auto text-lesser-light dark:text-lesser" />
+	</Button.Rectangle>
   <input
     class="hidden"
     type="file"

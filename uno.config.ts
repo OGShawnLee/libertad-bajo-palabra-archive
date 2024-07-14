@@ -17,7 +17,9 @@ export default defineConfig({
 			'article-collection': 'grid gap-5 sm:grid-cols-2 lg:grid-cols-4',
 			wrapper:
 				'px-4 sm:max-w-xl sm:px-0 md:max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl mx-auto',
-			button: "bg-transparent outline-none border border-button-light dark:border-button focus:(border-summit-light border-summit)",
+			button: "bg-transparent outline-none border border-button-light dark:border-button focus:(border-summit-light dark:border-summit)",
+			"button--main": "bg-summit-light dark:bg-summit text-ground-light dark:text-ground",
+			"button--main-rectangle": "px-8 flex items-center justify-center uppercase font-medium text-lg text-ground-light dark:text-ground tracking-widest",
 			link: 'hover:text-marque-light hover:dark:text-marque transition duration-150',
 			'input-core':
 				'w-full px-4 outline-none border border-button-light dark:border-button font-general placeholder-text-middle focus:(border-summit-light dark:border-summit)',

@@ -37,7 +37,7 @@
 				</Input.Group>
 			</section>
 			<div class="hidden lg:block">
-				<Button variant="main" type="submit" size="h-12">Continuar</Button>
+				<Button.Rectangle height="h-12" main type="submit" text="Continuar" />
 			</div>
 		</div>
 		<div class="grid gap-8 lg:col-span-4">
@@ -68,7 +68,7 @@
 			</section>
 		</div>
 		<div class="w-full grid lg:hidden">
-			<Button variant="main" type="submit" size="h-12">Continuar</Button>
+			<Button.Rectangle height="h-12" main type="submit" text="Continuar" />
 		</div>
 	</form>
 </Main>

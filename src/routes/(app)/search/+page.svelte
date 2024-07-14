@@ -22,10 +22,10 @@
 				<Input.Label for="term" label="Termino de busqueda" hidden />
 				<Input.Input id="term" variant="search-input" placeholder="Busque por título o contenido" />
 				<div class="hidden sm:block">
-					<Button variant="main" size="h-12" type="submit">Buscar</Button>
+					<Button.Rectangle height="h-12" main text="Buscar" type="submit" />
 				</div>
 				<div class="sm:hidden">
-					<Button variant="square-main" size="size-12" icon="bxs-search" type="submit" />
+					<Button.Square icon="bxs-search" main size="12" type="submit" />
 				</div>
 			</div>
 			<div class="grid gap-2 md:grid-cols-2">
