@@ -16,7 +16,7 @@
 		label="Alcance Geográfico"
 		placeholder="Alcance Geográfico"
 		{items}
-		selected={items[4]}
+		selected={items[items.findIndex((item) => item.value === 'ANY')]}
 		multiple={false}
 		icon="bxs-map"
 	/>
@@ -42,7 +42,7 @@
 		label="Categorías"
 		placeholder="Categorías"
 		{items}
-		selected={items[6]}
+		selected={items[items.findIndex((item) => item.value === 'ANY')]}
 		multiple
 		icon="bxs-category"
 	/>
