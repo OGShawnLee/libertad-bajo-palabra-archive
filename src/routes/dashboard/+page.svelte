@@ -60,8 +60,11 @@
 			</section>
 			<section class="grid gap-4">
 				<H2>Categorización</H2>
-				<Select variant="geographic-reach" />
-				<Select variant="categories" />
+				<Input.Group>
+					<Select variant="geographic-reach" />
+					<Select variant="categories" />
+					<Input.Checkbox name="featured" label="Avenida Principal" />
+				</Input.Group>
 			</section>
 		</div>
 		<div class="w-full grid lg:hidden">

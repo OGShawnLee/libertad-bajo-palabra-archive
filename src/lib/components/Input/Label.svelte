@@ -10,12 +10,12 @@
 </script>
 
 {#if hidden}
-	<label class="sr-only" for={name}>{label}</label>
+	<label id="{name}-label" class="sr-only" for={name}>{label}</label>
 {:else}
 	<Icon.Root variant="input-label-container">
 		{#if icon}
 			<Icon.Icon {icon} size="text-xl" />
 		{/if}
-		<label class="font-medium text-summit-light dark:text-summit" for={name}>{label}</label>
+		<label id="{name}-label" class="font-medium text-summit-light dark:text-summit" for={name}>{label}</label>
 	</Icon.Root>
 {/if}
