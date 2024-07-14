@@ -1,6 +1,5 @@
 <script>
-  import { CardCollection, Column, H2, Main } from "$lib/components";
-	import ColumnCollection from "$lib/components/ColumnCollection.svelte";
+  import { CardCollection, ColumnCollection, Main } from "$lib/components";
 </script>
 
 <svelte:head>

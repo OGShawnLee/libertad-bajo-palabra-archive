@@ -1,7 +1,6 @@
 <script>
 	import { CardCollection, ColumnCollection, H1, Icon, Image, Main, Social, Text, Time } from '$lib/components';
-	import { Avatar, Tabs } from 'bits-ui';
-	import { page } from "$app/stores"
+	import { Avatar } from 'bits-ui';
 </script>
 
 <svelte:head>

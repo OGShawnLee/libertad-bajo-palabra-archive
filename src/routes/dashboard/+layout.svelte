@@ -1,6 +1,5 @@
 <script>
 	import { SiteHeader } from "$lib/layout";
-
 </script>
 
 <SiteHeader variant="dashboard" />

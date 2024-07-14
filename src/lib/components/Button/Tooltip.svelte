@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Tooltip } from 'bits-ui';
 	import Paragraph from '$lib/components/Text/Paragraph.svelte';
+	import { Tooltip } from 'bits-ui';
 
 	export let label: string;
 </script>

@@ -1,6 +1,6 @@
 <script>
-	import { Button, Input } from '$lib/components';
 	import { AuthLayout } from '$lib/layout';
+	import { Button, Input } from '$lib/components';
 </script>
 
 <svelte:head>
