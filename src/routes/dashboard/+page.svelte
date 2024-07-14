@@ -1,9 +1,11 @@
 <script>
-	import Editor from "$lib/editor";
+	import Editor from '$lib/editor';
 	import { Button, H1, H2, Input, Main, Select } from '$lib/components';
 	import { Collapsible } from 'bits-ui';
 
-	let content = '';
+	export let data;
+
+	let content = data.content;
 	let preview = false;
 </script>
 
@@ -20,7 +22,11 @@
 				<Input.Group>
 					<Input.Root>
 						<Input.Label for="title" label="Título" />
-						<Input.TextArea id="title" placeholder="Introduzca el título de la noticia" />
+						<Input.TextArea
+							id="title"
+							placeholder="Introduzca el título de la noticia"
+							value={data.title}
+						/>
 					</Input.Root>
 					<Collapsible.Root bind:open={preview}>
 						<Input.Root>
@@ -72,7 +78,7 @@
 	:global(#content-preview > h2) {
 		--uno: 'tip-tap-heading';
 	}
-	
+
 	:global(#content-preview > p) {
 		--uno: 'tip-tap-paragraph';
 	}
@@ -80,5 +86,4 @@
 	:global(#content-preview > p > strong) {
 		--uno: 'tip-tap-strong';
 	}
-
 </style>
