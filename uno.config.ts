@@ -1,17 +1,37 @@
 import { defineConfig } from 'unocss/vite';
 import { presetWebFonts, presetUno, transformerDirectives, transformerVariantGroup } from 'unocss';
 
+// FORMAT STRING
+function f(str: string, ...args: any[]) {
+  return str.replace(/{(\d+)}/g, (match, number) => {
+    return typeof args[number] !== 'undefined'
+      ? args[number]
+      : match
+  })
+}
+
 export default defineConfig({
-	shortcuts: {
-		'article-collection': 'grid gap-5 sm:grid-cols-2 lg:grid-cols-4',
-		wrapper:
-			'px-4 sm:max-w-xl sm:px-0 md:max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl mx-auto',
-		link: 'hover:text-marque-light hover:dark:text-marque transition duration-150',
-		'input-core':
-			'w-full px-4 outline-none border border-button-light dark:border-button font-general placeholder-text-middle focus:(border-summit-light dark:border-summit)',
-		'select-n-input': 'h-12',
-		'select-n-text-area': 'bg-transparent'
-	},
+	safelist: ["button-square-10", "button-square-12"],
+	shortcuts: [
+		{
+			'article-collection': 'grid gap-5 sm:grid-cols-2 lg:grid-cols-4',
+			wrapper:
+				'px-4 sm:max-w-xl sm:px-0 md:max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl mx-auto',
+			button: "bg-transparent outline-none border border-button-light dark:border-button focus:(border-summit-light border-summit)",
+			link: 'hover:text-marque-light hover:dark:text-marque transition duration-150',
+			'input-core':
+				'w-full px-4 outline-none border border-button-light dark:border-button font-general placeholder-text-middle focus:(border-summit-light dark:border-summit)',
+			'select-n-input': 'h-12',
+			'select-n-text-area': 'bg-transparent',
+			"tip-tap-bold": "font-semibold",
+			"tip-tap-heading": "font-semibold text-3xl text-summit-light dark:text-summit",
+			"tip-tap-paragraph": "font-general leading-8",
+			"tip-tap-blockquote": "pl-4 border-l-4 border-accent-light dark:border-accent font-general leading-8",
+		},
+		[/^button-square-(.*)$/, (match) => {
+			return f("size-{0} grid place-content-center", match[1])
+		}],
+	],
 	theme: {
 		colors: {
 			accent: '#FB923C',
@@ -32,7 +52,9 @@ export default defineConfig({
 			'button-light': '#E5E5E5',
 			ground: '#000000',
 			'ground-light': '#FFFFFF',
-			middle: '#737373'
+			middle: '#737373',
+			disabled: "#262626",
+			"disabled-light": "#E5E5E5",
 		}
 	},
 	transformers: [transformerDirectives({ applyVariable: ['--uno'] }), transformerVariantGroup()],

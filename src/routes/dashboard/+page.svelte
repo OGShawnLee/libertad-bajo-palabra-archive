@@ -1,7 +1,7 @@
 <script>
+	import Editor from "$lib/editor";
 	import { Button, H1, H2, Input, Main, Select } from '$lib/components';
 	import { Collapsible } from 'bits-ui';
-	import { marked } from 'marked';
 
 	let content = '';
 	let preview = false;
@@ -24,30 +24,8 @@
 					</Input.Root>
 					<Collapsible.Root bind:open={preview}>
 						<Input.Root>
-							<div class="flex justify-between">
-								<Input.Label for="content" label="Contenido" />
-								{#if content}
-									<Collapsible.Trigger
-										class="h-10 px-4 flex items-center outline-none bg-transparent border border-button-light dark:border-button font-general focus:(border-summit-light dark:border-summit)"
-									>
-										{preview ? "Esconder" : "Mostrar"} Preview
-									</Collapsible.Trigger>
-								{/if}
-							</div>
-							{#if preview && content}
-								<Collapsible.Content
-									class="p-4 py-3 grid gap-8 border border-button-light dark:border-button"
-									id="content-preview"
-								>
-									{@html marked.parse(content)}
-								</Collapsible.Content>
-							{:else}
-								<Input.TextArea
-									id="content"
-									placeholder="Introduzca el contenido de la noticia"
-									bind:value={content}
-								/>
-							{/if}
+							<Input.Label for="content" label="Contenido" />
+							<Editor name="content" bind:content />
 						</Input.Root>
 					</Collapsible.Root>
 				</Input.Group>
@@ -87,19 +65,20 @@
 </Main>
 
 <style>
-	:global(#content-preview > p) {
-		--uno: 'font-general leading-8';
-	}
-
-	:global(#content-preview > p > strong) {
-		--uno: 'font-semibold text-summit-light dark:text-summit';
-	}
-
 	:global(#content-preview > blockquote) {
-		--uno: 'pl-4 border-l-4 border-accent-light dark:border-accent font-general leading-8';
+		--uno: 'tip-tap-blockquote';
 	}
 
 	:global(#content-preview > h2) {
-		--uno: 'text-2xl text-summit-light dark:text-summit font-semibold';
+		--uno: 'tip-tap-heading';
 	}
+	
+	:global(#content-preview > p) {
+		--uno: 'tip-tap-paragraph';
+	}
+
+	:global(#content-preview > p > strong) {
+		--uno: 'tip-tap-strong';
+	}
+
 </style>
