@@ -43,18 +43,18 @@
 					HTMLAttributes: { class: 'tip-tap-paragraph' }
 				}),
 				Extensions.Placeholder.configure({
-          showOnlyCurrent: false,
+					showOnlyCurrent: false,
 					placeholder(context) {
-            if (context.node.type.name === "paragraph") {
-              return "Escriba el contenido del parrafo";
-            }
+						if (context.node.type.name === 'paragraph') {
+							return 'Escriba el contenido del parrafo';
+						}
 
-            if (context.node.type.name === "heading") {
-              return "Escriba el contenido del encabezado";
-            }
+						if (context.node.type.name === 'heading') {
+							return 'Escriba el contenido del encabezado';
+						}
 
-            return "Escriba el contenido de la noticia";
-          }
+						return 'Escriba el contenido de la noticia';
+					}
 				}),
 				Extensions.Strike,
 				Extensions.Text,
@@ -71,6 +71,7 @@
 	<div class="sticky top-14 z-5 flex bg-milleu-light dark:bg-milleu">
 		<Toggle
 			icon="bx-bold"
+			tooltip="Negritas"
 			active={editor?.isActive('bold')}
 			disabled={!editor?.can().toggleBold()}
 			on:click={() => {
@@ -79,6 +80,7 @@
 		/>
 		<Toggle
 			icon="bx-italic"
+			tooltip="Itálicas"
 			active={editor?.isActive('italic')}
 			disabled={!editor?.can().toggleItalic()}
 			on:click={() => {
@@ -87,6 +89,7 @@
 		/>
 		<Toggle
 			icon="bx-underline"
+			tooltip="Subrayado"
 			active={editor?.isActive('underline')}
 			disabled={!editor?.can().toggleUnderline()}
 			on:click={() => {
@@ -95,6 +98,7 @@
 		/>
 		<Toggle
 			icon="bx-strikethrough"
+			tooltip="Tachado"
 			active={editor?.isActive('strike')}
 			disabled={!editor?.can().toggleStrike()}
 			on:click={() => {
@@ -103,6 +107,7 @@
 		/>
 		<Toggle
 			icon="bx-heading"
+			tooltip="Encabezado"
 			active={editor?.isActive('heading', { level: 2 })}
 			disabled={!editor?.can().toggleHeading({ level: 2 })}
 			on:click={() => {
@@ -111,6 +116,7 @@
 		/>
 		<Toggle
 			icon="bxs-quote-left"
+			tooltip="Cita"
 			active={editor?.isActive('blockquote')}
 			disabled={!editor?.can().toggleBlockquote()}
 			on:click={() => {
@@ -119,6 +125,7 @@
 		/>
 		<Toggle
 			icon="bx-undo"
+			tooltip="Deshacer"
 			disabled={!editor?.can().undo()}
 			on:click={() => {
 				editor?.chain().focus().undo().run();
@@ -126,6 +133,7 @@
 		/>
 		<Toggle
 			icon="bx-redo"
+			tooltip="Rehacer"
 			disabled={!editor?.can().redo()}
 			on:click={() => {
 				editor?.chain().focus().redo().run();
@@ -137,10 +145,7 @@
 </div>
 
 <style>
-	:global(
-    #tip-tap-editor h2.is-empty::before, 
-    #tip-tap-editor p.is-empty::before
-  ) {
+	:global(#tip-tap-editor h2.is-empty::before, #tip-tap-editor p.is-empty::before) {
 		--uno: 'float-left h-0 text-middle pointer-events-none content-[attr(data-placeholder)]';
 	}
 </style>

@@ -37,9 +37,13 @@
 							</Icon.Group>
 						</div>
 						<div class="ml-auto flex items-center gap-2">
-							<Button variant="square" size="size-10" icon="bxs-bookmark"/>
-							<Button variant="square" size="size-10" icon="bxs-cog"/>
-							<Button variant="square" size="size-10" icon="bxs-share-alt"/>
+							<Button variant="square" size="size-10" icon="bxs-bookmark" >
+								<Text.Paragraph slot="tooltip">		
+									Añadir a <a href="/bookmarks" class="link font-medium">Marcadores</a>
+								</Text.Paragraph>
+							</Button>
+							<Button variant="square" size="size-10" icon="bxs-cog" tooltip="Editar Artículo" />
+							<Button variant="square" size="size-10" icon="bxs-share-alt" tooltip="Compartir"/>
 						</div>
 					</div>
 				</header>
