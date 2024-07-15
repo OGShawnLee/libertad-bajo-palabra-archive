@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Content from './Tooltip.svelte';
-	import { Tooltip } from 'bits-ui';
+	import type { Builder } from "bits-ui"
+	import { Tooltip, builderActions, getAttrs } from 'bits-ui';
 	import { Icon } from '$lib/components/Icon';
 	import { Paragraph } from '..';
 
@@ -10,6 +11,7 @@
 	export let size: '10' | '12';
 	export let label = '';
 	export let type: "button" | "submit" = "button";
+	export let builders: Builder[] = [];
 </script>
 
 <Tooltip.Root>
@@ -19,6 +21,8 @@
 				class="button button-square-{size} {main ? "button--main" : "button--side"}"
 				{href}
 				use:builder.action
+				use:builderActions={{ builders }}
+				{...getAttrs(builders)}
 				{...builder}
 			>
 				<Icon.Icon {icon} size={size === '10' ? 'text-2xl' : 'text-3xl'} />
@@ -28,6 +32,8 @@
 				class="button button-square-{size} {main ? "button--main" : "button--side"}"
 				{type}
 				use:builder.action
+				use:builderActions={{ builders }}
+				{...getAttrs(builders)}
 				{...builder}
 				on:click
 			>
@@ -38,7 +44,7 @@
 	{#if $$slots.default || label}
 		<Content {label}>
 			<slot>
-				<Paragraph>{label}</Paragraph>
+				<Paragraph nowrap>{label}</Paragraph>
 			</slot>
 		</Content>
 	{/if}

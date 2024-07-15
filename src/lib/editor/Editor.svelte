@@ -6,6 +6,7 @@
 
 	export let content: string;
 	export let name: string;
+	export let variant: 'editor' | 'dialog-editor' = 'editor';
 
 	let editor: Editor;
 	let element: HTMLElement;
@@ -16,7 +17,7 @@
 			element,
 			editorProps: {
 				attributes: {
-					class: 'px-4 py-3 grid gap-4 border border-button-light dark:border-button outline-none'
+					class: 'px-4 py-3 grid gap-4 border border-t-0 border-button-light dark:border-button outline-none'
 				}
 			},
 			extensions: [
@@ -68,7 +69,11 @@
 </script>
 
 <div>
-	<div class="sticky top-14 z-5 flex bg-milleu-light dark:bg-milleu">
+	<div
+		class="sticky z-5 flex justify-between {variant === 'dialog-editor'
+			? '-top-8 bg-ground-light dark:bg-ground'
+			: 'top-14 bg-milleu-light dark:bg-milleu'} border-b border-button-light dark:border-button"
+	>
 		<Button.Toggle
 			label="Negritas"
 			icon="bx-bold"
@@ -140,7 +145,11 @@
 			}}
 		/>
 	</div>
-	<div id="tip-tap-editor" bind:this={element} />
+	<div
+		id="tip-tap-editor"
+		class={variant === 'dialog-editor' ? 'bg-milleu-light dark:bg-milleu' : 'bg-transparent'}
+		bind:this={element}
+	/>
 	<input type="hidden" {name} value={editor?.getHTML()} />
 </div>
 

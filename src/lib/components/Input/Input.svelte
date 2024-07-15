@@ -5,6 +5,7 @@
 	export let id: string;
 	export let placeholder: string;
 	export let type: 'email' | 'password' | 'text' = 'text';
+	export let value = "";
 	export let variant: 'input' | 'search-input' = 'input';
 
 	let changingType = type;
@@ -19,6 +20,7 @@
 			name={id}
 			type={changingType}
 			required
+			{value}
 		/>
 		{#if type === 'password'}
 			<Button.Square
@@ -45,6 +47,7 @@
 			type="text"
 			{id}
 			name={id}
+			{value}
 			{placeholder}
 		/>
 	</div>

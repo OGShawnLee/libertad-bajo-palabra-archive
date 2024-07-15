@@ -13,7 +13,7 @@
 		class="py-2 px-4 flex items-center justify-center bg-milleu-light dark:bg-milleu border border-button-light dark:border-button font-general outline-none"
 	>
 		<slot>
-			<Paragraph>{label}</Paragraph>
+			<Paragraph nowrap>{label}</Paragraph>
 		</slot>
 	</div>
 </Tooltip.Content>

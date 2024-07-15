@@ -12,7 +12,7 @@
 <Tooltip.Root>
 	<Tooltip.Trigger asChild let:builder>
 		<button
-			class="button button-square-10 text-lesser dark:text-lesser-light hover:(text-button dark:text-button-light)"
+			class="h-10 w-full grid place-content-center outline-none bg-transparent border border-transparent text-lesser dark:text-lesser-light focus:(border-summit-light dark:border-summit) hover:(text-button dark:text-button-light)"
 			data-active={active ? active : undefined}
 			data-disabled={disabled ? disabled : undefined}
 			{disabled}

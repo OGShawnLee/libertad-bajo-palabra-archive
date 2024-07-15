@@ -20,6 +20,7 @@ export default defineConfig({
 			button: "bg-transparent outline-none border border-button-light dark:border-button focus:(border-summit-light dark:border-summit)",
 			"button--main": "bg-summit-light dark:bg-summit text-ground-light dark:text-ground",
 			"button--main-rectangle": "px-8 flex items-center justify-center uppercase font-medium text-lg text-ground-light dark:text-ground tracking-widest",
+			"fixed-center": "fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2",
 			link: 'hover:text-marque-light hover:dark:text-marque transition duration-150',
 			'input-core':
 				'w-full px-4 outline-none border border-button-light dark:border-button font-general placeholder-text-middle focus:(border-summit-light dark:border-summit)',

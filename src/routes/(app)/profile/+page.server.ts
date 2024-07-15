@@ -1,0 +1,7 @@
+export function load() {
+  return {
+    name: "Luis Donaldo Ortiz García",
+    display_name: "@SnakeGuitar",
+    biography: '<p class="tip-tap-paragraph"><strong class="tip-tap-bold">Luis Donaldo Ortiz García</strong> es un periodista mexicano reconocido por su versatilidad y su capacidad para analizar temas complejos de manera clara y concisa. A lo largo de su carrera, ha cubierto una amplia gama de temas, desde deportes hasta economía y política, siempre con un enfoque riguroso y una búsqueda constante de la verdad.</p><p class="tip-tap-paragraph">Su trabajo como editor ha sido fundamental para consolidar a "Sin Censura" como uno de los medios de comunicación digitales más importantes de México. Bajo su dirección, el periódico ha ganado prestigio por su periodismo crítico e independiente.</p><p class="tip-tap-paragraph">Luis Donaldo Ortiz García es un referente del periodismo mexicano actual. Su compromiso con la información veraz y su defensa de la libertad de expresión lo convierten en un pilar fundamental de la democracia mexicana.</p><p class="tip-tap-paragraph">Además de su trayectoria profesional, Luis Donaldo Ortiz García es también un columnista habitual en diversos medios de comunicación.</p><p class="tip-tap-paragraph"><strong class="tip-tap-bold">Luis Donaldo Ortiz García es un periodista ejemplar que ha dedicado su vida a la defensa de la verdad y la justicia. Su trabajo es una inspiración para las nuevas generaciones de periodistas.</strong></p>'
+  }
+}
