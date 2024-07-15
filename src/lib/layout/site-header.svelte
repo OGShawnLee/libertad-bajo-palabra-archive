@@ -12,10 +12,11 @@
       <div class="flex items-center gap-8">
         <SiteLogo variant="main" />
         <a href="/" class="link hidden md:inline">Inicio</a>
+        <a href="/dashboard" class="link hidden md:inline">Dashboard</a>
       </div>
       <div class="flex items-center gap-2">
         <Button.Square icon="bxs-search" size="10" href="/search" label="Ir a Busqueda" />
-        <Button.Square icon="bxs-file" size="10" href="/dashboard" label="Crear Artículo" />
+        <Button.Square icon="bxs-file" size="10" href="/dashboard/editor" label="Crear Artículo" />
         <SiteModeToggle />
         <Button.Square icon="bxs-log-in-circle" size="10" href="/auth/sign-up" label="Iniciar Sesión" />
       </div>
@@ -29,7 +30,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <Button.Square icon="bxs-file" size="10" href="/dashboard" label="Crear Artículo" />
+        <Button.Square icon="bxs-file" size="10" href="/dashboard/editor" label="Crear Artículo" />
         <SiteModeToggle />
         <Button.Square icon="bxs-log-in-circle" size="10" href="/auth/sign-up" label="Iniciar Sesión"/>
       </div>

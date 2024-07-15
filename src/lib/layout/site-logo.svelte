@@ -3,7 +3,7 @@
 </script>
 
 {#if variant === "main" || variant === "dashboard"}
-  <a href="/">
+  <a href={variant === "dashboard" ? "/dashboard" : "/"}>
     <div class="flex items-center gap-2 uppercase">
       <span class="text-2xl sm:text-3xl font-semibold text-summit-light dark:text-summit">LBP</span>
       <span class="text-3xl sm:text-4xl text-button-light dark:text-button" aria-hidden>|</span>

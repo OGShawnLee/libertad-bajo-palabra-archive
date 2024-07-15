@@ -1,92 +1,118 @@
-<script>
-	import Editor from '$lib/editor';
-	import { Button, H1, H2, Input, Main, Select } from '$lib/components';
-	import { Collapsible } from 'bits-ui';
+<script lang="ts">
+	import { formatter } from '$lib';
+	import { H1, H2, Main, Table } from '$lib/components';
 
-	export let data;
+	type Action = 'CREATE' | 'EDIT' | 'DELETE' | 'PUBLISH';
+	type Target = 'ARTICLE' | 'COLUMN' | 'DRAFT';
 
-	let content = data.content;
-	let preview = false;
+	interface iLog {
+		id: string;
+		action: Action;
+		created_at: Date;
+		author: { name: string; display_name: string };
+		target: { id: string; type: 'ARTICLE' | 'COLUMN' | 'DRAFT' };
+	}
+
+	const data: iLog[] = [
+		{
+			id: '1',
+			action: 'EDIT',
+			created_at: new Date(),
+			author: { name: 'Luis Donaldo Ortiz García', display_name: '@SnakeGuitar' },
+			target: { id: '1', type: 'ARTICLE' }
+		},
+		{
+			id: '2',
+			action: 'PUBLISH',
+			created_at: new Date(),
+			author: { name: 'Luis Donaldo Ortiz García', display_name: '@SnakeGuitar' },
+			target: { id: '2', type: 'ARTICLE' }
+		},
+		{
+			id: '3',
+			action: 'DELETE',
+			created_at: new Date(),
+			author: { name: 'Edgar Vázquez García', display_name: '@OGShawnLee' },
+			target: { id: '3', type: 'COLUMN' }
+		},
+		{
+			id: '4',
+			action: 'CREATE',
+			created_at: new Date(),
+			author: { name: 'Luis Donaldo Ortiz García', display_name: '@SnakeGuitar' },
+			target: { id: '4', type: 'DRAFT' }
+		},
+		{
+			id: '5',
+			action: 'CREATE',
+			created_at: new Date(),
+			author: { name: 'Edgar Vázquez García', display_name: '@OGShawnLee' },
+			target: { id: '5', type: 'DRAFT' }
+		}
+	];
+
+	const icons: Record<Action, string> = {
+		CREATE: 'bxs-file',
+		DELETE: 'bxs-trash',
+		EDIT: 'bxs-cog',
+		PUBLISH: 'bxs-news'
+	};
+
+	const typeLabel: Record<Target, string> = {
+		ARTICLE: 'Noticia',
+		COLUMN: 'Columna',
+		DRAFT: 'Borrador'
+	};
+	const actionLabel: Record<Action, string> = {
+		CREATE: 'Creado',
+		DELETE: 'Eliminado',
+		EDIT: 'Actualizado',
+		PUBLISH: 'Publicado'
+	};
 </script>
 
 <svelte:head>
-	<title>Nuevo Artículo - LBP Noticias</title>
+	<title>Dashboard - LBP Noticias</title>
 </svelte:head>
 
 <Main gap="gap-10">
-	<H1 variant="page">Nuevo Artículo</H1>
-	<form action="" class="grid items-start gap-10 lg:grid-cols-12">
-		<div class="flex flex-col gap-8 lg:col-span-8">
-			<section class="grid gap-4">
-				<H2>Título y Contenido</H2>
-				<Input.Group>
-					<Input.Root>
-						<Input.Label for="title" label="Título" />
-						<Input.TextArea
-							id="title"
-							placeholder="Introduzca el título de la noticia"
-							value={data.title}
-						/>
-					</Input.Root>
-					<Collapsible.Root bind:open={preview}>
-						<Input.Root>
-							<Input.Label for="content" label="Contenido" />
-							<Editor name="content" bind:content />
-						</Input.Root>
-					</Collapsible.Root>
-				</Input.Group>
-			</section>
-			<div class="hidden lg:block">
-				<Button.Rectangle height="h-12" main type="submit" text="Continuar" />
-			</div>
+	<H1 variant="page">Dashboard</H1>
+	<section class="grid gap-5">
+		<H2 variant="section-heading">Registros</H2>
+		<div class="overflow-x-auto">
+			<Table.Root>
+				<thead>
+					<Table.Row grid="grid grid-cols-12">
+						<Table.Head span="col-span-3">Fecha</Table.Head>
+						<Table.Head span="col-span-4">Autor</Table.Head>
+						<Table.Head span="col-span-3">Acción</Table.Head>
+						<Table.Head span="col-span-2">Artículo</Table.Head>
+					</Table.Row>
+				</thead>
+				<tbody class="font-general">
+					{#each data as item (item.id)}
+						<Table.Row grid="grid grid-cols-12">
+							<Table.Cell class="uppercase" span="col-span-3">
+								{formatter.format(item.created_at)}
+							</Table.Cell>
+							<Table.Cell span="col-span-4">
+								<a class="link font-medium text-summit-light dark:text-summit" href="/profile">
+									{item.author.name}
+								</a>
+							</Table.Cell>
+							<Table.Cell class="gap-2" span="col-span-3">
+								<i class="bx {icons[item.action]} text-xl"></i>
+								<span> {actionLabel[item.action]} </span>
+							</Table.Cell>
+							<Table.Cell span="col-span-2">
+								<a class="link font-medium text-summit-light dark:text-summit" href="/article">
+									{typeLabel[item.target.type]}
+								</a>
+							</Table.Cell>
+						</Table.Row>
+					{/each}
+				</tbody>
+			</Table.Root>
 		</div>
-		<div class="grid gap-8 lg:col-span-4">
-			<section class="grid gap-4">
-				<H2>Imagen</H2>
-				<Input.Uploader />
-				<Input.Group>
-					<Input.Root>
-						<Input.Label for="image-description" label="Descripción" />
-						<Input.TextArea
-							id="image-description"
-							placeholder="Escriba la descripción de la imagen"
-						/>
-					</Input.Root>
-					<Input.Root>
-						<Input.Label for="image-src" label="Fuente" />
-						<Input.TextArea id="image-src" placeholder="Introduzca la fuente de la imagen" />
-					</Input.Root>
-				</Input.Group>
-			</section>
-			<section class="grid gap-4">
-				<H2>Categorización</H2>
-				<Input.Group>
-					<Select variant="geographic-reach" />
-					<Select variant="categories" />
-					<Input.Checkbox name="featured" label="Avenida Principal" />
-				</Input.Group>
-			</section>
-		</div>
-		<div class="w-full grid lg:hidden">
-			<Button.Rectangle height="h-12" main type="submit" text="Continuar" />
-		</div>
-	</form>
+	</section>
 </Main>
-
-<style>
-	:global(#content-preview > blockquote) {
-		--uno: 'tip-tap-blockquote';
-	}
-
-	:global(#content-preview > h2) {
-		--uno: 'tip-tap-heading';
-	}
-
-	:global(#content-preview > p) {
-		--uno: 'tip-tap-paragraph';
-	}
-
-	:global(#content-preview > p > strong) {
-		--uno: 'tip-tap-strong';
-	}
-</style>
