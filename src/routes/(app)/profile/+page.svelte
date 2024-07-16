@@ -14,7 +14,6 @@
 		Text,
 		Time
 	} from '$lib/components';
-	import { Avatar } from 'bits-ui';
 
 	export let data;
 </script>
@@ -36,12 +35,7 @@
 		<div class="w-full grid gap-6 md:col-span-8 lg:col-span-6">
 			<header class="grid gap-3">
 				<div class="flex flex-col justify-between gap-6">
-					<Avatar.Root class="size-24 rounded-xl overflow-hidden md:hidden">
-						<Avatar.Image
-							class="h-full w-full object-center object-cover"
-							src="https://i.pinimg.com/564x/b5/24/d3/b524d348bd381ce3db9537c087034e4c.jpg"
-						/>
-					</Avatar.Root>
+					<Social.Avatar size="size-24" />
 					<div>
 						<H1 variant="profile">{data.name}</H1>
 						<Social.DisplayName large />
@@ -67,7 +61,11 @@
 								<Input.Group>
 									<Input.Root>
 										<Input.Label for="name" label="Nombre" />
-										<Input.Input id="name" placeholder="Luis Donaldo Ortiz García" bind:value={data.name} />
+										<Input.Input
+											id="name"
+											placeholder="Luis Donaldo Ortiz García"
+											bind:value={data.name}
+										/>
 									</Input.Root>
 									<Input.Root>
 										<Input.Label for="content" label="Contenido" />
