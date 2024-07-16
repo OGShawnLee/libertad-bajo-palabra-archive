@@ -35,10 +35,10 @@
 		<div class="w-full grid gap-6 md:col-span-8 lg:col-span-6">
 			<header class="grid gap-3">
 				<div class="flex flex-col justify-between gap-6">
-					<Social.Avatar size="size-24" />
+					<Social.Avatar class="sm:hidden" size="size-24" />
 					<div>
 						<H1 variant="profile">{data.name}</H1>
-						<Social.DisplayName large />
+						<Social.DisplayName large link={false} />
 					</div>
 				</div>
 				<Icon.Group>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { formatter } from '$lib';
-	import { H1, H2, Main, Table } from '$lib/components';
+	import { CardCollection, H1, H2, Main, Social, Table } from '$lib/components';
 
 	type Action = 'CREATE' | 'EDIT' | 'DELETE' | 'PUBLISH';
 	type Target = 'ARTICLE' | 'COLUMN' | 'DRAFT';
@@ -77,8 +77,20 @@
 
 <Main gap="gap-10">
 	<H1 variant="page">Dashboard</H1>
+	<CardCollection title="Borradores" variant="row-collection" />
 	<section class="grid gap-5">
-		<H2 variant="section-heading">Registros</H2>
+		<H2>Equipo</H2>
+		<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+			<Social.Card />
+			<Social.Card author={{ name: "Edgar Vázquez García", display_name: "OGShawnLee" }} />
+			<Social.Card />
+			<Social.Card />
+			<Social.Card />
+			<Social.Card />
+		</div>
+	</section>
+	<section class="grid gap-5">
+		<H2>Registros</H2>
 		<div class="overflow-x-auto">
 			<Table.Root>
 				<thead>
@@ -89,10 +101,10 @@
 						<Table.Head span="col-span-2">Artículo</Table.Head>
 					</Table.Row>
 				</thead>
-				<tbody class="font-general">
+				<tbody>
 					{#each data as item (item.id)}
 						<Table.Row grid="grid grid-cols-12">
-							<Table.Cell class="uppercase" span="col-span-3">
+							<Table.Cell class="uppercase font-khand" span="col-span-3">
 								{formatter.format(item.created_at)}
 							</Table.Cell>
 							<Table.Cell span="col-span-4">

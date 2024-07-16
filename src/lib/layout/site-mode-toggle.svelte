@@ -17,7 +17,7 @@
 {#if variant === 'options'}
 	<div class="group flex items-center justify-between">
 		<span
-			class="text-lesser-light dark:text-lesser group-focus-within:text-summit-light dark:group-focus-within:text-summit"
+			class="text-xl text-lesser-light dark:text-lesser group-focus-within:text-summit-light dark:group-focus-within:text-summit"
 		>
 			Color
 		</span>

@@ -3,7 +3,7 @@
 </script>
 
 <th
-	class="{span} h-12 flex items-center justify-start font-general font-normal text-lesser-light dark:text-lesser"
+	class="{span} h-12 flex items-center justify-start font-normal text-lesser-light dark:text-lesser"
 >
 	<slot />
 </th>

@@ -4,7 +4,7 @@
 	import SiteMenuLink from '$lib/layout/site-menu-link.svelte';
 	import { Button, Separator, Social } from '$lib/components';
 	import { Dialog } from 'bits-ui';
-	import { fly } from 'svelte/transition';
+	import { fade } from 'svelte/transition';
 
 	export let variant: 'dashboard' | 'main' = 'main';
 
@@ -20,8 +20,8 @@
 		<Dialog.Portal>
 			<Dialog.Content
 				class="fixed inset-x-0 inset-y-0 z-50 px-4 bg-ground-light dark:bg-ground overflow-y-auto overflow-x-hidden"
-				transition={fly}
-				transitionConfig={{ x: -50, duration: 159 }}
+				transition={fade}
+				transitionConfig={{ duration: 150 }}
 			>
 				<header class="h-14 flex items-center justify-between">
 					<SiteLogo {variant} on:click={() => (open = false)} />
@@ -29,7 +29,7 @@
 						<Button.Square icon="bx-x" size="10" label="Cerrar Menu" builders={[builder]} />
 					</Dialog.Close>
 				</header>
-				<div class="font-general">
+				<div>
 					<Social.Status on:click={() => (open = false)} />
 					<Separator class="-mx-8" orientation="horizontal" />
 					<div class="py-4 grid gap-4">
