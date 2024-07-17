@@ -1,5 +1,15 @@
 <script>
-	import { Button, CardCollection, Category, H1, Icon, Image, Main, Text, Time } from '$lib/components';
+	import {
+		Button,
+		CardCollection,
+		Category,
+		H1,
+		Icon,
+		Image,
+		Main,
+		Text,
+		Time
+	} from '$lib/components';
 </script>
 
 <svelte:head>
@@ -15,12 +25,15 @@
 			<div class="px-4">
 				<!-- ARTICLE-TAGS -->
 				<Category.Group>
-					<Category.Root variant="geographic-reach" label="Internacional" size="text-base"/>
-					<Category.Root variant="category" label="Politica" size="text-base"/>
+					<Category.Root variant="geographic-reach" label="Internacional" size="text-base" />
+					<Category.Root variant="category" label="Politica" size="text-base" />
 				</Category.Group>
 				<!-- ARTICLE-HEADING -->
 				<header class="grid gap-4">
-					<H1 variant="article-page" />
+					<H1 variant="content-page">
+						El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD.
+						2017 el año en que AMLO los llamó, pero ellos no le hicieron caso
+					</H1>
 					<div class="flex items-center gap-8 flex-wrap">
 						<div>
 							<div>
@@ -37,13 +50,13 @@
 							</Icon.Group>
 						</div>
 						<div class="ml-auto flex items-center gap-2">
-							<Button.Square size="10" icon="bxs-bookmark" >
-								<Text.Paragraph>		
+							<Button.Square size="10" icon="bxs-bookmark">
+								<Text.Paragraph>
 									Añadir a <a href="/bookmarks" class="link font-medium">Marcadores</a>
 								</Text.Paragraph>
 							</Button.Square>
 							<Button.Square size="10" icon="bxs-cog" label="Editar Artículo" />
-							<Button.Square size="10" icon="bxs-share-alt" label="Compartir"/>
+							<Button.Square size="10" icon="bxs-share-alt" label="Compartir" />
 						</div>
 					</div>
 				</header>
@@ -52,7 +65,8 @@
 			<!-- ARTICLE-CONTENT -->
 			<Text.Group>
 				<Text.Paragraph>
-					<strong>En septiembre de 2012, después de perder las elecciones presidenciales frente a Enrique
+					<strong
+						>En septiembre de 2012, después de perder las elecciones presidenciales frente a Enrique
 						Peña Nieto, López Obrador anunció su salida del Partido de la Revolución Democrática.
 						Ese año, en un mitin realizado en el Zócalo de la CDMX declaro</strong
 					>:
@@ -66,8 +80,10 @@
 					>.
 				</Text.Paragraph>
 				<Text.Paragraph>
-					<strong>Ya para entonces López Obrador venía conformando un movimiento que se llamaría Morena,
-						Movimiento de Regeneración Nacional</strong>. Muchos militantes del PRD se pasaron a Morena, Ahí empezó la debacle del PRD que,
+					<strong
+						>Ya para entonces López Obrador venía conformando un movimiento que se llamaría Morena,
+						Movimiento de Regeneración Nacional</strong
+					>. Muchos militantes del PRD se pasaron a Morena, Ahí empezó la debacle del PRD que,
 					después de estas elecciones pierde su registro a nivel nacional al no alcanzar el 3 por
 					ciento de la votación en las elecciones del 2 de junio.
 				</Text.Paragraph>
@@ -80,7 +96,8 @@
 						a (Enrique) Peña Nieto y al régimen corrupto, no va a haber ningún compromiso hacia
 						adelante; en 2018 no vamos a ir con ellos»
 					</em>.
-					<strong>Hoy muchos perredistas han de estar lamentando no haber hecho caso a ese llamado</strong
+					<strong
+						>Hoy muchos perredistas han de estar lamentando no haber hecho caso a ese llamado</strong
 					>.
 				</Text.Paragraph>
 			</Text.Group>

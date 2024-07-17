@@ -37,7 +37,7 @@
 				<div class="flex flex-col justify-between gap-6">
 					<Social.Avatar class="sm:hidden" size="size-24" />
 					<div>
-						<H1 variant="profile">{data.name}</H1>
+						<H1 variant="content-page">{data.name}</H1>
 						<Social.DisplayName large link={false} />
 					</div>
 				</div>
