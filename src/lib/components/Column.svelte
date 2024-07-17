@@ -6,7 +6,7 @@
 
 	export let variant: 'large' | 'medium' | 'small' | 'smallest';
 	export let loading = false;
-	export let column = "Viernes Contemporaneo";
+	export let column = 'Viernes Contemporaneo';
 </script>
 
 {#if variant === 'large'}
@@ -20,9 +20,7 @@
 		<div class="col-span-6 grid gap-3">
 			<div>
 				<Category.Root variant="column" label={column} />
-				<h3
-					class="text-2xl sm:text-base lg:text-3xl text-summit-light dark:text-summit font-semibold"
-				>
+				<h3 class="heading text-2xl sm:text-base lg:text-3xl">
 					<a href="/column" class="link">
 						Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno
 						el 25 de julio y otro el 25 de octubre
@@ -56,9 +54,7 @@
 		<div class="grid gap-3">
 			<div>
 				<Category.Root variant="column" label={column} />
-				<h3
-					class="text-3xl lg:text-2xl xl:text-3xl text-summit-light dark:text-summit font-semibold"
-				>
+				<h3 class="heading text-3xl lg:text-2xl xl:text-3xl">
 					<a href="/column" class="link">
 						Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno
 						el 25 de julio y otro el 25 de octubre
@@ -127,7 +123,7 @@
 			<div class="grid gap-3">
 				<div>
 					<Category.Root variant="column" label={column} />
-					<h3 class="text-lg text-summit-light dark:text-summit font-semibold">
+					<h3 class="heading text-lg">
 						<a href="/column" class="link">
 							Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños,
 							uno el 25 de julio y otro el 25 de octubre
@@ -158,9 +154,7 @@
 		<div class="grid gap-3">
 			<div>
 				<Category.Root variant="column" label={column} size="text-sm" />
-				<h3
-					class="text-lg sm:text-base md:text-base lg:text-lg text-summit-light dark:text-summit font-semibold"
-				>
+				<h3 class="heading text-lg sm:text-base md:text-base lg:text-lg">
 					<a href="/column" class="link">
 						Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno
 						el 25 de julio y otro el 25 de octubre

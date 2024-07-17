@@ -13,7 +13,7 @@
 {#if variant === 'section-heading'}
 	<h2
 		class={join(
-			'uppercase text-2xl text-summit-light dark:text-summit font-semibold md:text-3xl',
+			'heading uppercase text-2xl md:text-3xl',
 			className
 		)}
 		use:builderActions={{ builders }}
@@ -24,7 +24,7 @@
 {/if}
 
 {#if variant === 'article-content-heading'}
-	<h2 class="text-2xl text-summit-light dark:text-summit font-semibold">
+	<h2 class="heading text-2xl">
 		<slot />
 	</h2>
 {/if}

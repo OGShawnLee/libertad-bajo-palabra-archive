@@ -26,7 +26,7 @@
 					{/each}
 				</Category.Group>
 				<header>
-					<h2 class="text-3xl text-summit-light dark:text-summit font-semibold">
+					<h2 class="heading text-3xl">
 						<a href="/article" class="link">
 							El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el
 							PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso
@@ -96,7 +96,7 @@
 						{/each}
 					</Category.Group>
 					<header>
-						<h2 class="text-lg text-summit-light dark:text-summit font-semibold">
+						<h2 class="heading text-lg">
 							<a href="/article" class="link">
 								El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el
 								PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso
@@ -128,7 +128,7 @@
 					{/each}
 				</Category.Group>
 				<header>
-					<h2 class="text-summit-light dark:text-summit font-semibold">
+					<h2 class="heading">
 						<a href="/article" class="link">
 							El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el
 							PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso
