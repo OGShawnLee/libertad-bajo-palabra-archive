@@ -14,8 +14,8 @@
 		{#if variant === 'main'}
 			<div class="flex items-center gap-8">
 				<SiteLogo variant="main" />
-				<a href="/" class="link hidden sm:inline">Inicio</a>
-				<a href="/dashboard" class="link hidden sm:inline">Dashboard</a>
+				<a href="/" class="link hidden text-sm sm:inline">Inicio</a>
+				<a href="/dashboard" class="link hidden text-sm sm:inline">Dashboard</a>
 			</div>
 			<SiteMenu variant="main">
 				<Button.Square icon="bxs-search" size="10" href="/search" label="Ir a Busqueda" />
@@ -34,7 +34,7 @@
 			<div class="flex items-center gap-8">
 				<div class="flex items-center gap-8">
 					<SiteLogo variant="dashboard" />
-					<a href="/" class="link hidden sm:inline">Inicio</a>
+					<a href="/" class="link hidden text-sm sm:inline">Inicio</a>
 				</div>
 			</div>
 			<SiteMenu variant="dashboard">
@@ -50,7 +50,7 @@
 		{/if}
 	</div>
 	{#if $$slots.default}
-		<div class="wrapper h-14 flex items-center justify-between gap-12 overflow-x-auto">
+		<div class="wrapper h-14 flex items-center justify-between gap-12 overflow-x-auto text-sm">
 			<slot />
 		</div>
 	{/if}

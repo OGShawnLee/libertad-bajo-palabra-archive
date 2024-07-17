@@ -27,7 +27,7 @@
 	{#if variant === 'reading-time'}
 		<Icon.Icon icon="bxs-book-reader" size={isLarge ? 'text-2xl' : 'text-lg'} />
 		<span class={isLarge ? 'text-base' : 'text-xs'}>
-			{duration} minutos de lectura
+			{duration} min de lectura
 		</span>
 	{/if}
 	{#if variant === 'join-time'}

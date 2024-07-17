@@ -8,7 +8,7 @@
 </script>
 
 <a
-	class="h-10 flex items-center justify-between outline-none text-lg text-lesser-light dark:text-lesser focus:(text-summit-light dark:text-summit)"
+	class="h-10 flex items-center justify-between outline-none text-lesser-light dark:text-lesser focus:(text-summit-light dark:text-summit)"
 	{href}
 	on:click
 >

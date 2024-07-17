@@ -32,8 +32,8 @@
 				</Category.Group>
 			</div>
 			<span>
-				<span>Por</span>
-				<a href="/profile" class="link text-summit-light dark:text-summit font-medium">
+				<span class="text-sm">Por</span>
+				<a href="/profile" class="link text-sm text-summit-light dark:text-summit font-medium">
 					Luis Donaldo Ortiz García
 				</a>
 			</span>
@@ -66,8 +66,8 @@
 				</Category.Group>
 			</div>
 			<span>
-				<span>Por</span>
-				<a href="/profile" class="link text-summit-light dark:text-summit font-medium">
+				<span class="text-sm">Por</span>
+				<a href="/profile" class="link text-sm text-summit-light dark:text-summit font-medium">
 					Luis Donaldo Ortiz García
 				</a>
 			</span>
@@ -135,8 +135,8 @@
 					</Category.Group>
 				</div>
 				<span>
-					<span>Por</span>
-					<a href="/profile" class="link text-summit-light dark:text-summit font-medium">
+					<span class="text-sm">Por</span>
+					<a href="/profile" class="link text-sm text-summit-light dark:text-summit font-medium">
 						Luis Donaldo Ortiz García
 					</a>
 				</span>
@@ -166,8 +166,8 @@
 				</Category.Group>
 			</div>
 			<span class="text-sm">
-				<span>Por</span>
-				<a href="/profile" class="link text-summit-light dark:text-summit font-medium">
+				<span class="text-sm">Por</span>
+				<a href="/profile" class="link text-sm text-summit-light dark:text-summit font-medium">
 					Luis Donaldo Ortiz García
 				</a>
 			</span>

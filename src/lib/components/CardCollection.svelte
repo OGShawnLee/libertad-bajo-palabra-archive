@@ -39,7 +39,7 @@
 	{/if}
 
 	{#if variant === '2-3-grid'}
-		<div class="grid gap-5">
+		<div class="grid gap-5 gap-y-10">
 			<div class="grid gap-5 md:grid-cols-2">
 				<Card variant="large" />
 				<Card variant="large" />

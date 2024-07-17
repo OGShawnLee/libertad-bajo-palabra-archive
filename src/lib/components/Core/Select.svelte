@@ -30,7 +30,7 @@
 
 <Select.Root {items} {selected} {multiple}>
 	<div class="w-full grid gap-2 sm:w-initial">
-		<Select.Label class="px-4 font-medium text-summit-light dark:text-summit">{label}</Select.Label>
+		<Select.Label class="px-4 text-summit-light dark:text-summit">{label}</Select.Label>
 		<Select.Trigger
 			class="input-core select-n-input select-n-text-area min-w-60 inline-flex items-center gap-3"
 		>

@@ -21,16 +21,16 @@ export default defineConfig({
 			"button--main": "bg-summit-light dark:bg-summit text-ground-light dark:text-ground",
 			"button--main-rectangle": "px-8 flex items-center justify-center uppercase font-medium text-lg text-ground-light dark:text-ground tracking-widest",
 			"fixed-center": "fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2",
-			heading: "font-semibold text-summit-light dark:text-summit",
+			heading: "font-semibold font-khand text-summit-light dark:text-summit",
 			link: 'hover:text-marque-light hover:dark:text-marque transition duration-150',
 			'input-core':
-				'w-full px-4 outline-none border border-button-light dark:border-button font-general placeholder-text-middle focus:(border-summit-light dark:border-summit)',
+				'w-full px-4 outline-none border border-button-light dark:border-button placeholder-text-middle focus:(border-summit-light dark:border-summit)',
 			'select-n-input': 'h-12',
 			'select-n-text-area': 'bg-transparent',
-			"tip-tap-bold": "font-semibold",
+			"tip-tap-bold": "font-semibold text-summit-light dark:text-summit",
 			"tip-tap-heading": "heading text-3xl",
-			"tip-tap-paragraph": "font-general leading-8",
-			"tip-tap-blockquote": "pl-4 border-l-4 border-accent-light dark:border-accent font-general leading-8",
+			"tip-tap-paragraph": "leading-8",
+			"tip-tap-blockquote": "pl-4 border-l-4 border-accent-light dark:border-accent leading-8",
 		},
 		[/^button-square-(.*)$/, (match) => {
 			return f("size-{0} grid place-content-center", match[1])
@@ -68,7 +68,7 @@ export default defineConfig({
 			provider: 'fontshare',
 			fonts: {
 				khand: 'Khand',
-				general: 'General Sans'
+				switzer: 'Switzer',
 			}
 		})
 	]

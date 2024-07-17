@@ -17,7 +17,7 @@
 	<H1 variant="page">Nuevo Artículo</H1>
 	<form action="" class="grid items-start gap-10 lg:grid-cols-12">
 		<div class="flex flex-col gap-8 lg:col-span-8">
-			<section class="grid gap-4">
+			<section class="grid gap-10">
 				<H2>Título y Contenido</H2>
 				<Input.Group>
 					<Input.Root>
@@ -41,7 +41,7 @@
 			</div>
 		</div>
 		<div class="grid gap-8 lg:col-span-4">
-			<section class="grid gap-4">
+			<section class="grid gap-10">
 				<H2>Imagen</H2>
 				<Input.Uploader />
 				<Input.Group>
@@ -58,7 +58,7 @@
 					</Input.Root>
 				</Input.Group>
 			</section>
-			<section class="grid gap-4">
+			<section class="grid gap-10">
 				<H2>Categorización</H2>
 				<Input.Group>
 					<Select variant="geographic-reach" />

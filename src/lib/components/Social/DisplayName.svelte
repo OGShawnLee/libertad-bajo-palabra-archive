@@ -8,13 +8,13 @@
 {#if link}
 	<a
 		href="/profile"
-		class="link font-medium font-khand {size} text-lesser-light dark:text-lesser"
+		class="link font-medium {size} text-lesser-light dark:text-lesser"
 		class:text-lg={large}
 	>
 		@{display_name}
 	</a>
 {:else}
-	<span class="font-medium font-khand {size} text-lesser-light dark:text-lesser" class:text-lg={large}>
+	<span class="font-medium {size} text-lesser-light dark:text-lesser" class:text-lg={large}>
 		@{display_name}
 	</span>
 {/if}

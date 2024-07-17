@@ -5,7 +5,7 @@
 
 <a class="py-4 flex justify-between outline-none" href="/profile" on:click>
 	<div class="grid">
-		<span class="text-xl font-medium font-khand text-summit-light dark:text-summit">Luis Donaldo Ortiz García</span>
+		<span class="font-medium text-lg text-summit-light dark:text-summit">Luis Donaldo Ortiz García</span>
 		<DisplayName link={false}/>
 	</div>
 	<Avatar size="size-12" />

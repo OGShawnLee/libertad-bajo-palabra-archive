@@ -15,7 +15,7 @@
 {#if variant in color}
 	<svelte:element
 		this={islink ? "a" : "href"}
-		class="uppercase {size} {color[variant]}"
+		class="uppercase font-khand {size} {color[variant]}"
 		class:font-medium={size === 'text-base'}
 		class:underline={islink}
 		{href}
