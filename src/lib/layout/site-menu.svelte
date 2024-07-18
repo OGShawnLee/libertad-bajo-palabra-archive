@@ -2,11 +2,15 @@
 	import SiteLogo from '$lib/layout/site-logo.svelte';
 	import SiteModeToggle from '$lib/layout/site-mode-toggle.svelte';
 	import SiteMenuLink from '$lib/layout/site-menu-link.svelte';
+	import { SiteButton } from '$lib/layout/site-button';
 	import { Button, Separator, Social } from '$lib/components';
 	import { Dialog } from 'bits-ui';
+	import { UserState } from '$lib/state';
 	import { fade } from 'svelte/transition';
 
 	export let variant: 'dashboard' | 'main' = 'main';
+
+	const user = UserState.getContext();
 
 	let open = false;
 </script>
@@ -34,18 +38,20 @@
 					<Separator class="-mx-8" orientation="horizontal" />
 					<div class="py-4 grid gap-4">
 						<SiteMenuLink href="/" icon="bxs-home" label="Inicio" on:click={() => (open = false)} />
-						<SiteMenuLink
-							href="/dashboard"
-							icon="bxs-dashboard"
-							label="Dashboard"
-							on:click={() => (open = false)}
-						/>
-						<SiteMenuLink
-							href="/dashboard/editor"
-							icon="bxs-file"
-							label="Editor"
-							on:click={() => (open = false)}
-						/>
+						{#if $user}
+							<SiteMenuLink
+								href="/dashboard"
+								icon="bxs-dashboard"
+								label="Dashboard"
+								on:click={() => (open = false)}
+							/>
+							<SiteMenuLink
+								href="/dashboard/editor"
+								icon="bxs-file"
+								label="Editor"
+								on:click={() => (open = false)}
+							/>
+						{/if}
 					</div>
 					<Separator class="-mx-8" orientation="horizontal" />
 					<div class="py-4 grid gap-4">
@@ -55,12 +61,7 @@
 							label="Busqueda"
 							on:click={() => (open = false)}
 						/>
-						<SiteMenuLink
-							href="/auth/sign-up"
-							icon="bxs-log-in-circle"
-							label="Acceder"
-							on:click={() => (open = false)}
-						/>
+						<SiteButton.SignInOut />
 					</div>
 					<Separator class="-mx-8" orientation="horizontal" />
 					<div class="py-4 grid gap-4">

@@ -2,13 +2,16 @@
 	import Visibility from './Visibility.svelte';
 	import { PinInput } from 'bits-ui';
 
-	export let name: string;
+	export let id: string;
+	export let value: string;
 
-	let value: string[] | undefined = [];
 	let type: 'password' | 'text' = 'password';
+	let innerValue = value.split('');
+
+	$: value = innerValue.join('');
 </script>
 
-<PinInput.Root bind:value class="flex items-center justify-between" {type} placeholder="0">
+<PinInput.Root bind:value={innerValue} class="flex items-center justify-between" {type} placeholder="0">
 	<div class="contents sm:(flex gap-2)">
 		<PinInput.Input class="pin" required />
 		<PinInput.Input class="pin" required />
@@ -17,7 +20,7 @@
 		<PinInput.Input class="pin" required />
 	</div>
 	<Visibility bind:type />
-	<PinInput.HiddenInput {name} />
+	<PinInput.HiddenInput {id} name={id} />
 </PinInput.Root>
 
 <style>

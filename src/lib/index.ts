@@ -1,3 +1,23 @@
+import type { Writable } from "svelte/store";
+import { getContext, setContext } from "svelte";
+import { writable } from "svelte/store";
+
+export type Result<Data, Error> = { failed: true, error: Error } | { failed: false, data: Data };
+
+export function createGlobalState<State>(
+	name: string
+) {
+	return {
+		mount(value: State) {
+			const state = writable(value);
+			return setContext(name, state);
+		},
+		getContext() {
+			return getContext(name) as Writable<State | null>;
+		}
+	}
+}
+
 export const formatter = new Intl.DateTimeFormat('es-MX', {
 	month: 'long',
 	day: '2-digit',
@@ -8,4 +28,12 @@ export const formatter = new Intl.DateTimeFormat('es-MX', {
 
 export function join(base: string, additional: string) {
 	return (base + ' ' + additional).trim();
+}
+
+export function useCatch<Data, Error>(fn: () => Data): Result<Data, Error> {
+	try {
+		return { failed: false, data: fn() };
+	} catch (error) {
+		return { failed: true, error: error as Error };
+	}
 }

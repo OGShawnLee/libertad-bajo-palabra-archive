@@ -82,7 +82,7 @@
 		<H2>Equipo</H2>
 		<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
 			<Social.Card />
-			<Social.Card author={{ name: "Edgar Vázquez García", display_name: "OGShawnLee" }} />
+			<Social.Card author={{ name: 'Edgar Vázquez García', display_name: 'OGShawnLee' }} />
 			<Social.Card />
 			<Social.Card />
 			<Social.Card />

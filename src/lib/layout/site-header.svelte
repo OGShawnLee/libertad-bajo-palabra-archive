@@ -3,8 +3,12 @@
 	import SiteModeToggle from '$lib/layout/site-mode-toggle.svelte';
 	import SiteMenu from './site-menu.svelte';
 	import { Button } from '$lib/components';
+	import { SiteButton } from '$lib/layout/site-button';
+	import { UserState } from '$lib/state';
 
 	export let variant: 'dashboard' | 'main' = 'main';
+
+	const user = UserState.getContext();
 </script>
 
 <header
@@ -15,18 +19,22 @@
 			<div class="flex items-center gap-8">
 				<SiteLogo variant="main" />
 				<a href="/" class="link hidden text-sm sm:inline">Inicio</a>
-				<a href="/dashboard" class="link hidden text-sm sm:inline">Dashboard</a>
+				{#if $user}
+					<a href="/dashboard" class="link hidden text-sm sm:inline">Dashboard</a>
+				{/if}
 			</div>
 			<SiteMenu variant="main">
 				<Button.Square icon="bxs-search" size="10" href="/search" label="Ir a Busqueda" />
-				<Button.Square icon="bxs-file" size="10" href="/dashboard/editor" label="Crear Artículo" />
+				{#if $user}
+					<Button.Square
+						icon="bxs-file"
+						size="10"
+						href="/dashboard/editor"
+						label="Crear Artículo"
+					/>
+				{/if}
 				<SiteModeToggle />
-				<Button.Square
-					icon="bxs-log-in-circle"
-					size="10"
-					href="/auth/sign-up"
-					label="Iniciar Sesión"
-				/>
+				<SiteButton.SignInOut square />
 			</SiteMenu>
 		{/if}
 
@@ -40,12 +48,7 @@
 			<SiteMenu variant="dashboard">
 				<Button.Square icon="bxs-file" size="10" href="/dashboard/editor" label="Crear Artículo" />
 				<SiteModeToggle />
-				<Button.Square
-					icon="bxs-log-in-circle"
-					size="10"
-					href="/auth/sign-up"
-					label="Iniciar Sesión"
-				/>
+				<SiteButton.SignInOut square />
 			</SiteMenu>
 		{/if}
 	</div>

@@ -9,6 +9,10 @@
 	export let variant: 'input' | 'search-input' = 'input';
 
 	let changingType = type;
+
+	function onInput(this: HTMLInputElement) {
+		value = this.value;
+	}
 </script>
 
 {#if variant === 'input'}
@@ -21,6 +25,7 @@
 			type={changingType}
 			required
 			{value}
+			on:input={onInput}
 		/>
 		{#if type === 'password'}
 			<Visibility bind:type={changingType} />

@@ -1,6 +1,17 @@
 <script>
 	import { AuthLayout } from '$lib/layout';
 	import { Button, Input } from '$lib/components';
+	import { Control, Field, FieldErrors } from 'formsnap';
+	import { SignUpSchema } from '$lib/schema';
+	import { valibotClient } from 'sveltekit-superforms/adapters';
+	import { superForm as useSuperForm } from 'sveltekit-superforms';
+
+	export let data;
+
+	const form = useSuperForm(data.form, {
+		validators: valibotClient(SignUpSchema)
+	});
+	const { form: input, enhance } = form;
 </script>
 
 <svelte:head>
@@ -8,19 +19,70 @@
 </svelte:head>
 
 <AuthLayout variant="sign-up">
-	<form class="form-vertical" method="post">
+	<form class="form-vertical" method="post" use:enhance>
 		<Input.Group>
 			<Input.Root>
-				<Input.Label for="email" icon="bx-envelope" label="Correo" />
-				<Input.Input id="email" placeholder="Introduzca su correo electronico" type="email" />
+				<Field {form} name="name">
+					<Control let:attrs>
+						<Input.Label for={attrs.name} icon="bx-user-circle" label="Nombre" />
+						<Input.Input
+							id={attrs.name}
+							placeholder="Introduzca su nombre completo"
+							bind:value={$input.name}
+						/>
+					</Control>
+					<FieldErrors class="text-xs text-middle" />
+				</Field>
 			</Input.Root>
 			<Input.Root>
-				<Input.Label for="password" icon="bx-key" label="Contraseña" />
-				<Input.Input id="password" placeholder="Introduzca su contraseña" type="password" />
+				<Field {form} name="display-name">
+					<Control let:attrs>
+						<Input.Label for={attrs.name} icon="bx-at" label="Usuario" />
+						<Input.Input
+							id={attrs.name}
+							placeholder="Introduzca su nombre de usuario"
+							bind:value={$input["display-name"]}
+						/>
+					</Control>
+					<FieldErrors class="text-xs text-middle" />
+				</Field>
 			</Input.Root>
 			<Input.Root>
-				<Input.Label for="pin" icon="bx-key" label="Clave" />
-				<Input.Pin name="pin" />
+				<Field {form} name="email">
+					<Control let:attrs>
+						<Input.Label for={attrs.name} icon="bx-envelope" label="Correo" />
+						<Input.Input
+							id={attrs.name}
+							placeholder="Introduzca su correo electronico"
+							type="email"
+							bind:value={$input.email}
+						/>
+					</Control>
+					<FieldErrors class="text-xs text-middle" />
+				</Field>
+			</Input.Root>
+			<Input.Root>
+				<Field {form} name="password">
+					<Control let:attrs>
+						<Input.Label for={attrs.name} icon="bx-key" label="Contraseña" />
+						<Input.Input
+							id={attrs.name}
+							placeholder="Introduzca su contraseña"
+							type="password"
+							bind:value={$input.password}
+						/>
+					</Control>
+					<FieldErrors class="text-xs text-middle" />
+				</Field>
+			</Input.Root>
+			<Input.Root>
+				<Field {form} name="pin">
+					<Control let:attrs>
+						<Input.Label for={attrs.name} icon="bx-lock" label="Clave" />
+						<Input.Pin id={attrs.name} bind:value={$input.pin} />
+					</Control>
+					<FieldErrors class="text-xs text-middle" />
+				</Field>
 			</Input.Root>
 		</Input.Group>
 		<div class="grid gap-3">

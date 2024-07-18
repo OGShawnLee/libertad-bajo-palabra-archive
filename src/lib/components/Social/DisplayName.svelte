@@ -1,8 +1,8 @@
 <script lang="ts">
 	export let large = false;
 	export let link = true;
-  export let size: "text-base" | "text-sm" | "text-lg" = "text-base";
-  export let display_name = "SnakeGuitar";
+	export let size: 'text-base' | 'text-sm' | 'text-lg' = 'text-base';
+	export let display_name = 'SnakeGuitar';
 </script>
 
 {#if link}

@@ -1,4 +1,5 @@
 export { default as AuthLayout } from './auth-layout.svelte';
+export { SiteButton } from './site-button';
 export { default as SiteHeader } from './site-header.svelte';
 export { default as SiteHeaderLink } from './site-header-link.svelte';
 export { default as SiteLogo } from './site-logo.svelte';
