@@ -3,11 +3,11 @@ import { presetWebFonts, presetUno, transformerDirectives, transformerVariantGro
 
 // FORMAT STRING
 function f(str: string, ...args: any[]) {
-  return str.replace(/{(\d+)}/g, (match, number) => {
-    return typeof args[number] !== 'undefined'
-      ? args[number]
-      : match
-  })
+	return str.replace(/{(\d+)}/g, (match, number) => {
+		return typeof args[number] !== 'undefined'
+			? args[number]
+			: match
+	})
 }
 
 export default defineConfig({
@@ -69,8 +69,7 @@ export default defineConfig({
 			provider: 'fontshare',
 			fonts: {
 				khand: 'Khand',
-				switzer: 'Switzer',
-				supreme: 'Switzer',
+				supreme: "Supreme"
 			}
 		})
 	]
