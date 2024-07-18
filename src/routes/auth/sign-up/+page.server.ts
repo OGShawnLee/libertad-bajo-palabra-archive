@@ -1,9 +1,12 @@
 import auth from "$lib/server/auth"
+import e from "$lib/edgeql-js";
+import { createClient } from "edgedb"
 import { ACCESS_PIN } from "$env/static/private";
 import { SignUpSchema } from "$lib/schema";
-import { fail } from "@sveltejs/kit";
+import { fail, redirect } from "@sveltejs/kit";
 import { superValidate as useSuperValidate } from "sveltekit-superforms";
 import { valibot } from "sveltekit-superforms/adapters";
+import { useAwait } from "$lib";
 
 export async function load() {
   return {
@@ -20,13 +23,25 @@ export const actions = {
       form.errors.pin = ["PIN incorrecto."];
     }
 
-    if (form.valid) {
-      auth.setAuthCookie(event.cookies, { email: form.data.email });
-      return { form }
+    if (form.valid === false) {
+      form.data.password = "";
+      return fail(400, { form });
     }
 
-    form.data.password = "";
+    const user = await useAwait(async () => {
+      const client = createClient();
+      return e.insert(e.User, {
+        name: form.data.name,
+        display_name: form.data["display-name"],
+        email: form.data.email,
+        hashed_password: await auth.bcrypt.hash(form.data.password)
+      }).run(client);
+    })
 
-    return fail(400, { form })
+    if (user.failed) {
+      return fail(500, { form });
+    }
+
+    throw redirect(303, auth.signInRoute);
   }
 }

@@ -19,3 +19,8 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+
+src/lib/edgeql-js
+src/lib/queries
+src/lib/interfaces.ts

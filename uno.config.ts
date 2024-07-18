@@ -69,7 +69,8 @@ export default defineConfig({
 			provider: 'fontshare',
 			fonts: {
 				khand: 'Khand',
-				supreme: "Supreme"
+				supreme: "Supreme",
+				switzer: "Switzer",
 			}
 		})
 	]

@@ -5,7 +5,7 @@
 	let className = '';
 
 	export { className as class };
-	export let size: 'size-12' | 'size-24' | "size-12 sm:size-24";
+	export let size: "size-10" | 'size-12' | 'size-24' | "size-12 sm:size-24";
 </script>
 
 <Avatar.Root class={join(size + " ", className)}>

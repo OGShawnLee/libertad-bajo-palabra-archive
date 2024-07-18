@@ -2,7 +2,7 @@
 	import SiteLogo from '$lib/layout/site-logo.svelte';
 	import SiteModeToggle from '$lib/layout/site-mode-toggle.svelte';
 	import SiteMenu from './site-menu.svelte';
-	import { Button } from '$lib/components';
+	import { Button, Social } from '$lib/components';
 	import { SiteButton } from '$lib/layout/site-button';
 	import { UserState } from '$lib/state';
 
@@ -35,6 +35,7 @@
 				{/if}
 				<SiteModeToggle />
 				<SiteButton.SignInOut square />
+				<Social.Status variant="desktop" />
 			</SiteMenu>
 		{/if}
 
@@ -49,6 +50,7 @@
 				<Button.Square icon="bxs-file" size="10" href="/dashboard/editor" label="Crear Artículo" />
 				<SiteModeToggle />
 				<SiteButton.SignInOut square />
+				<Social.Status variant="desktop" />
 			</SiteMenu>
 		{/if}
 	</div>

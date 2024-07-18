@@ -18,7 +18,7 @@ const DisplayNameSchema = v.pipe(
 );
 
 export const AuthTokenSchema = v.object({
-  email: EmailSchema
+  id: v.pipe(v.string(), v.minLength(12))
 });
 
 export type AuthToken = v.InferOutput<typeof AuthTokenSchema>;

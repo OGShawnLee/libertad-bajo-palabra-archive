@@ -1,40 +1,48 @@
 import type { Result } from "$lib";
 import type { Cookies, Handle } from "@sveltejs/kit";
 import JWT from "jsonwebtoken";
+import BCrypt from "bcrypt";
 import { redirect } from "@sveltejs/kit";
-import { useCatch } from "$lib";
+import { useAwait, useCatch } from "$lib";
 
-interface Configuration<Payload extends object> {
+type Errors = "NOT-SIGNED" | "INVALID";
+
+interface Configuration<Payload extends object, User extends object> {
   ACCESS_TOKEN: string;
   AUTH_COOKIE: string;
   expiresIn: string;
   isValidToken(cookie: unknown): cookie is Payload;
   protectedRoutes: string[],
+  getCurrentUser(payload: Payload): Promise<User | null>,
   handle: {
     authRoutes: string[];
     signInRoute: string;
   }
 }
 
-interface AuthClient<Payload extends object> {
+interface AuthClient<Payload extends object, User extends object> {
   createAuthToken(payload: Payload): string;
   deleteAuthCookie(cookies: Cookies): void;
   getAuthToken(cookies: Cookies): Result<Payload, Errors>;
+  getCurrentUser(cookie: Cookies): Promise<Result<User | null, string>>,
   setAuthCookie(cookies: Cookies, payload: Payload): Payload;
   handle: Handle;
   signInRoute: string;
+  bcrypt: {
+    hash(password: string): Promise<string>;
+    compare(password: string, hash: string): Promise<boolean>;
+  }
 }
 
-type Errors = "NOT-SIGNED" | "INVALID";
-
-function createAuthClient<Payload extends object>({ 
-  ACCESS_TOKEN, 
-  AUTH_COOKIE, 
-  expiresIn, 
-  isValidToken, 
-  protectedRoutes, 
+function createAuthClient<Payload extends object, User extends object>({
+  ACCESS_TOKEN,
+  AUTH_COOKIE,
+  expiresIn,
+  isValidToken,
+  protectedRoutes,
+  getCurrentUser,
   handle: { signInRoute, authRoutes }
-}: Configuration<Payload>): AuthClient<Payload> {
+}: Configuration<Payload, User>): AuthClient<Payload, User> {
   function createAuthToken(payload: Payload): string {
     return JWT.sign(payload, ACCESS_TOKEN, { expiresIn });
   }
@@ -46,7 +54,7 @@ function createAuthClient<Payload extends object>({
   function getAuthToken(cookies: Cookies): Result<Payload, Errors> {
     return useCatch<Payload, Errors>(() => {
       const token = cookies.get(AUTH_COOKIE);
-      if (token === undefined) throw "NOT-SIGNED";
+      if (token === undefined || token.trim() === "") throw "NOT-SIGNED";
 
       const payload = JWT.verify(token, ACCESS_TOKEN);
       if (isValidToken(payload)) return payload;
@@ -95,8 +103,27 @@ function createAuthClient<Payload extends object>({
     }
   }
 
+  function getCurrentUserFromCookies(cookies: Cookies) {
+    return useAwait<User | null, string>(async () => {
+      const token = getAuthToken(cookies);
+      if (token.failed) throw token.error;
+      const result = await useAwait(() => getCurrentUser(token.data));
+      if (result.failed) throw "FAILED";
+      return result.data;
+    })
+  }
+
   return {
-    createAuthToken, deleteAuthCookie, getAuthToken, setAuthCookie, handle, signInRoute
+    createAuthToken, deleteAuthCookie, getAuthToken, setAuthCookie, handle, signInRoute,
+    getCurrentUser: getCurrentUserFromCookies,
+    bcrypt: {
+      async hash(password: string) {
+        return BCrypt.hash(password, 10);
+      },
+      async compare(password: string, hash: string) {
+        return BCrypt.compare(password, hash);
+      }
+    }
   }
 }
 

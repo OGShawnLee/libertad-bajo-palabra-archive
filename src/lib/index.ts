@@ -30,6 +30,14 @@ export function join(base: string, additional: string) {
 	return (base + ' ' + additional).trim();
 }
 
+export async function useAwait<Data, Error>(fn: () => Promise<Data>): Promise<Result<Data, Error>> {
+	try {
+		return { failed: false, data: await fn() };
+	} catch (error) {
+		return { failed: true, error: error as Error };
+	}
+}
+
 export function useCatch<Data, Error>(fn: () => Data): Result<Data, Error> {
 	try {
 		return { failed: false, data: fn() };
