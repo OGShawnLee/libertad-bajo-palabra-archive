@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { Button } from '$lib/components/Button';
+	import Visibility from './Visibility.svelte';
 	import { Icon } from '$lib/components/Icon';
 
 	export let id: string;
 	export let placeholder: string;
 	export let type: 'email' | 'password' | 'text' = 'text';
-	export let value = "";
+	export let value = '';
 	export let variant: 'input' | 'search-input' = 'input';
 
 	let changingType = type;
@@ -23,12 +23,7 @@
 			{value}
 		/>
 		{#if type === 'password'}
-			<Button.Square
-				icon="bx-show"
-				size="12"
-				label={changingType === 'password' ? 'Mostrar' : 'Ocultar'}
-				on:click={() => (changingType = changingType === 'password' ? 'text' : 'password')}
-			/>
+			<Visibility bind:type={changingType} />
 		{/if}
 	</div>
 {/if}
