@@ -57,7 +57,7 @@
 							<Button.Square size="10" icon="bxs-cog" label="Editar Perfil" builders={[builder]} />
 						</Dialog.Trigger>
 						<Dialog.Content title="Editar Perfil">
-							<form class="grid gap-8">
+							<form class="form-vertical">
 								<Input.Group>
 									<Input.Root>
 										<Input.Label for="name" label="Nombre" />

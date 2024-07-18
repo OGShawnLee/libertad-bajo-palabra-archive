@@ -8,7 +8,7 @@
 </svelte:head>
 
 <AuthLayout variant="sign-up">
-	<form class="flex flex-col gap-8" action="">
+	<form class="form-vertical" action="">
 		<Input.Group>
 			<Input.Root>
 				<Input.Label for="email" icon="bx-envelope" label="Correo" />

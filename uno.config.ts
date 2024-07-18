@@ -21,6 +21,7 @@ export default defineConfig({
 			"button--main": "bg-summit-light dark:bg-summit text-ground-light dark:text-ground",
 			"button--main-rectangle": "px-8 flex items-center justify-center uppercase font-medium text-lg text-ground-light dark:text-ground tracking-widest",
 			"fixed-center": "fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2",
+			"form-vertical": "grid gap-8",
 			heading: "font-semibold font-khand text-summit-light dark:text-summit",
 			link: 'hover:text-marque-light hover:dark:text-marque transition duration-150',
 			'input-core':
@@ -33,7 +34,7 @@ export default defineConfig({
 			"tip-tap-blockquote": "pl-4 border-l-4 border-accent-light dark:border-accent leading-8",
 		},
 		[/^button-square-(.*)$/, (match) => {
-			return f("size-{0} grid place-content-center", match[1])
+			return f("min-h-{0} min-w-{0} w-{0} grid place-content-center", match[1])
 		}],
 	],
 	theme: {
@@ -69,6 +70,7 @@ export default defineConfig({
 			fonts: {
 				khand: 'Khand',
 				switzer: 'Switzer',
+				supreme: 'Switzer',
 			}
 		})
 	]
