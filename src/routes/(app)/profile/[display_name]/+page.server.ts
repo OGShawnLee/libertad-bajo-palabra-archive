@@ -49,7 +49,12 @@ export const actions = {
     const client = createClient();
     const result = await useAwait(() =>
       e.update(e.User, () => ({
-        set: { name: form.data.name, location: form.data.location, biography: form.data.biography }
+        set: {
+          name: form.data.name,
+          location: form.data.location,
+          biography: form.data.biography
+        },
+        filter_single: { display_name: event.params.display_name }
       })).run(client))
 
     if (result.failed) {
