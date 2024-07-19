@@ -13,7 +13,7 @@
 		target: { id: string; type: 'ARTICLE' | 'COLUMN' | 'DRAFT' };
 	}
 
-	const data: iLog[] = [
+	const logs: iLog[] = [
 		{
 			id: '1',
 			action: 'EDIT',
@@ -69,6 +69,8 @@
 		EDIT: 'Actualizado',
 		PUBLISH: 'Publicado'
 	};
+
+	export let data;
 </script>
 
 <svelte:head>
@@ -81,12 +83,9 @@
 	<section class="grid gap-5">
 		<H2>Equipo</H2>
 		<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-			<Social.Card />
-			<Social.Card author={{ name: 'Edgar Vázquez García', display_name: 'OGShawnLee' }} />
-			<Social.Card />
-			<Social.Card />
-			<Social.Card />
-			<Social.Card />
+			{#each data.team as member (member.id)}
+				<Social.Card author={member} />
+			{/each}
 		</div>
 	</section>
 	<section class="grid gap-5">
@@ -102,7 +101,7 @@
 					</Table.Row>
 				</thead>
 				<tbody>
-					{#each data as item (item.id)}
+					{#each logs as item (item.id)}
 						<Table.Row grid="grid grid-cols-12">
 							<Table.Cell class="uppercase font-khand" span="col-span-3">
 								{formatter.format(item.created_at)}
