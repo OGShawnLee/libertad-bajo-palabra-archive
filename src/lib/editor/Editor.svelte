@@ -4,7 +4,7 @@
 	import { onMount } from 'svelte';
 	import { Editor } from '@tiptap/core';
 
-	export let content: string;
+	export let content: string | null;
 	export let name: string;
 	export let variant: 'editor' | 'dialog-editor' = 'editor';
 
@@ -63,6 +63,7 @@
 			],
 			onTransaction() {
 				editor = editor;
+				content = editor.getHTML();
 			}
 		});
 	});
@@ -150,7 +151,7 @@
 		class={variant === 'dialog-editor' ? 'bg-milleu-light dark:bg-milleu' : 'bg-transparent'}
 		bind:this={element}
 	/>
-	<input type="hidden" {name} value={editor?.getHTML()} />
+	<input type="hidden" id={name} {name} value={content} />
 </div>
 
 <style>

@@ -26,6 +26,10 @@ export const formatter = new Intl.DateTimeFormat('es-MX', {
 	hour12: true
 });
 
+export function isNullish(data: unknown): data is null | undefined {
+	return data === null || data === undefined;
+}
+
 export function join(base: string, additional: string) {
 	return (base + ' ' + additional).trim();
 }

@@ -37,7 +37,7 @@ export const actions = {
         hashed_password: await auth.bcrypt.hash(form.data.password)
       }).run(client);
     })
-
+    
     if (user.failed) {
       return fail(500, { form });
     }

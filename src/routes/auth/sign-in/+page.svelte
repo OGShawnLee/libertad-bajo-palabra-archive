@@ -4,7 +4,7 @@
 	import { Control, Field, FieldErrors } from 'formsnap';
 	import { SignInSchema } from '$lib/schema';
 	import { valibotClient } from 'sveltekit-superforms/adapters';
-	import { superForm as useSuperForm } from 'sveltekit-superforms';
+	import Debugger, { superForm as useSuperForm } from 'sveltekit-superforms';
 
 	export let data;
 

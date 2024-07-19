@@ -5,7 +5,7 @@
 	export let id: string;
 	export let placeholder: string;
 	export let type: 'email' | 'password' | 'text' = 'text';
-	export let value = '';
+	export let value: string | null = '';
 	export let variant: 'input' | 'search-input' = 'input';
 
 	let changingType = type;

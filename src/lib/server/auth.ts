@@ -23,8 +23,11 @@ export default createAuthClient<AuthToken, CurrentUser>({
       id: true,
       display_name: true,
       name: true,
-      filter_single: { id: payload.id }
+      filter_single: { display_name: payload.display_name }
     })).run(client);
+  },
+  checkAuthorization(payload, id) {
+    return payload.display_name === id;
   },
   handle: {
     signInRoute: "/auth/sign-in",

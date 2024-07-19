@@ -43,7 +43,7 @@ export const actions = {
       const match = await auth.bcrypt.compare(form.data.password, user.data.hashed_password);
 
       if (match) {
-        auth.setAuthCookie(event.cookies, { id: user.data.id });
+        auth.setAuthCookie(event.cookies, { display_name: user.data.display_name });
         throw redirect(303, "/dashboard");
       }
 

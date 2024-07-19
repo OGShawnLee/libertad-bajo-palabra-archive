@@ -41,7 +41,7 @@
 						<Input.Input
 							id={attrs.name}
 							placeholder="Introduzca su nombre de usuario"
-							bind:value={$input["display-name"]}
+							bind:value={$input['display-name']}
 						/>
 					</Control>
 					<FieldErrors class="text-xs text-middle" />

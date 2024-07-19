@@ -6,8 +6,9 @@
 	export let label: 'Publicado' | 'Actualizado' = 'Publicado';
 	export let icon: 'bxs-calendar' | 'bxs-calendar-edit' = 'bxs-calendar';
 	export let duration = 5;
+	export let date: Date;
 
-  const isLarge = size === "lg";
+	const isLarge = size === 'lg';
 </script>
 
 <Icon.Root>
@@ -19,7 +20,7 @@
 		<Icon.Icon {icon} size={isLarge ? 'text-xl' : 'text-lg'} />
 		<time class={isLarge ? 'text-base' : 'text-sm'} datetime="">
 			<span class="hidden sm:inline">
-				{label} - 
+				{label} -
 			</span>
 			26/06/2024, 23:01
 		</time>
@@ -31,7 +32,12 @@
 		</span>
 	{/if}
 	{#if variant === 'join-time'}
+		{@const formatter = new Intl.DateTimeFormat('es-ES', {
+			day: 'numeric',
+			month: 'long',
+			year: 'numeric'
+		})}
 		<Icon.Icon icon="bxs-calendar" size="text-base" />
-		<p>Se unió el <time datetime="">14 de junio del 2024</time></p>
+		<p>Se unió el <time datetime={date.toISOString()}>{formatter.format(date)}</time></p>
 	{/if}
 </Icon.Root>

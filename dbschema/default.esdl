@@ -20,6 +20,14 @@ module default {
       constraint max_len_value(64);
       constraint exclusive;
     }
+    location: str {
+      constraint min_len_value(8);
+      constraint max_len_value(32);
+    }
+    biography: str {
+      constraint min_len_value(64);
+      constraint max_len_value(1536);
+    }
     required hashed_password: str {
       constraint min_len_value(8);
       constraint max_len_value(256);

@@ -14,6 +14,7 @@ interface Configuration<Payload extends object, User extends object> {
   isValidToken(cookie: unknown): cookie is Payload;
   protectedRoutes: string[],
   getCurrentUser(payload: Payload): Promise<User | null>,
+  checkAuthorization(payload: Payload, id: string): boolean,
   handle: {
     authRoutes: string[];
     signInRoute: string;
@@ -28,6 +29,7 @@ interface AuthClient<Payload extends object, User extends object> {
   setAuthCookie(cookies: Cookies, payload: Payload): Payload;
   handle: Handle;
   signInRoute: string;
+  can(cookies: Cookies, id: string): Promise<boolean>,
   bcrypt: {
     hash(password: string): Promise<string>;
     compare(password: string, hash: string): Promise<boolean>;
@@ -41,6 +43,7 @@ function createAuthClient<Payload extends object, User extends object>({
   isValidToken,
   protectedRoutes,
   getCurrentUser,
+  checkAuthorization,
   handle: { signInRoute, authRoutes }
 }: Configuration<Payload, User>): AuthClient<Payload, User> {
   function createAuthToken(payload: Payload): string {
@@ -113,9 +116,20 @@ function createAuthClient<Payload extends object, User extends object>({
     })
   }
 
+  async function checkAuthorizationFromCookies(cookies: Cookies, id: string) {
+    const res = await useAwait<boolean, string>(async () => {
+      const token = getAuthToken(cookies);
+      if (token.failed) throw token.error;
+      return checkAuthorization(token.data, id);
+    })
+
+    return res.failed ? false : res.data;
+  }
+
   return {
     createAuthToken, deleteAuthCookie, getAuthToken, setAuthCookie, handle, signInRoute,
     getCurrentUser: getCurrentUserFromCookies,
+    can: checkAuthorizationFromCookies,
     bcrypt: {
       async hash(password: string) {
         return BCrypt.hash(password, 10);

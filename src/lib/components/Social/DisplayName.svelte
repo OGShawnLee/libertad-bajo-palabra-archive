@@ -7,7 +7,7 @@
 
 {#if link}
 	<a
-		href="/profile"
+		href="/profile/{display_name}"
 		class="link font-medium {size} text-lesser-light dark:text-lesser"
 		class:text-lg={large}
 	>

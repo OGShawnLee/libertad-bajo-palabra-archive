@@ -8,7 +8,7 @@
 
 <Dialog.Portal>
   <Dialog.Overlay class="fixed inset-0 z-50 bg-milleu-light/90 dark:bg-milleu/90" />
-  <Dialog.Content class="fixed-center h-full w-full z-50 p-8 bg-ground-light dark:bg-ground overflow-y-auto sm:(w-lg max-h-[calc(100vh-5rem)] border border-button-light dark:border-button)">
+  <Dialog.Content class="fixed-center w-full z-50 p-8 bg-ground-light dark:bg-ground overflow-y-auto sm:(w-lg max-h-[calc(100vh-5rem)] border border-button-light dark:border-button)">
     <header class="flex items-center justify-between">
       <Dialog.Title asChild let:builder>
         <H2 variant="section-heading" builders={[builder]}>

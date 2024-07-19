@@ -6,8 +6,8 @@
 
 	export let data;
 
-	const user = UserState.mount(data.user);
-	$: user.set(data.user);
+	const currentUser = UserState.mount(data.currentUser);
+	$: currentUser.set(data.currentUser);
 </script>
 
 <ModeWatcher />
