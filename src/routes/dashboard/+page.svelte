@@ -10,7 +10,28 @@
 
 <main class="grid gap-8">
 	<h1 class="cabinet-heading font-extrabold text-4xl sm:text-5xl">Dashboard</h1>
-	<div class="grid lg:grid-cols-12 items-start gap-4">
+	<div class="grid items-start gap-4 lg:grid-cols-12">
+		<section class="grid grid-cols-2 grid-cols-12 gap-4 sm:grid-cols-3 lg:(col-span-12 grid-cols-6)">
+			<h2 class="sr-only">Estadisticas</h2>
+			<section class="dashboard-section">
+				<header>
+					<h3 class="cabinet-heading font-semibold text-2xl">Borradores</h3>
+				</header>
+				<Separator class="-mx-4 my-4" />
+				<p class="text-5xl font-black text-summit-light dark:text-summit">
+					{data.state?.draft_count}
+				</p>
+			</section>
+			<section class="dashboard-section">
+				<header>
+					<h3 class="cabinet-heading font-semibold text-2xl">Registros</h3>
+				</header>
+				<Separator class="-mx-4 my-4" />
+				<p class="text-5xl font-black text-summit-light dark:text-summit">
+					{data.state?.log_count}
+				</p>
+			</section>
+		</section>
 		<section class="lg:col-span-8 dashboard-section">
 			<header>
 				<h2 class="cabinet-heading font-semibold text-3xl">Borradores</h2>

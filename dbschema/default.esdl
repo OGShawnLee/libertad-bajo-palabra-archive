@@ -35,6 +35,14 @@ module default {
     required created_at: datetime {
       default := std::datetime_of_statement();
     }
+    required draft_count: int64 {
+      constraint min_value(0); 
+      default := 0;
+    };
+    required log_count: int64 {
+      constraint min_value(0); 
+      default := 0;
+    };
     required updated_at: datetime {
       default := std::datetime_of_statement();
     }
@@ -64,10 +72,6 @@ module default {
     }
     image_url: str;
     image_key: str;
-    image_name: str {
-      constraint min_len_value(6);
-      constraint max_len_value();
-    }
     image_label: str {
       constraint min_len_value(6);
       constraint max_len_value(256);
@@ -93,6 +97,14 @@ module default {
       }
     );
 
+    trigger draft_count_state_increase after insert for each do (
+      update User
+      filter .id = __new__.author.id
+      set {
+        draft_count := .draft_count + 1
+      }
+    );
+
     trigger draft_update after update for each do (
       insert Log {
         author := __new__.author,
@@ -106,6 +118,14 @@ module default {
         author := __old__.author,
         article := __old__,
         action := Action.REMOVE
+      }
+    );
+
+    trigger draft_count_state_decrease after delete for each do (
+      update User
+      filter .id = __old__.author.id
+      set {
+        draft_count := .draft_count - 1
       }
     );
   }
