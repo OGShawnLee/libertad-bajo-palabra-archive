@@ -31,33 +31,44 @@
 			<Separator class="-mx-4 my-4" />
 			<div class="grid gap-4">
 				{#each data.drafts as draft (draft.id)}
-					<article class="grid gap-2">
-						<h3 class="cabinet-heading font-semibold text-2xl">
-							<a href="/dashboard/{draft.id}/editor" class="link">
-								{draft.title}
-							</a>
-						</h3>
-						<div class="flex flex-wrap gap-4">
-							{#if draft.updated_at}
+					<article class="flex flex-col gap-4 items-center {draft.image_url ? 'sm:(grid grid-cols-12)' : ''}">
+						{#if draft.image_url}
+							<div class="sm:col-span-4 w-full h-full">
+								<img
+									class="w-full h-full object-center object-cover"
+									src={draft.image_url}
+									alt={draft.image_label}
+								/>
+							</div>
+						{/if}
+						<div class="grid gap-2 {draft.image_url ? 'col-span-8' : 'col-span-12'}">
+							<h3 class="cabinet-heading font-semibold text-2xl">
+								<a href="/dashboard/{draft.id}/editor" class="link">
+									{draft.title}
+								</a>
+							</h3>
+							<div class="flex flex-wrap gap-x-4">
+								{#if draft.updated_at}
+									<Icon.Root>
+										<Icon.Icon icon="bx-calendar-edit" size="text-base" />
+										<time
+											class="text-sm text-lesser-light dark:text-lesser"
+											datetime={draft.updated_at.toISOString()}
+										>
+											{formatter.format(draft.updated_at)}
+										</time>
+									</Icon.Root>
+								{/if}
 								<Icon.Root>
-									<Icon.Icon icon="bx-calendar-edit" size="text-base" />
+									<Icon.Icon icon="bx-calendar" size="text-base" />
 									<time
 										class="text-sm text-lesser-light dark:text-lesser"
-										datetime={draft.updated_at.toISOString()}
+										datetime={draft.created_at.toISOString()}
 									>
-										{formatter.format(draft.updated_at)}
+										{formatter.format(draft.created_at)}
 									</time>
 								</Icon.Root>
-							{/if}
-							<Icon.Root>
-								<Icon.Icon icon="bx-calendar" size="text-base" />
-								<time
-									class="text-sm text-lesser-light dark:text-lesser"
-									datetime={draft.created_at.toISOString()}
-								>
-									{formatter.format(draft.created_at)}
-								</time>
-							</Icon.Root>
+							</div>
 						</div>
 					</article>
 				{/each}

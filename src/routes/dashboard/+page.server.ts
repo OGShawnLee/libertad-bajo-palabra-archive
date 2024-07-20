@@ -16,6 +16,8 @@ export async function load(event) {
         title: true,
         created_at: true,
         updated_at: true,
+        image_url: true,
+        image_label: true,
         author: {
           id: true,
           name: true,

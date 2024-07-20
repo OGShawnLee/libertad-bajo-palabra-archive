@@ -4,7 +4,7 @@
 	import { Control, Field, FieldErrors } from 'formsnap';
 	import { DraftSchema } from '$lib/schema/article';
 	import { valibotClient } from 'sveltekit-superforms/adapters';
-	import { superForm as useSuperForm } from 'sveltekit-superforms';
+	import { fileProxy, superForm as useSuperForm } from 'sveltekit-superforms';
 
 	export let data;
 
@@ -12,6 +12,8 @@
 		validators: valibotClient(DraftSchema)
 	});
 	const { form: input, enhance } = form;
+
+	const files = fileProxy(input, 'image');
 </script>
 
 <svelte:head>
@@ -61,7 +63,16 @@
 		<div class="grid gap-8 lg:col-span-4">
 			<section class="grid gap-10">
 				<H2>Imagen</H2>
-				<Input.Uploader />
+				<Field {form} name="image">
+					<Input.Root>
+						<Input.Uploader
+						bind:files={$files}
+						imageURL={$input['image-url']}
+						imageKey={$input['image-key']}
+						/>
+						<Input.Error />
+					</Input.Root>
+				</Field>
 				<Input.Group>
 					<Field {form} name="image-label">
 						<Input.Root>
@@ -73,7 +84,7 @@
 									bind:value={$input['image-label']}
 								/>
 							</Control>
-							<FieldErrors class="text-xs text-middle" />
+							<Input.Error />
 						</Input.Root>
 					</Field>
 					<Field {form} name="image-src">
@@ -86,7 +97,7 @@
 									bind:value={$input['image-src']}
 								/>
 							</Control>
-							<FieldErrors class="text-xs text-middle" />
+							<Input.Error />
 						</Input.Root>
 					</Field>
 				</Input.Group>

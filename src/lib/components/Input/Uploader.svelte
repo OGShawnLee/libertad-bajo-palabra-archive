@@ -5,8 +5,10 @@
   import { Button } from "../Button";
   import { Icon } from "../Icon";
 
-  let files: FileList;
-	let imageURL = '';
+  export let files: FileList;
+	export let imageURL: string | null;
+	export let imageKey: string | null;
+
 	let imagePathURL = imageURL;
 	let inputRef: HTMLInputElement;
 
@@ -50,6 +52,8 @@
 		{imagePathURL ? "Cambiar" : "Subir"} Imagen
 		<Icon.Icon icon="bxs-image-add ml-auto text-lesser-light dark:text-lesser" />
 	</Button.Rectangle>
+	<input type="hidden" name="image-key" value={imageKey} />
+	<input type="hidden" name="image-url" value={imageURL} />
   <input
     class="hidden"
     type="file"

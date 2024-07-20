@@ -62,6 +62,12 @@ module default {
     content: str {
       constraint max_len_value(4096);
     }
+    image_url: str;
+    image_key: str;
+    image_name: str {
+      constraint min_len_value(6);
+      constraint max_len_value();
+    }
     image_label: str {
       constraint min_len_value(6);
       constraint max_len_value(256);
