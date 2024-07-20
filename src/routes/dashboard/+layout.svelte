@@ -2,8 +2,8 @@
 	import { SiteHeader } from "$lib/layout";
 </script>
 
-<SiteHeader variant="dashboard" />
+<SiteHeader variant="dashboard" wrapper="wrapper-wide" />
 
-<div class="wrapper pt-21 pb-14">
+<div class="wrapper-wide pt-21 pb-14">
   <slot/>
 </div>

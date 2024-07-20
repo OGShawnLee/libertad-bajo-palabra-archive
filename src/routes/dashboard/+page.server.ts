@@ -4,6 +4,8 @@ import e, { createClient } from '$lib/edgeql-js';
 import { error } from '@sveltejs/kit';
 import { useAwait } from '$lib';
 
+export const ssr = false;
+
 export async function load(event) {
   const currentUser = auth.getAuthToken(event.cookies);
   const res = await useAwait(() => {
@@ -22,7 +24,7 @@ export async function load(event) {
         filter: e.op(draft.author.id, '=', e.uuid(currentUser.id)),
         order_by: [{
           expression: draft.updated_at,
-          empty: e.EMPTY_LAST,
+          empty: e.EMPTY_FIRST,
           direction: "DESC"
         }, {
           expression: draft.created_at,
