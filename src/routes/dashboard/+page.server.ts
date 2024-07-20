@@ -1,26 +1,50 @@
 
+import auth from '$lib/server/auth.js';
 import e, { createClient } from '$lib/edgeql-js';
 import { error } from '@sveltejs/kit';
 import { useAwait } from '$lib';
 
-export async function load() {
+export async function load(event) {
+  const currentUser = auth.getAuthToken(event.cookies);
   const res = await useAwait(() => {
     const client = createClient();
-    return e.select(e.User, (user) => ({
-      id: true,
-      avatar_url: true,
-      display_name: true,
-      name: true,
-      order_by: {
-        expression: user.created_at,
-        direction: "DESC"
-      }
-    })).run(client);
+    return e.select({
+      drafts: e.select(e.Draft, (draft) => ({
+        id: true,
+        title: true,
+        created_at: true,
+        updated_at: true,
+        author: {
+          id: true,
+          name: true,
+          display_name: true
+        },
+        filter: e.op(draft.author.id, '=', e.uuid(currentUser.id)),
+        order_by: [{
+          expression: draft.updated_at,
+          empty: e.EMPTY_LAST,
+          direction: "DESC"
+        }, {
+          expression: draft.created_at,
+          direction: "DESC"
+        }]
+      })),
+      members: e.select(e.User, (author) => ({
+        id: true,
+        avatar_url: true,
+        display_name: true,
+        name: true,
+        order_by: {
+          expression: author.created_at,
+          direction: "DESC"
+        }
+      })),
+    }).run(client);
   })
 
   if (res.failed) {
     throw error(500, 'No ha sido posible cargar usuarios.');
   }
 
-  return { team: res.data };
+  return res.data;
 }

@@ -49,8 +49,9 @@ module default {
     content: str {
       constraint max_len_value(4096);
     }
-    created_at: datetime {
+    required created_at: datetime {
       rewrite insert using (std::datetime_of_statement());
+      default := std::datetime_of_statement();
     }
     updated_at: datetime {
       rewrite update using (datetime_of_statement())

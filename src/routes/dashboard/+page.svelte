@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { formatter } from '$lib';
-	import { CardCollection, H1, H2, Main, Social, Table } from '$lib/components';
+	// import { formatter } from '$lib';
+	import { H1, H2, Icon, Main, Social, Table } from '$lib/components';
 
 	type Action = 'CREATE' | 'EDIT' | 'DELETE' | 'PUBLISH';
 	type Target = 'ARTICLE' | 'COLUMN' | 'DRAFT';
@@ -71,6 +71,15 @@
 	};
 
 	export let data;
+
+	const formatter = new Intl.DateTimeFormat('es-MX', {
+		year: 'numeric',
+		hour12: true,
+		hour: '2-digit',
+		minute: '2-digit',
+		month: '2-digit',
+		day: '2-digit'
+	});
 </script>
 
 <svelte:head>
@@ -79,11 +88,42 @@
 
 <Main gap="gap-10">
 	<H1 variant="page">Dashboard</H1>
-	<CardCollection title="Borradores" variant="row-collection" />
+	<section class="grid gap-5">
+		<H2 variant="section-heading">Borradores</H2>
+		<div class="article-collection items-start">
+			{#each data.drafts as draft (draft.id)}
+				<article class="grid gap-2">
+					<h3 class="heading text-xl">
+						<a class="link" href="/dashboard/{draft.id}/editor">
+							{draft.title}
+						</a>
+					</h3>
+					<div class="grid">
+						<Icon.Root>
+							<Icon.Icon icon="bx-calendar" size="text-base" />
+							<time class="text-xs text-lesser" datetime={draft.created_at.toISOString()}>
+								{formatter.format(draft.created_at)}
+							</time>
+						</Icon.Root>
+						{#if draft.updated_at}
+							<Icon.Root>
+								<Icon.Icon icon="bx-calendar-edit" size="text-base" />
+								<time class="text-xs text-lesser" datetime={draft.updated_at.toISOString()}>
+									{formatter.format(draft.updated_at)}
+								</time>
+							</Icon.Root>
+						{/if}
+					</div>
+				</article>
+			{/each}
+		</div>
+	</section>
+
+	<!-- <CardCollection title="Borradores" variant="row-collection" /> -->
 	<section class="grid gap-5">
 		<H2>Equipo</H2>
 		<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-			{#each data.team as member (member.id)}
+			{#each data.members as member (member.id)}
 				<Social.Card author={member} />
 			{/each}
 		</div>
