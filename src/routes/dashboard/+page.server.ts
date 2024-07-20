@@ -36,12 +36,13 @@ export async function load(event) {
         id: true,
         created_at: true,
         action: true,
-        article: { id: true },
+        article: { id: true, title: true },
         filter: e.op(log.author.id, '=', e.uuid(currentUser.id)),
         order_by: {
           expression: log.created_at,
           direction: "DESC"
-        }
+        },
+        limit: 10
       })),
       members: e.select(e.User, (author) => ({
         id: true,

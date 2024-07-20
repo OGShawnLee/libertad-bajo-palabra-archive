@@ -1,17 +1,8 @@
 <script lang="ts">
-	import type { Action } from '$lib/interfaces';
 	import { Icon, Log, Separator, Social } from '$lib/components';
+	import { formatter } from '$lib';
 
 	export let data;
-
-	const formatter = new Intl.DateTimeFormat('es-MX', {
-		year: 'numeric',
-		hour12: true,
-		hour: '2-digit',
-		minute: '2-digit',
-		month: '2-digit',
-		day: '2-digit'
-	});
 </script>
 
 <svelte:head>
@@ -74,7 +65,6 @@
 				{/each}
 			</div>
 		</section>
-
 		<div class="lg:col-span-4 grid gap-4">
 			<section class="dashboard-section">
 				<header>
@@ -116,6 +106,12 @@
 						<Log {action} {article} {created_at} />
 					{/each}
 				</div>
+				<Separator class="-mx-8 my-4"/>
+				<footer class="flex items-center justify-end">
+					<a href="/dashboard/logs" class="ml-auto link font-medium text-sm text-lesser-light dark:text-lesser">
+						Ver más registros
+					</a>
+				</footer>
 			</section>
 		</div>
 	</div>

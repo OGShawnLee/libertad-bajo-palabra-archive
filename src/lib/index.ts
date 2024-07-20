@@ -29,11 +29,12 @@ export function f(str: string, ...args: any[]) {
 }
 
 export const formatter = new Intl.DateTimeFormat('es-MX', {
-	month: 'long',
-	day: '2-digit',
+	year: 'numeric',
+	hour12: true,
 	hour: '2-digit',
 	minute: '2-digit',
-	hour12: true
+	month: '2-digit',
+	day: '2-digit'
 });
 
 export function isNullish(data: unknown): data is null | undefined {
