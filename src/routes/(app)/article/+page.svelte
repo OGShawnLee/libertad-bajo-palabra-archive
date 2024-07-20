@@ -45,8 +45,8 @@
 								</span>
 							</div>
 							<Icon.Group>
-								<Time variant="absolute" size="sm" label="Publicado" />
-								<Time variant="absolute" size="sm" label="Actualizado" />
+								<Time variant="absolute" created_at={new Date("2024-07-19")} />
+								<Time variant="absolute" updated_at={new Date("2024-07-19")} />
 							</Icon.Group>
 						</div>
 						<div class="ml-auto flex items-center gap-2">

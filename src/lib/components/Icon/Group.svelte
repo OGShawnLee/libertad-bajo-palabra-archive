@@ -1,3 +1,3 @@
-<div class="flex items-center gap-x-4 flex-wrap">
+<div class="flex flex-wrap items-center gap-x-4">
   <slot />
 </div>

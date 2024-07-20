@@ -38,8 +38,8 @@
 				</a>
 			</span>
 			<Icon.Group>
-				<Time variant="relative" size="lg" />
-				<Time variant="reading-time" size="lg" duration={12} />
+				<Time variant="relative" created_at={new Date('2024-07-19')} />
+				<Time reading={8} />
 			</Icon.Group>
 		</div>
 	</article>
@@ -72,8 +72,8 @@
 				</a>
 			</span>
 			<Icon.Group>
-				<Time variant="relative" size="lg" />
-				<Time variant="reading-time" size="lg" duration={12} />
+				<Time variant="relative" created_at={new Date('2024-07-19')} />
+				<Time reading={8} />
 			</Icon.Group>
 		</div>
 	</article>
@@ -141,8 +141,8 @@
 					</a>
 				</span>
 				<Icon.Group>
-					<Time variant="relative" />
-					<Time variant="reading-time" duration={12} />
+					<Time variant="relative" created_at={new Date('2024-07-19')} />
+					<Time reading={8} />
 				</Icon.Group>
 			</div>
 		</article>
@@ -172,8 +172,8 @@
 				</a>
 			</span>
 			<Icon.Group>
-				<Time variant="relative" size="sm" />
-				<Time variant="reading-time" size="sm" duration={12} />
+				<Time variant="relative" created_at={new Date('2024-07-19')} />
+				<Time reading={8} />
 			</Icon.Group>
 		</div>
 	</article>

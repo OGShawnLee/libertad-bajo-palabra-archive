@@ -41,8 +41,8 @@ export function isNullish(data: unknown): data is null | undefined {
 	return data === null || data === undefined;
 }
 
-export function join(base: string, additional: string) {
-	return (base + ' ' + additional).trim();
+export function join(base: string, ...additional: string[]) {
+	return [base, ...additional].join(" ").trim();
 }
 
 export function sanitize(content: string) {

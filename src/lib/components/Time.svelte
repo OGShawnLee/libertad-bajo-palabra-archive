@@ -1,43 +1,73 @@
 <script lang="ts">
-	import { Icon } from '$lib/components/Icon';
+	import { Icon } from './Icon';
+	import { f, formatter } from '$lib';
 
-	export let variant: 'relative' | 'absolute' | 'reading-time' | 'join-time';
-	export let size: 'lg' | 'sm' = 'sm';
-	export let label: 'Publicado' | 'Actualizado' = 'Publicado';
-	export let icon: 'bxs-calendar' | 'bxs-calendar-edit' = 'bxs-calendar';
-	export let duration = 5;
-	export let date: Date;
+	function getRelativeDate(date: Date) {
+		const now = new Date();
+		const diff = now.getTime() - date.getTime();
+		const seconds = Math.floor(diff / 1000);
+		const minutes = Math.floor(seconds / 60);
+		const hours = Math.floor(minutes / 60);
+		const days = Math.floor(hours / 24);
+		const months = Math.floor(days / 30);
+		const years = Math.floor(months / 12);
 
-	const isLarge = size === 'lg';
+		if (years > 0) {
+			return f('Hace {0} año{1}', years, years > 1 ? 's' : '');
+		} else if (months > 0) {
+			return f('Hace {0} mes{1}', months, months > 1 ? 'es' : '');
+		} else if (days > 0) {
+			return f('Hace {0} día{1}', days, days > 1 ? 's' : '');
+		} else if (hours > 0) {
+			return f('Hace {0} hora{1}', hours, hours > 1 ? 's' : '');
+		} else if (minutes > 0) {
+			return f('Hace {0} minuto{1}', minutes, minutes > 1 ? 's' : '');
+		} else {
+			return f('Hace {0} segundo{1}', seconds, seconds > 1 ? 's' : '');
+		}
+	}
+
+	export let created_at: Date | null = null;
+	export let updated_at: Date | null = null;
+	export let joined_at: Date | null = null;
+	export let variant: 'absolute' | 'relative' = 'absolute';
+	export let reading = 0;
 </script>
 
-<Icon.Root>
-	{#if variant === 'relative'}
-		<Icon.Icon icon="bxs-time" size={isLarge ? 'text-2xl' : 'text-sm'} />
-		<time class={isLarge ? 'text-base' : 'text-xs'} datetime=""> Hace 3 horas </time>
-	{/if}
-	{#if variant === 'absolute'}
-		<Icon.Icon {icon} size={isLarge ? 'text-xl' : 'text-lg'} />
-		<time class={isLarge ? 'text-base' : 'text-sm'} datetime="">
-			<span class="hidden sm:inline">
-				{label} -
-			</span>
-			26/06/2024, 23:01
+{#if joined_at}
+	<Icon.Root>
+		<Icon.Icon icon="bx-calendar-plus" size="text-base" />
+		<time class="text-as-lesser" datetime={joined_at.toISOString()}>
+			Se unió el {variant === 'absolute' ? formatter.format(joined_at) : getRelativeDate(joined_at)}
 		</time>
-	{/if}
-	{#if variant === 'reading-time'}
-		<Icon.Icon icon="bxs-book-reader" size={isLarge ? 'text-2xl' : 'text-lg'} />
-		<span class={isLarge ? 'text-base' : 'text-xs'}>
-			{duration} min de lectura
+	</Icon.Root>
+{:else if reading}
+	<Icon.Root>
+		<Icon.Icon icon="bx-book-reader" size="text-base" />
+		<span class="text-as-lesser">
+			{reading} minutos
 		</span>
+	</Icon.Root>
+{:else if created_at && updated_at}
+	<Icon.Group>
+		<svelte:self {variant} {created_at} />
+		<svelte:self {variant} {updated_at} />
+	</Icon.Group>
+{:else}
+	{#if created_at}
+		<Icon.Root>
+			<Icon.Icon icon={variant === 'absolute' ? 'bx-calendar' : 'bx-time'} size="text-base" />
+			<time class="text-as-lesser" datetime={created_at.toISOString()}>
+				{variant === 'absolute' ? formatter.format(created_at) : getRelativeDate(created_at)}
+			</time>
+		</Icon.Root>
 	{/if}
-	{#if variant === 'join-time'}
-		{@const formatter = new Intl.DateTimeFormat('es-ES', {
-			day: 'numeric',
-			month: 'long',
-			year: 'numeric'
-		})}
-		<Icon.Icon icon="bxs-calendar" size="text-base" />
-		<p>Se unió el <time datetime={date.toISOString()}>{formatter.format(date)}</time></p>
+	{#if updated_at}
+		<Icon.Root>
+			<Icon.Icon icon={variant === 'absolute' ? 'bx-calendar-edit' : 'bx-time'} size="text-base" />
+			<time class="text-as-lesser" datetime={updated_at.toISOString()}>
+				{variant === 'absolute' ? formatter.format(updated_at) : getRelativeDate(updated_at)}
+			</time>
+		</Icon.Root>
 	{/if}
-</Icon.Root>
+{/if}

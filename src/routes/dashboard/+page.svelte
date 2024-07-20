@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { Icon, Log, Separator, Social } from '$lib/components';
-	import { formatter } from '$lib';
+	import { Log, Separator, Social, Time } from '$lib/components';
 
 	export let data;
 </script>
@@ -22,7 +21,11 @@
 			<Separator class="-mx-4 my-4" />
 			<div class="grid gap-4">
 				{#each data.drafts as draft (draft.id)}
-					<article class="flex flex-col gap-4 items-center {draft.image_url ? 'sm:(grid grid-cols-12)' : ''}">
+					<article
+						class="flex flex-col gap-4 items-center {draft.image_url
+							? 'sm:(grid grid-cols-12)'
+							: ''}"
+					>
 						{#if draft.image_url}
 							<div class="sm:col-span-4 w-full h-full">
 								<img
@@ -38,28 +41,11 @@
 									{draft.title}
 								</a>
 							</h3>
-							<div class="flex flex-wrap gap-x-4">
-								{#if draft.updated_at}
-									<Icon.Root>
-										<Icon.Icon icon="bx-calendar-edit" size="text-base" />
-										<time
-											class="text-sm text-lesser-light dark:text-lesser"
-											datetime={draft.updated_at.toISOString()}
-										>
-											{formatter.format(draft.updated_at)}
-										</time>
-									</Icon.Root>
-								{/if}
-								<Icon.Root>
-									<Icon.Icon icon="bx-calendar" size="text-base" />
-									<time
-										class="text-sm text-lesser-light dark:text-lesser"
-										datetime={draft.created_at.toISOString()}
-									>
-										{formatter.format(draft.created_at)}
-									</time>
-								</Icon.Root>
-							</div>
+							<Time
+								variant="absolute"
+								created_at={draft.created_at}
+								updated_at={draft.updated_at}
+							/>
 						</div>
 					</article>
 				{/each}
@@ -106,9 +92,12 @@
 						<Log {action} {article} {created_at} />
 					{/each}
 				</div>
-				<Separator class="-mx-8 my-4"/>
+				<Separator class="-mx-8 my-4" />
 				<footer class="flex items-center justify-end">
-					<a href="/dashboard/logs" class="ml-auto link font-medium text-sm text-lesser-light dark:text-lesser">
+					<a
+						href="/dashboard/logs"
+						class="ml-auto link font-medium text-sm text-lesser-light dark:text-lesser"
+					>
 						Ver más registros
 					</a>
 				</footer>

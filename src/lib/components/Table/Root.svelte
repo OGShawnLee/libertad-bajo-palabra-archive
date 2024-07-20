@@ -1,3 +1,9 @@
-<table class="w-full min-w-3xl overflow-x-auto ">
-	<slot />
-</table>
+<script lang="ts">
+	export let width: string;
+</script>
+
+<div class="overflow-x-auto">
+	<table class="w-full {width}">
+		<slot />
+	</table>
+</div>

@@ -29,6 +29,9 @@ export default defineConfig({
 				'w-full px-4 outline-none border border-button-light dark:border-button placeholder-text-middle focus:(border-summit-light dark:border-summit)',
 			'select-n-input': 'h-12',
 			'select-n-text-area': 'bg-transparent',
+
+			"text-as-lesser": "text-sm text-lesser-light dark:text-lesser",
+
 			"tip-tap-bold": "font-semibold text-summit-light dark:text-summit",
 			"tip-tap-heading": "heading text-3xl",
 			"tip-tap-paragraph": "leading-8",

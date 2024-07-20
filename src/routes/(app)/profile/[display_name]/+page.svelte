@@ -26,7 +26,7 @@
 	$: form = useSuperForm(data.form, {
 		validators: valibotClient(UserSchema),
 		onResult(event) {
-			if (event.result.type === "success") {
+			if (event.result.type === 'success') {
 				open = false;
 			}
 		}
@@ -60,11 +60,11 @@
 				<Icon.Group>
 					{#if data.profile.location}
 						<Icon.Root>
-							<Icon.Icon icon="bxs-map" size="text-base" />
-							<p>{data.profile.location}</p>
+							<Icon.Icon icon="bx-map" size="text-base" />
+							<span class="text-as-lesser">{data.profile.location}</span>
 						</Icon.Root>
 					{/if}
-					<Time variant="join-time" date={data.profile.created_at} />
+					<Time joined_at={data.profile.created_at} />
 				</Icon.Group>
 				<div class="mr-auto flex gap-2">
 					<Button.Rectangle height="h-10" main text="Seguir" />

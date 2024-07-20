@@ -45,8 +45,8 @@
 				</Paragraph>
 			{/if}
 			<Icon.Group>
-				<Time variant="relative" size="lg" />
-				<Time variant="reading-time" size="lg" />
+				<Time variant="relative" created_at={new Date('2024-07-19')} />
+				<Time reading={5} />
 			</Icon.Group>
 		</div>
 	</article>
@@ -105,8 +105,8 @@
 					</header>
 				</div>
 				<Icon.Group>
-					<Time variant="relative" size="sm" />
-					<Time variant="reading-time" size="sm" />
+					<Time variant="relative" created_at={new Date('2024-07-19')} />
+					<Time reading={5} />
 				</Icon.Group>
 			</div>
 		</article>
@@ -137,8 +137,8 @@
 				</header>
 			</div>
 			<Icon.Group>
-				<Time variant="relative" size="sm" />
-				<Time variant="reading-time" size="sm" />
+				<Time variant="relative" created_at={new Date('2024-07-19')} />
+				<Time reading={5} />
 			</Icon.Group>
 		</div>
 	</article>

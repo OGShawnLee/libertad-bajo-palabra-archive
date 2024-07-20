@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Action, Draft } from '$lib/interfaces';
+	import Time from './Time.svelte';
 	import { Icon } from './Icon';
 	import { Table } from './Table';
 	import { formatter } from '$lib';
@@ -36,25 +37,19 @@
 					<span class="font-medium">borrador</span>
 				{/if}
 			</h3>
-			<Icon.Root>
-				<Icon.Icon icon="bx-calendar" size="text-base" />
-				<time
-					class="text-sm text-lesser-light dark:text-lesser"
-					datetime={created_at.toISOString()}
-				>
-					{formatter.format(created_at)}
-				</time>
-			</Icon.Root>
+			<Time variant="absolute" {created_at} />
 		</div>
 	</article>
 {/if}
 
 {#if variant === 'table-row'}
-	<Table.Row grid="grid grid-cols-12">
-		<Table.Cell span="col-span-2">
-			<time class="text-sm text-lesser-light dark:text-lesser" datetime={created_at.toISOString()}>
-				{formatter.format(created_at)}
-			</time>
+	<Table.Row grid="grid grid-cols-12 gap-24">
+		<Table.Cell class="min-w-max" span="col-span-2">
+			{#if action === 'ADD'}
+				<Time variant="absolute" {created_at} />
+			{:else}
+				<Time variant="absolute" updated_at={created_at} />
+			{/if}
 		</Table.Cell>
 		<Table.Cell span="col-span-2">
 			<Icon.Root>
@@ -73,7 +68,7 @@
 {/if}
 
 <style>
-		.cabinet-heading {
+	.cabinet-heading {
 		--uno: 'font-cabinet text-summit-light dark:text-summit';
 	}
 </style>
