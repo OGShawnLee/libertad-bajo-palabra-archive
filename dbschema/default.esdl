@@ -59,6 +59,22 @@ module default {
     required created_at: datetime {
       default := std::datetime_of_statement();
     }
+
+    trigger log_count_state_increase after insert for each do (
+      update User
+      filter .id = __new__.author.id
+      set {
+        log_count := .log_count + 1
+      }
+    );
+
+    trigger log_count_state_decrease after delete for each do (
+      update User
+      filter .id = __old__.author.id
+      set {
+        log_count := .log_count - 1
+      }
+    );
   }
 
   type Draft {
