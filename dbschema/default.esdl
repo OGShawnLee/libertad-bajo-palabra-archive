@@ -40,6 +40,19 @@ module default {
     }
   }
 
+  scalar type Action extending enum<ADD, MUTATE, REMOVE>;
+
+  type Log {
+    required author: User;
+    article: Draft {
+      on target delete allow;
+    };
+    required action: Action;
+    required created_at: datetime {
+      default := std::datetime_of_statement();
+    }
+  }
+
   type Draft {
     required author: User;
     required title: str {
@@ -65,5 +78,29 @@ module default {
     updated_at: datetime {
       rewrite update using (datetime_of_statement())
     }
+
+    trigger draft_insert after insert for each do (
+      insert Log {
+        author := __new__.author,
+        article := __new__,
+        action := Action.ADD
+      }
+    );
+
+    trigger draft_update after update for each do (
+      insert Log {
+        author := __new__.author,
+        article := __new__,
+        action := Action.MUTATE
+      }
+    );
+
+    trigger draft_delete after delete for each do (
+      insert Log {
+        author := __old__.author,
+        article := __old__,
+        action := Action.REMOVE
+      }
+    );
   }
 }

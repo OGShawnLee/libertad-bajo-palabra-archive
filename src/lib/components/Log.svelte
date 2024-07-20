@@ -1,30 +1,52 @@
 <script lang="ts">
-	import { formatter } from "$lib"
+	import type { Action, Draft, Log } from '$lib/interfaces';
+	import { Icon } from './Icon';
 
-	export let action: "EDIT" | "CREATE" | "PUBLISH" | "DELETE";
-	export let target: "ARTICLE" | "COLUMN" | "DRAFT";
-	export let date: Date;
+	export let action: Action;
+	export let article: Pick<Draft, 'id'> | null;
+	export let created_at: Date;
 
-	const icon = {
-		"EDIT": "bxs-cog",
-		"CREATE": "bxs-file",
-		"DELETE": "bxs-trash",
-		"PUBLISH": "bxs-news"
+	const formatter = new Intl.DateTimeFormat('es-MX', {
+		year: 'numeric',
+		hour12: true,
+		hour: '2-digit',
+		minute: '2-digit',
+		month: '2-digit',
+		day: '2-digit'
+	});
+
+	const icon: Record<Action, string> = {
+		ADD: 'bxs-file',
+		MUTATE: 'bxs-cog',
+		REMOVE: 'bxs-trash'
+	};
+	const actionLabel = {
+		ADD: 'creado',
+		MUTATE: 'modificado',
+		REMOVE: 'eliminado'
 	};
 </script>
 
-<!-- MAY NOT BE ADDED -->
-
-<div class="flex items-center gap-4">
-	<i class="bx {icon[action]} text-5xl sm:text-3xl"></i>
-	<div class="sm:(flex items-center gap-3)">
-		<p>
-			<a class="link font-medium text-summit-light dark:text-summit" href="/profile">Luis Donaldo Ortiz García</a>
-			ha {action} un <a class="link font-medium underline" href="/article">{target}</a>
-		</p>
-		<div class="flex items-center gap-2 text-lesser-light dark:text-lesser text-sm">
-			<i class="bx bx-time text-lg"></i>
-			<span>{formatter.format(date)}</span>
-		</div>
+<article class="flex items-center gap-4">
+	<i class="bx {icon[action]} text-5xl"></i>
+	<div>
+		<h3 class="font-cabinet">
+			Ha
+			<strong class="uppercase">
+				{actionLabel[action]}
+			</strong>
+			un
+			{#if article}
+				<a class="link font-medium underline" href="/dashboard/{article.id}/editor"> borrador </a>
+			{:else}
+				<span class="font-medium">borrador</span>
+			{/if}
+		</h3>
+		<Icon.Root>
+			<Icon.Icon icon="bx-calendar" size="text-base" />
+			<time class="text-sm text-lesser-light dark:text-lesser" datetime={created_at.toISOString()}>
+				{formatter.format(created_at)}
+			</time>
+		</Icon.Root>
 	</div>
-</div>
+</article>

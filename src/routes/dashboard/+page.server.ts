@@ -24,12 +24,22 @@ export async function load(event) {
         filter: e.op(draft.author.id, '=', e.uuid(currentUser.id)),
         order_by: [{
           expression: draft.updated_at,
-          empty: e.EMPTY_FIRST,
           direction: "DESC"
         }, {
           expression: draft.created_at,
           direction: "DESC"
         }]
+      })),
+      logs: e.select(e.Log, (log) => ({
+        id: true,
+        created_at: true,
+        action: true,
+        article: { id: true },
+        filter: e.op(log.author.id, '=', e.uuid(currentUser.id)),
+        order_by: {
+          expression: log.created_at,
+          direction: "DESC"
+        }
       })),
       members: e.select(e.User, (author) => ({
         id: true,

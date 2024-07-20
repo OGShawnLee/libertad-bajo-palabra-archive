@@ -1,5 +1,6 @@
-<script>
-	import { Icon, Separator, Social } from '$lib/components';
+<script lang="ts">
+	import type { Action } from '$lib/interfaces';
+	import { Icon, Log, Separator, Social } from '$lib/components';
 
 	export let data;
 
@@ -62,33 +63,50 @@
 				{/each}
 			</div>
 		</section>
-		<section class="lg:col-span-4 dashboard-section">
-			<header>
-				<h2 class="cabinet-heading font-semibold text-3xl">Equipo</h2>
-				<p class="text-sm text-lesser-light dark:text-lesser">
-					Visualice los miembros de la plataforma.
-				</p>
-			</header>
-			<Separator class="-mx-4 my-4" />
-			<div class="grid gap-4">
-				{#each data.members as member (member.id)}
-					<article class="flex items-center gap-4">
-						<Social.Avatar size="size-12" />
-						<div class="grid">
-							<h3 class="cabinet-heading font-semibold text-lg">
-								<a href="/profile/{member.display_name}" class="link">
-									{member.name}
-								</a>
-							</h3>
-							<a
-								href="/profile/{member.display_name}"
-								class="link text-sm text-lesser-light dark:text-lesser">@{member.display_name}</a
-							>
-						</div>
-					</article>
-				{/each}
-			</div>
-		</section>
+
+		<div class="lg:col-span-4 grid gap-4">
+			<section class="dashboard-section">
+				<header>
+					<h2 class="cabinet-heading font-semibold text-3xl">Equipo</h2>
+					<p class="text-sm text-lesser-light dark:text-lesser">
+						Visualice los miembros de la plataforma.
+					</p>
+				</header>
+				<Separator class="-mx-4 my-4" />
+				<div class="grid gap-4">
+					{#each data.members as member (member.id)}
+						<article class="flex items-center gap-4">
+							<Social.Avatar size="size-12" />
+							<div class="grid">
+								<h3 class="cabinet-heading font-semibold text-lg">
+									<a href="/profile/{member.display_name}" class="link">
+										{member.name}
+									</a>
+								</h3>
+								<a
+									href="/profile/{member.display_name}"
+									class="link text-sm text-lesser-light dark:text-lesser">@{member.display_name}</a
+								>
+							</div>
+						</article>
+					{/each}
+				</div>
+			</section>
+			<section class="dashboard-section">
+				<header>
+					<h2 class="cabinet-heading font-semibold text-3xl">Registros</h2>
+					<p class="text-sm text-lesser-light dark:text-lesser">
+						Mantenganse al tanto de sus acciones.
+					</p>
+				</header>
+				<Separator class="-mx-4 my-4" />
+				<div class="grid gap-4">
+					{#each data.logs as { id, action, article, created_at } (id)}
+						<Log {action} {article} {created_at} />
+					{/each}
+				</div>
+			</section>
+		</div>
 	</div>
 </main>
 
