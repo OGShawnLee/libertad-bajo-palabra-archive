@@ -49,6 +49,15 @@ module default {
     content: str {
       constraint max_len_value(4096);
     }
+    image_label: str {
+      constraint min_len_value(6);
+      constraint max_len_value(256);
+    }
+    image_src: str {
+      constraint min_len_value(3);
+      constraint max_len_value(64);
+      default := "WEB";
+    }
     required created_at: datetime {
       rewrite insert using (std::datetime_of_statement());
       default := std::datetime_of_statement();

@@ -63,17 +63,32 @@
 				<H2>Imagen</H2>
 				<Input.Uploader />
 				<Input.Group>
-					<Input.Root>
-						<Input.Label for="image-description" label="Descripción" />
-						<Input.TextArea
-							id="image-description"
-							placeholder="Escriba la descripción de la imagen"
-						/>
-					</Input.Root>
-					<Input.Root>
-						<Input.Label for="image-src" label="Fuente" />
-						<Input.TextArea id="image-src" placeholder="Introduzca la fuente de la imagen" />
-					</Input.Root>
+					<Field {form} name="image-label">
+						<Input.Root>
+							<Control let:attrs>
+								<Input.Label for={attrs.name} label="Descripción" />
+								<Input.TextArea
+									id={attrs.name}
+									placeholder="Introduzca la descripción de la imagen"
+									bind:value={$input['image-label']}
+								/>
+							</Control>
+							<FieldErrors class="text-xs text-middle" />
+						</Input.Root>
+					</Field>
+					<Field {form} name="image-src">
+						<Input.Root>
+							<Control let:attrs>
+								<Input.Label for={attrs.name} label="Fuente" />
+								<Input.TextArea
+									id={attrs.name}
+									placeholder="Introduzca la fuente de la imagen"
+									bind:value={$input['image-src']}
+								/>
+							</Control>
+							<FieldErrors class="text-xs text-middle" />
+						</Input.Root>
+					</Field>
 				</Input.Group>
 			</section>
 			<section class="grid gap-10">

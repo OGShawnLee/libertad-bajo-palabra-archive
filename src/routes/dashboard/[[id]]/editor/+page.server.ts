@@ -1,8 +1,8 @@
-import auth from '$lib/server/auth';
 import type { DraftSchemaOutput } from "$lib/schema/article";
+import auth from '$lib/server/auth';
 import e, { createClient } from "$lib/edgeql-js"
-import { f, isNullish, useAwait } from '$lib';
 import { DraftSchema } from "$lib/schema/article";
+import { f, isNullish, useAwait } from '$lib';
 import { fail, superValidate } from 'sveltekit-superforms';
 import { valibot } from 'sveltekit-superforms/adapters';
 import { error, redirect } from '@sveltejs/kit';
@@ -75,7 +75,12 @@ function findDraftWithOwnerCheck(draft_id: string, current_user_id: string) {
     const client = createClient();
     const draft = e.select(e.Draft, () => ({ filter_single: { id: draft_id } }))
     return e.with([draft], e.select({
-      draft: e.select({ title: draft.title, content: draft.content }),
+      draft: e.select({
+        title: draft.title,
+        content: draft.content,
+        "image-label": draft.image_label,
+        "image-src": draft.image_src,
+      }),
       not_found: e.op("not", e.op("exists", draft)),
       is_not_owner: e.op("not", e.op(draft.author.id, '=', e.uuid(current_user_id)))
     })).run(client);
@@ -88,6 +93,8 @@ function createDraft(data: DraftSchemaOutput, author_id: string) {
     author: e.select(e.User, () => ({ filter_single: { id: author_id } })),
     title: data.title,
     content: data.content,
+    image_label: data["image-label"],
+    image_src: data["image-src"],
   }).run(client));
 }
 
@@ -97,6 +104,8 @@ function updateDraft(data: DraftSchemaOutput, id: string) {
     set: {
       title: data.title,
       content: data.content,
+      image_label: data["image-label"],
+      image_src: data["image-src"],
     },
     filter_single: { id }
   })).run(client));

@@ -1,7 +1,7 @@
 <script lang="ts">
 	export let id: string;
 	export let placeholder: string;
-	export let value = "";
+	export let value: string | null = "";
 </script>
 
 <textarea
