@@ -3,7 +3,6 @@
 	import Time from './Time.svelte';
 	import { Icon } from './Icon';
 	import { Table } from './Table';
-	import { formatter } from '$lib';
 
 	export let action: Action;
 	export let article: Pick<Draft, 'id' | 'title'> | null;
@@ -37,7 +36,7 @@
 					<span class="font-medium">borrador</span>
 				{/if}
 			</h3>
-			<Time variant="absolute" {created_at} />
+			<Time variant="relative" {created_at} />
 		</div>
 	</article>
 {/if}
