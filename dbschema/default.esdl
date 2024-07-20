@@ -39,4 +39,21 @@ module default {
       default := std::datetime_of_statement();
     }
   }
+
+  type Draft {
+    required author: User;
+    required title: str {
+      constraint min_len_value(32);
+      constraint max_len_value(256);
+    }
+    content: str {
+      constraint max_len_value(4096);
+    }
+    created_at: datetime {
+      rewrite insert using (std::datetime_of_statement());
+    }
+    updated_at: datetime {
+      rewrite update using (datetime_of_statement())
+    }
+  }
 }

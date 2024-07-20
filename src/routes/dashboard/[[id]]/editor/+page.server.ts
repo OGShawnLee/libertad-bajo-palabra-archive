@@ -1,0 +1,103 @@
+import auth from '$lib/server/auth';
+import type { DraftSchemaOutput } from "$lib/schema/article";
+import e, { createClient } from "$lib/edgeql-js"
+import { f, isNullish, useAwait } from '$lib';
+import { DraftSchema } from "$lib/schema/article";
+import { fail, superValidate } from 'sveltekit-superforms';
+import { valibot } from 'sveltekit-superforms/adapters';
+import { error, redirect } from '@sveltejs/kit';
+
+export async function load(event) {
+  if (isNullish(event.params.id)) {
+    return { form: await superValidate(valibot(DraftSchema)) }
+  }
+
+  const currentUser = auth.getAuthToken(event.cookies);
+  const res = await findDraftWithOwnerCheck(event.params.id, currentUser.id);
+
+  if (res.failed) {
+    throw error(500, { message: "No ha sido posible encontrar borrador." })
+  }
+
+  if (res.data.not_found) {
+    throw error(404, { message: "El borrador solicitado no existe." })
+  }
+
+  if (res.data.is_not_owner) {
+    throw error(403, { message: "No tienes permisos para editar este borrador." })
+  }
+
+  return {
+    form: await superValidate(
+      res.data.draft as { title: string, content: string | null },
+      valibot(DraftSchema)
+    )
+  }
+}
+
+export const actions = {
+  async default(event) {
+    const currentUser = auth.getAuthToken(event.cookies);
+    const form = await superValidate(event, valibot(DraftSchema));
+
+    if (!form.valid) {
+      return fail(400, { form });
+    }
+
+    if (isNullish(event.params.id)) {
+      const res = await createDraft(form.data, currentUser.id);
+      if (res.failed) return fail(500, { form });
+      throw redirect(303, f("/dashboard/{0}/editor", res.data.id));
+    }
+
+    const res = await findDraftWithOwnerCheck(event.params.id, currentUser.id);
+
+    if (res.failed) {
+      return fail(500, { form });
+    }
+
+    if (res.data.not_found) {
+      return fail(404, { form });
+    }
+
+    if (res.data.is_not_owner) {
+      throw error(403, { message: "No tienes permisos para editar este borrador." });
+    }
+
+    const updated = await updateDraft(form.data, event.params.id);
+
+    if (updated.failed) return fail(500, { form });
+  }
+}
+
+function findDraftWithOwnerCheck(draft_id: string, current_user_id: string) {
+  return useAwait(async () => {
+    const client = createClient();
+    const draft = e.select(e.Draft, () => ({ filter_single: { id: draft_id } }))
+    return e.with([draft], e.select({
+      draft: e.select({ title: draft.title, content: draft.content }),
+      not_found: e.op("not", e.op("exists", draft)),
+      is_not_owner: e.op("not", e.op(draft.author.id, '=', e.uuid(current_user_id)))
+    })).run(client);
+  })
+}
+
+function createDraft(data: DraftSchemaOutput, author_id: string) {
+  const client = createClient();
+  return useAwait(() => e.insert(e.Draft, {
+    author: e.select(e.User, () => ({ filter_single: { id: author_id } })),
+    title: data.title,
+    content: data.content,
+  }).run(client));
+}
+
+function updateDraft(data: DraftSchemaOutput, id: string) {
+  const client = createClient();
+  return useAwait(() => e.update(e.Draft, () => ({
+    set: {
+      title: data.title,
+      content: data.content,
+    },
+    filter_single: { id }
+  })).run(client));
+}

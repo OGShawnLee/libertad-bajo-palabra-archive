@@ -17,7 +17,7 @@ export default createAuthClient<AuthToken, CurrentUser>({
   isValidToken(payload): payload is AuthToken {
     return safeParse(AuthTokenSchema, payload).success;
   },
-  getCurrentUser(payload) {
+  findCurrentUser(payload) {
     const client = createClient();
     return e.select(e.User, () => ({
       id: true,

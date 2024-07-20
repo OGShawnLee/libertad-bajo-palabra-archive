@@ -13,7 +13,7 @@ interface Configuration<Payload extends object, User extends object> {
   expiresIn: string;
   isValidToken(cookie: unknown): cookie is Payload;
   protectedRoutes: string[],
-  getCurrentUser(payload: Payload): Promise<User | null>,
+  findCurrentUser(payload: Payload): Promise<User | null>,
   checkAuthorization(payload: Payload, id: string): boolean,
   handle: {
     authRoutes: string[];
@@ -24,8 +24,9 @@ interface Configuration<Payload extends object, User extends object> {
 interface AuthClient<Payload extends object, User extends object> {
   createAuthToken(payload: Payload): string;
   deleteAuthCookie(cookies: Cookies): void;
-  getAuthToken(cookies: Cookies): Result<Payload, Errors>;
-  getCurrentUser(cookie: Cookies): Promise<Result<User | null, string>>,
+  getAuthToken(cookies: Cookies): Payload;
+  findAuthToken(cookies: Cookies): Result<Payload, Errors>;
+  findCurrentUser(cookie: Cookies): Promise<Result<User | null, string>>,
   setAuthCookie(cookies: Cookies, payload: Payload): Payload;
   handle: Handle;
   signInRoute: string;
@@ -42,7 +43,7 @@ function createAuthClient<Payload extends object, User extends object>({
   expiresIn,
   isValidToken,
   protectedRoutes,
-  getCurrentUser,
+  findCurrentUser,
   checkAuthorization,
   handle: { signInRoute, authRoutes }
 }: Configuration<Payload, User>): AuthClient<Payload, User> {
@@ -54,7 +55,7 @@ function createAuthClient<Payload extends object, User extends object>({
     cookies.set(AUTH_COOKIE, "", { expires: new Date(Date.now() - 3600), httpOnly: true, path: "/" });
   }
 
-  function getAuthToken(cookies: Cookies): Result<Payload, Errors> {
+  function findAuthToken(cookies: Cookies): Result<Payload, Errors> {
     return useCatch<Payload, Errors>(() => {
       const token = cookies.get(AUTH_COOKIE);
       if (token === undefined || token.trim() === "") throw "NOT-SIGNED";
@@ -77,7 +78,7 @@ function createAuthClient<Payload extends object, User extends object>({
   }
 
   const handle: Handle = ({ event, resolve }) => {
-    const token = getAuthToken(event.cookies);
+    const token = findAuthToken(event.cookies);
     const route = event.route.id;
 
     if (token.failed) {
@@ -108,9 +109,9 @@ function createAuthClient<Payload extends object, User extends object>({
 
   function getCurrentUserFromCookies(cookies: Cookies) {
     return useAwait<User | null, string>(async () => {
-      const token = getAuthToken(cookies);
+      const token = findAuthToken(cookies);
       if (token.failed) throw token.error;
-      const result = await useAwait(() => getCurrentUser(token.data));
+      const result = await useAwait(() => findCurrentUser(token.data));
       if (result.failed) throw "FAILED";
       return result.data;
     })
@@ -118,7 +119,7 @@ function createAuthClient<Payload extends object, User extends object>({
 
   async function checkAuthorizationFromCookies(cookies: Cookies, id: string) {
     const res = await useAwait<boolean, string>(async () => {
-      const token = getAuthToken(cookies);
+      const token = findAuthToken(cookies);
       if (token.failed) throw token.error;
       return checkAuthorization(token.data, id);
     })
@@ -127,8 +128,18 @@ function createAuthClient<Payload extends object, User extends object>({
   }
 
   return {
-    createAuthToken, deleteAuthCookie, getAuthToken, setAuthCookie, handle, signInRoute,
-    getCurrentUser: getCurrentUserFromCookies,
+    createAuthToken, 
+    deleteAuthCookie, 
+    findAuthToken, 
+    handle, 
+    setAuthCookie, 
+    signInRoute,
+    findCurrentUser: getCurrentUserFromCookies,
+    getAuthToken(cookies) {
+      const token = findAuthToken(cookies);
+      if (token.failed) throw redirect(303, signInRoute);
+      return token.data;
+    },
     can: checkAuthorizationFromCookies,
     bcrypt: {
       async hash(password: string) {

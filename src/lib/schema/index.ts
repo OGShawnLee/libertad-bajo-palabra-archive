@@ -22,7 +22,8 @@ const DisplayNameSchema = v.pipe(
 );
 
 export const AuthTokenSchema = v.object({
-  display_name: DisplayNameSchema,
+  id: v.pipe(v.string(), v.trim(), v.minLength(12)),
+  display_name: DisplayNameSchema
 });
 
 export type AuthToken = v.InferOutput<typeof AuthTokenSchema>;
@@ -60,16 +61,6 @@ export const UserSchema = v.object({
       v.string("Biografía inválida."),
       v.minLength(32, "Biografía debe tener al menos 32 caracteres."),
       v.maxLength(1536, "Biografía debe tener menos de 1024 caracteres."),
-      v.transform((biography) => {
-        return sanitize(biography, {
-          allowedTags: ["blockquote", "em", "h2", "p", "s", "strong", "u"],
-          allowedClasses: {
-            blockquote: ["tip-tap-blockquote"],
-            h2: ["tip-tap-heading"],
-            p: ["tip-tap-paragraph"],
-            strong: ["tip-tap-bold"],
-          }
-        })
-      })
+      v.transform(sanitize)
     )),
 });

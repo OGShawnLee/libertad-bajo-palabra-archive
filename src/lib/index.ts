@@ -1,4 +1,5 @@
 import type { Writable } from "svelte/store";
+import _sanitize from "sanitize-html";
 import { getContext, setContext } from "svelte";
 import { writable } from "svelte/store";
 
@@ -18,6 +19,15 @@ export function createGlobalState<State>(
 	}
 }
 
+// FORMAT STRING
+export function f(str: string, ...args: any[]) {
+	return str.replace(/{(\d+)}/g, (match, number) => {
+		return typeof args[number] !== 'undefined'
+			? args[number]
+			: match
+	})
+}
+
 export const formatter = new Intl.DateTimeFormat('es-MX', {
 	month: 'long',
 	day: '2-digit',
@@ -32,6 +42,18 @@ export function isNullish(data: unknown): data is null | undefined {
 
 export function join(base: string, additional: string) {
 	return (base + ' ' + additional).trim();
+}
+
+export function sanitize(content: string) {
+	return _sanitize(content, {
+		allowedTags: ["blockquote", "em", "h2", "p", "s", "strong", "u"],
+		allowedClasses: {
+			blockquote: ["tip-tap-blockquote"],
+			h2: ["tip-tap-heading"],
+			p: ["tip-tap-paragraph"],
+			strong: ["tip-tap-bold"],
+		}
+	});
 }
 
 export async function useAwait<Data, Error>(fn: () => Promise<Data>): Promise<Result<Data, Error>> {

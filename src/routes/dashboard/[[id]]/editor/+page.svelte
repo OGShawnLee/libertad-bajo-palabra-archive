@@ -1,12 +1,17 @@
 <script>
 	import Editor from '$lib/editor';
 	import { Button, H1, H2, Input, Main, Select } from '$lib/components';
-	import { Collapsible } from 'bits-ui';
+	import { Control, Field, FieldErrors } from 'formsnap';
+	import { DraftSchema } from '$lib/schema/article';
+	import { valibotClient } from 'sveltekit-superforms/adapters';
+	import { superForm as useSuperForm } from 'sveltekit-superforms';
 
 	export let data;
 
-	let content = data.content;
-	let preview = false;
+	const form = useSuperForm(data.form, {
+		validators: valibotClient(DraftSchema)
+	});
+	const { form: input, enhance } = form;
 </script>
 
 <svelte:head>
@@ -15,25 +20,38 @@
 
 <Main gap="gap-10">
 	<H1 variant="page">Nuevo Artículo</H1>
-	<form action="" class="grid items-start gap-10 lg:grid-cols-12">
+	<form
+		class="grid items-start gap-10 lg:grid-cols-12"
+		method="post"
+		enctype="multipart/form-data"
+		use:enhance
+	>
 		<div class="flex flex-col gap-8 lg:col-span-8">
 			<section class="grid gap-10">
 				<H2>Título y Contenido</H2>
 				<Input.Group>
 					<Input.Root>
-						<Input.Label for="title" label="Título" />
-						<Input.TextArea
-							id="title"
-							placeholder="Introduzca el título de la noticia"
-							value={data.title}
-						/>
+						<Field {form} name="title">
+							<Control let:attrs>
+								<Input.Label for={attrs.name} label="Título" />
+								<Input.TextArea
+									id={attrs.name}
+									placeholder="Introduzca el título de la noticia"
+									bind:value={$input.title}
+								/>
+							</Control>
+							<FieldErrors class="text-xs text-middle" />
+						</Field>
 					</Input.Root>
-					<Collapsible.Root bind:open={preview}>
-						<Input.Root>
-							<Input.Label for="content" label="Contenido" />
-							<Editor name="content" bind:content />
-						</Input.Root>
-					</Collapsible.Root>
+					<Input.Root>
+						<Field {form} name="content">
+							<Control let:attrs>
+								<Input.Label for={attrs.name} label="Contenido" />
+								<Editor name={attrs.name} bind:content={$input.content} />
+							</Control>
+							<FieldErrors class="text-xs text-middle" />
+						</Field>
+					</Input.Root>
 				</Input.Group>
 			</section>
 			<div class="hidden lg:block">
