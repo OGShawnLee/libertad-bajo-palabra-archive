@@ -62,8 +62,6 @@ export async function load(event) {
     }).run(client);
   })
 
-  console.log(res)
-
   if (res.failed) {
     throw error(500, 'No ha sido posible cargar usuarios.');
   }
