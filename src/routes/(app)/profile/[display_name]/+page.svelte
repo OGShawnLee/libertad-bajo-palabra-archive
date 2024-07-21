@@ -39,7 +39,7 @@
 </svelte:head>
 
 <Main gap="gap-20">
-	<div class="flex flex-col place-items-start gap-10 md:(grid grid-cols-12)">
+	<div class="px-4 sm:px-0 flex flex-col place-items-start gap-10 md:(grid grid-cols-12)">
 		<div class="hidden md:(grid gap-4 col-span-4) lg:col-span-3">
 			<Image variant="profile" />
 			<Social.Group>

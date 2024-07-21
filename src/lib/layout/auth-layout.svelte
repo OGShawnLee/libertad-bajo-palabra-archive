@@ -9,9 +9,9 @@
 	<main
 		class="min-h-screen py-8 p-4 bg-ground-light dark:bg-ground dark:border-button sm:(min-h-fit w-lg p-8 border border-button-light)"
 	>
-		<header class="flex items-start justify-between">
-			<H1 variant="page">
-				<span class="flex items-center gap-2">
+		<header class="flex items-center justify-between">
+			<H1 variant="auth-page">
+				<span class="flex items-center gap-1">
 					{ variant === "sign-in" ? "Acceda" : "Unase" } a <SiteLogo variant="inline" />
 				</span>
 			</H1>

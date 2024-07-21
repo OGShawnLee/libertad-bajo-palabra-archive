@@ -16,6 +16,6 @@
 
 <style>
 	:global(body) {
-		--uno: 'bg-milleu-light dark:bg-milleu font-supreme text-common-light dark:text-common';
+		--uno: 'bg-milleu-light dark:bg-milleu font-switzer text-common-light dark:text-common';
 	}
 </style>

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Card from '$lib/components/Card.svelte';
 	import H2 from '$lib/components/H2.svelte';
+	import { Card } from '$lib/components/Card';
 	import { Icon } from '$lib/components/Icon';
 	import InfiniteLoading from "svelte-infinite-loading"
 
@@ -12,7 +12,7 @@
 </script>
 
 <section class="grid gap-5">
-	<header>
+	<header class="px-4 sm:px-0">
 		{#if $$slots.heading }
 			<slot name="heading"/>
 		{:else}
@@ -25,15 +25,15 @@
 	{#if variant === 'landing-hero'}
 		<div class="grid gap-5 lg:grid-cols-12">
 			<div class="order-2 grid gap-5 md:grid-cols-2 lg:(order-1 col-span-3 grid-cols-1)">
-				<Card variant="medium" />
-				<Card variant="medium" />
+				<Card.Article variant="medium" />
+				<Card.Article variant="medium" />
 			</div>
 			<div class="order-1 lg:order-2 lg:col-span-6">
-				<Card variant="large" preview />
+				<Card.Article variant="large" preview />
 			</div>
 			<div class="order-3 grid gap-5 md:grid-cols-2 lg:(order-3 col-span-3 grid-cols-1)">
-				<Card variant="medium" />
-				<Card variant="medium" />
+				<Card.Article variant="medium" />
+				<Card.Article variant="medium" />
 			</div>
 		</div>
 	{/if}
@@ -41,23 +41,23 @@
 	{#if variant === '2-3-grid'}
 		<div class="grid gap-5 gap-y-10">
 			<div class="grid gap-5 md:grid-cols-2">
-				<Card variant="large" />
-				<Card variant="large" />
+				<Card.Article variant="large" />
+				<Card.Article variant="large" />
 			</div>
 			<div class="grid gap-5 sm:grid-cols-3">
-				<Card variant="medium" />
-				<Card variant="medium" />
-				<Card variant="medium" />
+				<Card.Article variant="medium" />
+				<Card.Article variant="medium" />
+				<Card.Article variant="medium" />
 			</div>
 		</div>
 	{/if}
 
 	{#if variant === 'column'}
-		<Card variant="medium" />
+		<Card.Article variant="medium" />
 		<div class="grid gap-2.5">
-			<Card variant="smallest" />
-			<Card variant="smallest" />
-			<Card variant="smallest" />
+			<Card.Article variant="smallest" />
+			<Card.Article variant="smallest" />
+			<Card.Article variant="smallest" />
 		</div>
 	{/if}
 
@@ -67,11 +67,11 @@
 			{#each ["INTERNATIONAL", "NATIONAL", "STATAL", "LOCAL"] as reach (reach)}
 				<section class="grid gap-5">
 					<h3 class="sr-only">{reach}</h3>
-					<Card variant="medium" article={{ 'geographic-reach': reach, topics: ['CRIME'] }} />
+					<Card.Article variant="medium" article={{ 'geographic-reach': reach, topics: ['CRIME'] }} />
 					<div class="grid gap-2.5">
-						<Card variant="smallest" article={{ 'geographic-reach': reach, topics: ['CRIME'] }} />
-						<Card variant="smallest" article={{ 'geographic-reach': reach, topics: ['CRIME'] }} />
-						<Card variant="smallest" article={{ 'geographic-reach': reach, topics: ['CRIME'] }} />
+						<Card.Article variant="smallest" article={{ 'geographic-reach': reach, topics: ['CRIME'] }} />
+						<Card.Article variant="smallest" article={{ 'geographic-reach': reach, topics: ['CRIME'] }} />
+						<Card.Article variant="smallest" article={{ 'geographic-reach': reach, topics: ['CRIME'] }} />
 					</div>
 				</section>
 			{/each}
@@ -81,10 +81,10 @@
 	{#if variant === 'row-collection'}
 		<div class="article-collection place-items-start">
 			{#each { length: rows } as length}
-				<Card variant="medium" />
-				<Card variant="medium" />
-				<Card variant="medium" />
-				<Card variant="medium" />
+				<Card.Article variant="medium" />
+				<Card.Article variant="medium" />
+				<Card.Article variant="medium" />
+				<Card.Article variant="medium" />
 				{/each}
 			</div>
 			{#if loading}
@@ -102,10 +102,10 @@
 					}, 1500)
 				}}>
 					<div class="article-collection" slot="spinner">					
-						<Card variant="medium" loading />
-						<Card variant="medium" loading />
-						<Card variant="medium" loading />
-						<Card variant="medium" loading />
+						<Card.Article variant="medium" loading />
+						<Card.Article variant="medium" loading />
+						<Card.Article variant="medium" loading />
+						<Card.Article variant="medium" loading />
 					</div>
 					<div class="mt-5 flex items-center justify-center" slot="noMore">
 						<Icon.Root>

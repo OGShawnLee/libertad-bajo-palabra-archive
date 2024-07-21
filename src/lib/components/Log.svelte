@@ -25,8 +25,8 @@
 	<article class="flex items-center gap-4">
 		<i class="bx {icon[action]} text-5xl"></i>
 		<div>
-			<h3 class="font-cabinet">
-				<strong>
+			<h3>
+				<strong class="font-semibold">
 					{label[action]}
 				</strong>
 				un
@@ -58,7 +58,7 @@
 		</Table.Cell>
 		{#if article}
 			<Table.Cell span="col-span-8" class="flex items-center">
-				<a href="/dashboard/{article?.id}/editor" class="link font-medium font-cabinet">
+				<a href="/dashboard/{article?.id}/editor" class="link font-medium">
 					{article?.title}
 				</a>
 			</Table.Cell>

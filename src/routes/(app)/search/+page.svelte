@@ -11,7 +11,7 @@
 </svelte:head>
 
 <Main gap="gap-10">
-	<div class="grid gap-4">
+	<div class="px-4 sm:px-0 grid gap-4">
 		<H1 variant="page">Busqueda</H1>
 		<Paragraph>
 			Encuentre las noticias que necesite de entre los miles de artículos que tenemos en nuestra

@@ -1,5 +1,5 @@
 <script>
-	import { Log, Table } from '$lib/components';
+	import { H1, Log, Table } from '$lib/components';
 
 	export let data;
 </script>
@@ -9,7 +9,7 @@
 </svelte:head>
 
 <main class="grid gap-8">
-	<h1 class="cabinet-heading font-extrabold text-4xl sm:text-5xl">Registros</h1>
+	<H1 variant="page">Registros</H1>
 	<Table.Root width="min-w-6xl">
 		<thead>
 			<Table.Row grid="grid grid-cols-12 gap-24">

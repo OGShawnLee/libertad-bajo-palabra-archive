@@ -14,7 +14,7 @@
 		<div class="col-span-8 grid gap-4">
 			<header>
 				<Category.Column column="Columna" size="medium" />
-				<H1 variant="page">Viernes Contemporaneo</H1>
+				<H1 variant="content-page">Viernes Contemporaneo</H1>
 			</header>
 			<section class="grid gap-4">
 				<H2 variant="hidden">Autor</H2>

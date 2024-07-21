@@ -89,7 +89,7 @@
 					Sin embargo, su paso por el Congreso federal fue de noche y como secretaria del Trabajo
 					sólo se ocupaba de tomarse selfies. Así de insulsa.
 				</Paragraph>
-				<H2 variant="article-content-heading">
+				<H2 variant="content-page">
 					Por fin, México es primer lugar en algo. De acuerdo con el “Índice Global de Crimen
 					Organizado 2023” México es el mercado criminal número 1 en el mundo
 				</H2>
@@ -119,7 +119,7 @@
 					bien la fomentó; no acabó con el crimen organizado, antes bien lo cobijo. Por cierto, este
 					informe no lo realizó ninguna ONG mexicana, es un informe a nivel mundial.
 				</Paragraph>
-				<H2 variant="article-content-heading">
+				<H2 variant="content-page">
 					México el reino del plagio. Si tenemos una ministra de la SCJN plagiaria, ¿por qué no un
 					investigador emérito del SNI plagiario?
 				</H2>

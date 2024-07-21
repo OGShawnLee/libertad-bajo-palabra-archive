@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Column from './Column.svelte';
 	import H2 from './H2.svelte';
-	import { Icon } from './Icon';
 	import InfiniteLoading from "svelte-infinite-loading"
+	import { Card } from './Card';
+	import { Icon } from './Icon';
 
 	export let variant: 'grid-3-4' | "4-columns"  | 'column' | 'row-collection';
 	export let title = '';
@@ -12,7 +12,7 @@
 </script>
 
 <section class="grid gap-5">
-	<header>
+	<header class="px-4 sm:px-0">
 		{#if $$slots.heading}
 			<slot name="heading" />
 		{:else}
@@ -23,11 +23,11 @@
 	</header>
 
 	{#if variant === 'column'}
-		<Column variant="medium" />
+		<Card.Column variant="medium" />
 		<div class="grid gap-2.5">
-			<Column variant="smallest" />
-			<Column variant="smallest" />
-			<Column variant="smallest" />
+			<Card.Column variant="smallest" />
+			<Card.Column variant="smallest" />
+			<Card.Column variant="smallest" />
 		</div>
 	{/if}
 
@@ -37,9 +37,9 @@
 			{#each ['Viernes Contemporaneo', 'Informe Rojo', 'Linea Caliente', 'Prosa Aprisa'] as column (column)}
 				<section class="grid gap-5">
 					<h3 class="sr-only">{column}</h3>
-					<Column variant="small" {column} />
+					<Card.Column variant="small" {column} />
 					<div class="grid gap-2.5">
-						<Column variant="smallest" {column} />
+						<Card.Column variant="smallest" {column} />
 					</div>
 				</section>
 			{/each}
@@ -47,17 +47,17 @@
 	{/if}
 
 	{#if variant === 'grid-3-4'}
-		<div class="grid gap-8 xl:grid-cols-12">
+		<div class="grid gap-y-8 gap-x-4 xl:grid-cols-12">
 			<div class="grid gap-8 xl:col-span-9">
-				<Column variant="large" />
-				<Column variant="large" />
-				<Column variant="large" />
+				<Card.Column variant="large" />
+				<Card.Column variant="large" />
+				<Card.Column variant="large" />
 			</div>
 			<div class="grid gap-5 sm:grid-cols-2 xl:(col-span-3 grid-cols-none)">
-				<Column variant="smallest" />
-				<Column variant="smallest" />
-				<Column variant="smallest" />
-				<Column variant="smallest" />
+				<Card.Column variant="smallest" />
+				<Card.Column variant="smallest" />
+				<Card.Column variant="smallest" />
+				<Card.Column variant="smallest" />
 			</div>
 		</div>
 	{/if}
@@ -65,10 +65,10 @@
 	{#if variant === 'row-collection'}
 		<div class="article-collection place-items-start">
 			{#each { length: rows } as length}
-				<Column variant="small" />
-				<Column variant="small" />
-				<Column variant="small" />
-				<Column variant="small" />
+				<Card.Column variant="small" />
+				<Card.Column variant="small" />
+				<Card.Column variant="small" />
+				<Card.Column variant="small" />
 			{/each}
 		</div>
 		{#if loading}
@@ -88,10 +88,10 @@
 				}}
 			>
 				<div class="article-collection" slot="spinner">
-					<Column variant="small" loading />
-					<Column variant="small" loading />
-					<Column variant="small" loading />
-					<Column variant="small" loading />
+					<Card.Column variant="small" loading />
+					<Card.Column variant="small" loading />
+					<Card.Column variant="small" loading />
+					<Card.Column variant="small" loading />
 				</div>
 				<div class="mt-5 flex items-center justify-center" slot="noMore">
 					<Icon.Root>

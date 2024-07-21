@@ -15,7 +15,9 @@
 <header
 	class="fixed inset-x-0 z-10 bg-milleu-light dark:bg-milleu border-b border-button-light dark:border-button"
 >
-	<div class="{wrapper} flex items-center justify-between h-14">
+	<div class="{wrapper} px-4 h-14 flex items-center justify-between"
+		class:sm:px-0={wrapper !== 'wrapper-wide'}
+	>
 		{#if variant === 'main'}
 			<div class="flex items-center gap-8">
 				<SiteLogo variant="main" />
@@ -57,7 +59,7 @@
 		{/if}
 	</div>
 	{#if $$slots.default}
-		<div class="wrapper h-14 flex items-center justify-between gap-12 overflow-x-auto text-sm">
+		<div class="wrapper h-14 px-4 sm:px-0 flex items-center justify-between gap-12 overflow-x-auto text-sm">
 			<slot />
 		</div>
 	{/if}

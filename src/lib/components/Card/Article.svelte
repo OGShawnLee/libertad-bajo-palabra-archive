@@ -22,7 +22,7 @@
 			<div>
 				<Category.Collection bigger reach={article['geographic-reach']} topics={article.topics} />
 				<header>
-					<h2 class="heading text-3xl">
+					<h2 class="heading heading--card text-3xl">
 						<a href="/article" class="link">
 							El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el
 							PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso
@@ -78,9 +78,9 @@
 			<Image variant="image" />
 			<div class="px-4 grid gap-3">
 				<div>
-					<Category.Collection bigger reach={article['geographic-reach']} topics={article.topics} />
+					<Category.Collection reach={article['geographic-reach']} topics={article.topics} />
 					<header>
-						<h2 class="heading text-lg">
+						<h2 class="heading heading--card text-lg">
 							<a href="/article" class="link">
 								El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el
 								PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso
@@ -103,7 +103,7 @@
 			<div>
 				<Category.Collection reach={article['geographic-reach']} topics={article.topics} />
 				<header>
-					<h2 class="heading">
+					<h2 class="heading heading--card">
 						<a href="/article" class="link">
 							El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el
 							PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso

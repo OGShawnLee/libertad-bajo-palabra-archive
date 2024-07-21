@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Category, Log, Separator, Social, Time } from '$lib/components';
+	import { Category, H1, H2, Log, Separator, Social, Time } from '$lib/components';
 
 	export let data;
 </script>
@@ -9,15 +9,15 @@
 </svelte:head>
 
 <main class="grid gap-8">
-	<h1 class="cabinet-heading font-extrabold text-4xl sm:text-5xl">Dashboard</h1>
+	<H1 variant="page">Dashboard</H1>
 	<div class="grid items-start gap-4 gap-y-8 lg:(grid-cols-12 gap-y-4)">
 		<section
 			class="grid grid-cols-2 grid-cols-12 gap-4 sm:grid-cols-3 lg:(col-span-12 grid-cols-6)"
 		>
-			<h2 class="sr-only">Estadisticas</h2>
+			<H2 variant="hidden">Estadisticas</H2>
 			<section class="dashboard-section">
 				<header>
-					<h3 class="cabinet-heading font-semibold text-2xl">Borradores</h3>
+					<h3 class="heading-3">Borradores</h3>
 				</header>
 				<Separator class="-mx-4 my-4" />
 				<p class="text-5xl font-black text-summit-light dark:text-summit">
@@ -26,7 +26,7 @@
 			</section>
 			<section class="dashboard-section">
 				<header>
-					<h3 class="cabinet-heading font-semibold text-2xl">Registros</h3>
+					<h3 class="heading-3">Registros</h3>
 				</header>
 				<Separator class="-mx-4 my-4" />
 				<p class="text-5xl font-black text-summit-light dark:text-summit">
@@ -36,7 +36,7 @@
 		</section>
 		<section class="lg:col-span-8 dashboard-section">
 			<header>
-				<h2 class="cabinet-heading font-semibold text-3xl">Borradores</h2>
+				<H2 variant="page">Borradores</H2>
 				<p class="text-sm text-lesser-light dark:text-lesser">
 					Administre los borradores de noticia que usted ha creado.
 				</p>
@@ -61,7 +61,7 @@
 						<div class="grid gap-2 {draft.image_url ? 'col-span-8' : 'col-span-12'}">
 							<div class="flex flex-col-reverse">
 								<header>
-									<h3 class="cabinet-heading font-semibold text-2xl">
+									<h3 class="heading-3">
 										<a href="/dashboard/{draft.id}/editor" class="link">
 											{draft.title}
 										</a>
@@ -82,7 +82,7 @@
 		<div class="grid gap-y-8 lg:(col-span-4 gap-y-4)">
 			<section class="dashboard-section">
 				<header>
-					<h2 class="cabinet-heading font-semibold text-3xl">Equipo</h2>
+				<H2 variant="page">Equipo</H2>
 					<p class="text-sm text-lesser-light dark:text-lesser">
 						Visualice los miembros de la plataforma.
 					</p>
@@ -93,7 +93,7 @@
 						<article class="flex items-center gap-4">
 							<Social.Avatar size="size-12" />
 							<div class="grid">
-								<h3 class="cabinet-heading font-semibold text-lg">
+								<h3 class="heading-3">
 									<a href="/profile/{member.display_name}" class="link">
 										{member.name}
 									</a>
@@ -109,7 +109,7 @@
 			</section>
 			<section class="dashboard-section">
 				<header>
-					<h2 class="cabinet-heading font-semibold text-3xl">Registros</h2>
+					<H2 variant="page">Registros</H2>
 					<p class="text-sm text-lesser-light dark:text-lesser">
 						Mantenganse al tanto de sus acciones.
 					</p>
@@ -135,10 +135,6 @@
 </main>
 
 <style>
-	.cabinet-heading {
-		--uno: 'font-cabinet text-summit-light dark:text-summit';
-	}
-
 	.dashboard-section {
 		--uno: 'p-4 border border-button-light dark:border-button';
 	}

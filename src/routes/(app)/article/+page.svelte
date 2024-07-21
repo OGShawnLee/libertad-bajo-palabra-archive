@@ -101,11 +101,11 @@
 		</article>
 		<aside class="col-span-4">
 			<CardCollection variant="column">
-				Más de <a class="link underline" href="/articles">LBP</a>
+				Más de <a class="link font-semibold underline" href="/articles">LBP</a>
 			</CardCollection>
 		</aside>
 	</div>
 	<CardCollection variant="row-collection" rows={2}>
-		Más en <a class="link underline" href="/articles">Nacionales</a>
+		Más en <a class="link font-semibold underline" href="/articles">Nacionales</a>
 	</CardCollection>
 </Main>

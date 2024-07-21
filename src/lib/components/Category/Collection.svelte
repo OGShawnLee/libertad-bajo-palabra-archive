@@ -8,7 +8,7 @@
 	export let bigger = false;
 	export let loading = false;
 
-	const font = bigger ? 'font-medium text-base' : 'text-sm';
+	const font = bigger ? 'font-medium text-sm' : 'text-xs';
 </script>
 
 {#if loading}
@@ -20,11 +20,11 @@
 	{@const reachLabel = GEOReachEnumeration[reach]}
 	{@const topicLabels = topics.map((topic) => TopicEnumeration[topic])}
 	<Container>
-		<span class="uppercase font-khand text-accent-light dark:text-accent {font}">
+		<span class="category text-accent-light dark:text-accent {font}">
 			{reachLabel}
 		</span>
 		{#each topicLabels as topicLabel (topicLabel)}
-			<span class="uppercase font-khand text-marque-light dark:text-marque {font}">
+			<span class="category text-marque-light dark:text-marque {font}">
 				{topicLabel}
 			</span>
 		{/each}
