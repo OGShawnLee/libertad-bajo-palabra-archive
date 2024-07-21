@@ -40,10 +40,10 @@
 					dignidad. Estamos a mano y en paz»
 				</Paragraph>
 			{/if}
-			<Icon.Root>
+			<Icon.Group>
 				<Time variant="relative" created_at={new Date('2024-07-19')} />
 				<Time reading={5} />
-			</Icon.Root>
+			</Icon.Group>
 		</div>
 	</article>
 {/if}
@@ -60,7 +60,7 @@
 						<div class="h-4 bg-button-light dark:bg-button"></div>
 						<div class="h-4 w-1/2 bg-button-light dark:bg-button"></div>
 					</div>
-					<Icon.Root>
+					<Icon.Group>
 						<Category.Group>
 							<div class="size-3 bg-button-light dark:bg-button"></div>
 							<div class="h-3 w-16 bg-button-light dark:bg-button"></div>
@@ -69,7 +69,7 @@
 							<div class="size-3 bg-button-light dark:bg-button"></div>
 							<div class="h-3 w-16 bg-button-light dark:bg-button"></div>
 						</Category.Group>
-					</Icon.Root>
+					</Icon.Group>
 				</div>
 			</div>
 		</div>
@@ -88,10 +88,10 @@
 						</h2>
 					</header>
 				</div>
-				<Icon.Root>
+				<Icon.Group>
 					<Time variant="relative" created_at={new Date('2024-07-19')} />
 					<Time reading={5} />
-				</Icon.Root>
+				</Icon.Group>
 			</div>
 		</article>
 	{/if}
@@ -111,10 +111,10 @@
 					</h2>
 				</header>
 			</div>
-			<Icon.Root>
+			<Icon.Group>
 				<Time variant="relative" created_at={new Date('2024-07-19')} />
 				<Time reading={5} />
-			</Icon.Root>
+			</Icon.Group>
 		</div>
 	</article>
 {/if}
