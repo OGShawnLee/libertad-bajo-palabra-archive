@@ -7,7 +7,7 @@
 	import { UserState } from '$lib/state';
 
 	export let variant: 'dashboard' | 'main' = 'main';
-	export let wrapper: "wrapper" | "wrapper-wide" = "wrapper";
+	export let wrapper: 'wrapper' | 'wrapper-wide' = 'wrapper';
 
 	const user = UserState.getContext();
 </script>
@@ -44,7 +44,8 @@
 			<div class="flex items-center gap-8">
 				<div class="flex items-center gap-8">
 					<SiteLogo variant="dashboard" />
-					<a href="/" class="link hidden text-sm sm:inline">Inicio</a>
+					<a href="/dashboard" class="link hidden text-sm sm:inline">Inicio</a>
+					<a href="/" class="link hidden text-sm sm:inline">Noticias</a>
 				</div>
 			</div>
 			<SiteMenu variant="dashboard">
