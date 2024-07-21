@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { GEOReachEnumeration, TopicEnumeration } from '$lib/schema/article';
-	import { Category, Log, Separator, Social, Time } from '$lib/components';
+	import { Category, Categories, Log, Separator, Social, Time } from '$lib/components';
 
 	export let data;
 </script>
@@ -11,7 +11,7 @@
 
 <main class="grid gap-8">
 	<h1 class="cabinet-heading font-extrabold text-4xl sm:text-5xl">Dashboard</h1>
-	<div class="grid items-start gap-4 lg:grid-cols-12">
+	<div class="grid items-start gap-4 gap-y-8 lg:(grid-cols-12 gap-y-4)">
 		<section
 			class="grid grid-cols-2 grid-cols-12 gap-4 sm:grid-cols-3 lg:(col-span-12 grid-cols-6)"
 		>
@@ -43,7 +43,7 @@
 				</p>
 			</header>
 			<Separator class="-mx-4 my-4" />
-			<div class="grid gap-4">
+			<div class="grid gap-8">
 				{#each data.drafts as draft (draft.id)}
 					<article
 						class="flex flex-col gap-4 items-center {draft.image_url
@@ -60,27 +60,16 @@
 							</div>
 						{/if}
 						<div class="grid gap-2 {draft.image_url ? 'col-span-8' : 'col-span-12'}">
-							<header>
-								<Category.Group>
-									<Category.Root
-										variant="geographic-reach"
-										size="text-sm"
-										label={GEOReachEnumeration[draft.geographic_reach]}
-									/>
-									{#each draft.topics as topic (topic)}
-										<Category.Root
-											variant="category"
-											label={TopicEnumeration[topic]}
-											size="text-sm"
-										/>
-									{/each}
-								</Category.Group>
-								<h3 class="cabinet-heading font-semibold text-2xl">
-									<a href="/dashboard/{draft.id}/editor" class="link">
-										{draft.title}
-									</a>
-								</h3>
-							</header>
+							<div class="flex flex-col-reverse">
+								<header>
+									<h3 class="cabinet-heading font-semibold text-2xl">
+										<a href="/dashboard/{draft.id}/editor" class="link">
+											{draft.title}
+										</a>
+									</h3>
+								</header>
+								<Categories reach={draft.geographic_reach} topics={draft.topics} />
+							</div>
 							<Time
 								variant="absolute"
 								created_at={draft.created_at}
@@ -91,7 +80,7 @@
 				{/each}
 			</div>
 		</section>
-		<div class="lg:col-span-4 grid gap-4">
+		<div class="grid gap-y-8 lg:(col-span-4 gap-y-4)">
 			<section class="dashboard-section">
 				<header>
 					<h2 class="cabinet-heading font-semibold text-3xl">Equipo</h2>
@@ -100,7 +89,7 @@
 					</p>
 				</header>
 				<Separator class="-mx-4 my-4" />
-				<div class="grid gap-4">
+				<div class="grid gap-8">
 					{#each data.members as member (member.id)}
 						<article class="flex items-center gap-4">
 							<Social.Avatar size="size-12" />
@@ -127,7 +116,7 @@
 					</p>
 				</header>
 				<Separator class="-mx-4 my-4" />
-				<div class="grid gap-4">
+				<div class="grid gap-8">
 					{#each data.logs as { id, action, article, created_at } (id)}
 						<Log {action} {article} {created_at} />
 					{/each}
