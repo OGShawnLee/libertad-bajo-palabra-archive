@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Editor from '$lib/editor';
-	import { GEOReachLabel } from '$lib/schema/article';
+	import { GEOReachEnumeration, TopicEnumeration } from '$lib/schema/article';
 	import { Select } from '$lib/components/Select';
 	import { Button, H1, H2, Input, Main, Select as OGSelect } from '$lib/components';
 	import { Control, Field, FieldErrors } from 'formsnap';
@@ -11,7 +11,8 @@
 	export let data;
 
 	const form = useSuperForm(data.form, {
-		validators: valibotClient(DraftSchema)
+		validators: valibotClient(DraftSchema),
+		dataType: 'json'
 	});
 	const { form: input, enhance } = form;
 
@@ -112,17 +113,33 @@
 							<Input.Label for={attrs.name} label="Alcance Geográfico" />
 							<Select.Root.Single
 								bind:value={$input['geographic-reach']}
-								enumeration={GEOReachLabel}
+								enumeration={GEOReachEnumeration}
 								let:items
 							>
-								<Select.Trigger placeholder="Alcance Geografico" icon="bxs-map" />
+								<Select.Trigger placeholder="Alcance Geografico" icon="bxs-map" {attrs} />
 								<Select.Content {items} />
 								<Select.Input name={attrs.name} />
 							</Select.Root.Single>
 						</Control>
 						<Input.Error />
 					</Field>
-					<OGSelect variant="categories" />
+					<Input.Group>
+						<Field {form} name="topics">
+							<Control let:attrs>
+								<Select.Root.Multiple
+									bind:values={$input.topics}
+									enumeration={TopicEnumeration}
+									let:items
+								>
+									<Input.Label for={attrs.name} label="Categorías" />
+									<Select.Trigger placeholder="Categorías" icon="bxs-category" {attrs} />
+									<Select.Content {items} multiple />
+									<Select.Input name={attrs.name} />
+								</Select.Root.Multiple>
+							</Control>
+							<Input.Error />
+						</Field>
+					</Input.Group>
 					<Input.Checkbox name="featured" label="Avenida Principal" />
 				</Input.Group>
 			</section>

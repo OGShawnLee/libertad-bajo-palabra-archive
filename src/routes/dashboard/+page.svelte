@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Log, Separator, Social, Time } from '$lib/components';
+	import { GEOReachEnumeration, TopicEnumeration } from '$lib/schema/article';
+	import { Category, Log, Separator, Social, Time } from '$lib/components';
 
 	export let data;
 </script>
@@ -11,7 +12,9 @@
 <main class="grid gap-8">
 	<h1 class="cabinet-heading font-extrabold text-4xl sm:text-5xl">Dashboard</h1>
 	<div class="grid items-start gap-4 lg:grid-cols-12">
-		<section class="grid grid-cols-2 grid-cols-12 gap-4 sm:grid-cols-3 lg:(col-span-12 grid-cols-6)">
+		<section
+			class="grid grid-cols-2 grid-cols-12 gap-4 sm:grid-cols-3 lg:(col-span-12 grid-cols-6)"
+		>
 			<h2 class="sr-only">Estadisticas</h2>
 			<section class="dashboard-section">
 				<header>
@@ -57,11 +60,27 @@
 							</div>
 						{/if}
 						<div class="grid gap-2 {draft.image_url ? 'col-span-8' : 'col-span-12'}">
-							<h3 class="cabinet-heading font-semibold text-2xl">
-								<a href="/dashboard/{draft.id}/editor" class="link">
-									{draft.title}
-								</a>
-							</h3>
+							<header>
+								<Category.Group>
+									<Category.Root
+										variant="geographic-reach"
+										size="text-sm"
+										label={GEOReachEnumeration[draft.geographic_reach]}
+									/>
+									{#each draft.topics as topic (topic)}
+										<Category.Root
+											variant="category"
+											label={TopicEnumeration[topic]}
+											size="text-sm"
+										/>
+									{/each}
+								</Category.Group>
+								<h3 class="cabinet-heading font-semibold text-2xl">
+									<a href="/dashboard/{draft.id}/editor" class="link">
+										{draft.title}
+									</a>
+								</h3>
+							</header>
 							<Time
 								variant="absolute"
 								created_at={draft.created_at}

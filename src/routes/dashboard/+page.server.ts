@@ -23,6 +23,8 @@ export async function load(event) {
         updated_at: true,
         image_url: true,
         image_label: true,
+        geographic_reach: true,
+        topics: true,
         author: {
           id: true,
           name: true,

@@ -43,8 +43,6 @@ export const actions = {
     const currentUser = auth.getAuthToken(event.cookies);
     const form = await superValidate(event, valibot(DraftSchema));
 
-    console.log(form.data);
-
     if (!form.valid) {
       return fail(400, { form: withFiles(form) });
     }
@@ -71,7 +69,6 @@ export const actions = {
 
     const updated = await updateDraft(form.data, event.params.id);
     if (updated.failed) return fail(500, { form: withFiles(form) });
-    return { form: withFiles(form) };
   }
 }
 
@@ -87,7 +84,8 @@ function findDraftWithOwnerCheck(draft_id: string, current_user_id: string) {
         "image-url": draft.image_url,
         "image-label": draft.image_label,
         "image-src": draft.image_src,
-        "geographic-reach": draft.geographic_reach
+        "geographic-reach": draft.geographic_reach,
+        topics: draft.topics
       }),
       not_found: e.op("not", e.op("exists", draft)),
       is_not_owner: e.op("not", e.op(draft.author.id, '=', e.uuid(current_user_id)))
@@ -113,7 +111,8 @@ function createDraft(data: DraftSchemaOutput, author_id: string) {
       image_key: data["image-key"],
       image_label: data["image-label"],
       image_src: data["image-src"],
-      geographic_reach: data["geographic-reach"]
+      geographic_reach: data["geographic-reach"],
+      topics: data.topics
     }).run(client))
 
     if (res.failed) {
@@ -152,7 +151,8 @@ function updateDraft(data: DraftSchemaOutput, id: string) {
         image_src: data["image-src"],
         image_label: data["image-label"],
         image_key: data["image-key"],
-        geographic_reach: data["geographic-reach"]
+        geographic_reach: data["geographic-reach"],
+        topics: data.topics
       },
       filter_single: { id }
     })).run(client));

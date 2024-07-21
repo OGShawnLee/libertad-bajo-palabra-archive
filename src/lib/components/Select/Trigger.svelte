@@ -2,7 +2,7 @@
 	import { Select } from 'bits-ui';
 	import { Icon } from '$lib/components/Icon';
 
-	export let attrs: Record<string, string> = {};
+	export let attrs: Record<string, string | undefined> = {};
 	export let placeholder: string;
 	export let icon: string;
 </script>

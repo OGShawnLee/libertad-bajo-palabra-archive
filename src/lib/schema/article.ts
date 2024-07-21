@@ -1,15 +1,67 @@
-import type { GEOReach } from "$lib/interfaces";
+import type { GEOReach, Topic } from "$lib/interfaces";
 import * as v from "valibot";
 import { getKeysOf, sanitize } from "$lib";
 
-export const GEOReachLabel: Record<GEOReach, string> = {
+export const GEOReachEnumeration: Record<GEOReach, string> = {
   INTERNATIONAL: "Internacional",
   NATIONAL: "Nacional",
   STATAL: "Estatal",
   LOCAL: "Local",
 };
-const GEOReachUnion = getKeysOf(GEOReachLabel);
+const GEOReachUnion = getKeysOf(GEOReachEnumeration);
 const GEOReachSchema = v.picklist(GEOReachUnion, "Alcance geográfico invalido.");
+
+export const TopicEnumeration: Record<Topic, string> = {
+  CRIME: "Crimen",
+  CULTURE: "Cultura",
+  ECONOMY: "Economía",
+  EDUCATION: "Educación",
+  ENTERNTAINMENT: "Entretenimiento",
+  ENVIRONMENT: "Medio Ambiente",
+  HEALTH: "Salud",
+  OTHER: "Otro",
+  POLITICS: "Política",
+  PRESS_RELEASE: "Comunicados",
+  SOCIETY: "Sociedad",
+  SCIENCE: "Ciencia",
+  SPORTS: "Deportes",
+  TECH: "Tecnología",
+};
+const TopicSchema = v.pipe(
+  v.array(
+    v.custom<Topic>(
+      (input) => typeof input === "string" && input in TopicEnumeration,
+      "Categoría debe ser uno de los valores permitidos."
+    ),
+    "Categorías deben ser una lista de categorias."
+  ),
+  v.check((input) => {
+    if (Array.isArray(input)) {
+      const unique = new Set(input);
+      return unique.size === input.length
+    }
+
+    return false;
+  }, "Las categoriías no puede contener duplicados"),
+  v.transform((input) => {
+    let output = input;
+
+    // WHEN OTHER IS NOT THE ONLY TOPIC, WE REMOVE IT
+    if (input.includes("OTHER") && input.length > 1) {
+      output = input.filter((topic) => topic !== "OTHER");
+    }
+
+    if (input.length > 3) {
+      output = input.slice(0, 3);
+    }
+
+    // ORDER ALPHABETICALLY BY LABEL (SPANISH)
+    return output.sort((a, b) => TopicEnumeration[a].localeCompare(TopicEnumeration[b]));
+  }),
+  v.minLength(1, "Debe seleccionar al menos una categoría"),
+  v.maxLength(3, "No puede seleccionar más de 3 categorías"),
+);
+
 
 const ImageSchema = v.pipe(
   v.instance(File, "Imagen debe ser un archivo."),
@@ -59,6 +111,7 @@ export const DraftSchema = v.object({
       v.maxLength(64, "Fuente debe tener menos de 64 caracteres.")
     )),
   "geographic-reach": v.nullable(GEOReachSchema, "NATIONAL"),
+  "topics": TopicSchema,
 });
 
 export type DraftSchemaOutput = v.InferOutput<typeof DraftSchema>;

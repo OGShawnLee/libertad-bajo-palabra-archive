@@ -78,6 +78,7 @@ module default {
   }
 
   scalar type GEOReach extending enum<INTERNATIONAL, NATIONAL, STATAL, LOCAL>;
+  scalar type Topic extending enum<CRIME, CULTURE, EDUCATION, ECONOMY, ENVIRONMENT, ENTERNTAINMENT, HEALTH, OTHER, POLITICS, PRESS_RELEASE, SOCIETY, SCIENCE, SPORTS, TECH>;
 
   type Draft {
     required author: User;
@@ -101,6 +102,12 @@ module default {
     }
     required geographic_reach: GEOReach {
       default := GEOReach.NATIONAL;
+    }
+    required topics: array<Topic> {
+      constraint expression on (
+        len(__subject__) > 0 and len(__subject__) < 4
+      );
+      default := [Topic.OTHER];
     }
     required created_at: datetime {
       rewrite insert using (std::datetime_of_statement());
