@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { GEOReach, Topic } from '$lib/interfaces';
 	import Image from '$lib/components/Image.svelte';
 	import Paragraph from '$lib/components/Text/Paragraph.svelte';
 	import Time from '$lib/components/Time.svelte';
@@ -8,9 +9,9 @@
 	export let variant: 'large' | 'medium' | 'small' | 'smallest';
 	export let preview = false;
 	export let article = {
-		'geographic-reach': 'Nacional',
-		topics: ['Politica']
-	};
+		'geographic-reach': 'NATIONAL',
+		topics: ['POLITICS']
+	} as { 'geographic-reach': GEOReach; topics: Topic[] };
 	export let loading = false;
 </script>
 
@@ -19,12 +20,7 @@
 		<Image variant="image" />
 		<div class="px-4 grid gap-3">
 			<div>
-				<Category.Group>
-					<Category.Root variant="geographic-reach" label={article['geographic-reach']} />
-					{#each article.topics as topic (topic)}
-						<Category.Root variant="category" label={topic} />
-					{/each}
-				</Category.Group>
+				<Category.Collection bigger reach={article['geographic-reach']} topics={article.topics} />
 				<header>
 					<h2 class="heading text-3xl">
 						<a href="/article" class="link">
@@ -44,10 +40,10 @@
 					dignidad. Estamos a mano y en paz»
 				</Paragraph>
 			{/if}
-			<Icon.Group>
+			<Icon.Root>
 				<Time variant="relative" created_at={new Date('2024-07-19')} />
 				<Time reading={5} />
-			</Icon.Group>
+			</Icon.Root>
 		</div>
 	</article>
 {/if}
@@ -57,26 +53,23 @@
 		<div class="w-full grid gap-4 animate-pulse">
 			<div class="bg-button-light dark:bg-button aspect-3/2"></div>
 			<div class="px-4 grid gap-3">
-				<Category.Group>
-					<div class="h-2.5 w-10 bg-accent-light/35 dark:bg-accent/35"></div>
-					<div class="h-2.5 w-10 bg-marque-light/35 dark:bg-marque/35"></div>
-				</Category.Group>
+				<Category.Collection loading />
 				<div class="grid gap-4">
 					<div class="grid gap-2">
 						<div class="h-4 bg-button-light dark:bg-button"></div>
 						<div class="h-4 bg-button-light dark:bg-button"></div>
 						<div class="h-4 w-1/2 bg-button-light dark:bg-button"></div>
 					</div>
-					<Icon.Group>
+					<Icon.Root>
 						<Category.Group>
 							<div class="size-3 bg-button-light dark:bg-button"></div>
-							<h-2 class="h-3 w-16 bg-button-light dark:bg-button"></h-2>
+							<div class="h-3 w-16 bg-button-light dark:bg-button"></div>
 						</Category.Group>
 						<Category.Group>
 							<div class="size-3 bg-button-light dark:bg-button"></div>
-							<h-2 class="h-3 w-16 bg-button-light dark:bg-button"></h-2>
+							<div class="h-3 w-16 bg-button-light dark:bg-button"></div>
 						</Category.Group>
-					</Icon.Group>
+					</Icon.Root>
 				</div>
 			</div>
 		</div>
@@ -85,16 +78,7 @@
 			<Image variant="image" />
 			<div class="px-4 grid gap-3">
 				<div>
-					<Category.Group>
-						<Category.Root
-							variant="geographic-reach"
-							label={article['geographic-reach']}
-							size="text-sm"
-						/>
-						{#each article.topics as topic (topic)}
-							<Category.Root variant="category" label={topic} size="text-sm" />
-						{/each}
-					</Category.Group>
+					<Category.Collection bigger reach={article['geographic-reach']} topics={article.topics} />
 					<header>
 						<h2 class="heading text-lg">
 							<a href="/article" class="link">
@@ -104,10 +88,10 @@
 						</h2>
 					</header>
 				</div>
-				<Icon.Group>
+				<Icon.Root>
 					<Time variant="relative" created_at={new Date('2024-07-19')} />
 					<Time reading={5} />
-				</Icon.Group>
+				</Icon.Root>
 			</div>
 		</article>
 	{/if}
@@ -117,16 +101,7 @@
 	<article class="grid gap-3">
 		<div class="px-4 grid gap-3">
 			<div>
-				<Category.Group>
-					<Category.Root
-						variant="geographic-reach"
-						label={article['geographic-reach']}
-						size="text-sm"
-					/>
-					{#each article.topics as topic (topic)}
-						<Category.Root variant="category" label={topic} size="text-sm" />
-					{/each}
-				</Category.Group>
+				<Category.Collection reach={article['geographic-reach']} topics={article.topics} />
 				<header>
 					<h2 class="heading">
 						<a href="/article" class="link">
@@ -136,10 +111,10 @@
 					</h2>
 				</header>
 			</div>
-			<Icon.Group>
+			<Icon.Root>
 				<Time variant="relative" created_at={new Date('2024-07-19')} />
 				<Time reading={5} />
-			</Icon.Group>
+			</Icon.Root>
 		</div>
 	</article>
 {/if}

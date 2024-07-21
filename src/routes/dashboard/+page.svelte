@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { GEOReachEnumeration, TopicEnumeration } from '$lib/schema/article';
-	import { Category, Categories, Log, Separator, Social, Time } from '$lib/components';
+	import { Category, Log, Separator, Social, Time } from '$lib/components';
 
 	export let data;
 </script>
@@ -68,7 +67,7 @@
 										</a>
 									</h3>
 								</header>
-								<Categories reach={draft.geographic_reach} topics={draft.topics} />
+								<Category.Collection reach={draft.geographic_reach} topics={draft.topics} />
 							</div>
 							<Time
 								variant="absolute"

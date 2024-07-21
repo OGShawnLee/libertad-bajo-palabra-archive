@@ -24,10 +24,7 @@
 		<article class="col-span-8 grid gap-10">
 			<div class="px-4">
 				<!-- ARTICLE-TAGS -->
-				<Category.Group>
-					<Category.Root variant="geographic-reach" label="Internacional" size="text-base" />
-					<Category.Root variant="category" label="Politica" size="text-base" />
-				</Category.Group>
+				<Category.Collection bigger reach="INTERNATIONAL" topics={['POLITICS']} />
 				<!-- ARTICLE-HEADING -->
 				<header class="grid gap-4">
 					<H1 variant="content-page">
@@ -45,8 +42,8 @@
 								</span>
 							</div>
 							<Icon.Group>
-								<Time variant="absolute" created_at={new Date("2024-07-19")} />
-								<Time variant="absolute" updated_at={new Date("2024-07-19")} />
+								<Time variant="absolute" created_at={new Date('2024-07-19')} />
+								<Time variant="absolute" updated_at={new Date('2024-07-19')} />
 							</Icon.Group>
 						</div>
 						<div class="ml-auto flex items-center gap-2">

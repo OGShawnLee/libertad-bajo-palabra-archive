@@ -17,10 +17,11 @@ export default defineConfig({
 			'article-collection': 'grid gap-5 sm:grid-cols-2 lg:grid-cols-4',
 			wrapper:
 				'px-4 sm:max-w-xl sm:px-0 md:max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl mx-auto',
-				"wrapper-wide": "px-4 max-w-7xl mx-auto",
+			"wrapper-wide": "px-4 max-w-7xl mx-auto",
 			button: "bg-transparent outline-none border border-button-light dark:border-button focus:(border-summit-light dark:border-summit)",
 			"button--main": "bg-summit-light dark:bg-summit text-ground-light dark:text-ground",
 			"button--main-rectangle": "px-8 flex items-center justify-center uppercase font-medium text-lg text-ground-light dark:text-ground tracking-widest",
+
 			"fixed-center": "fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2",
 			"form-vertical": "grid gap-8",
 			heading: "font-semibold font-khand text-summit-light dark:text-summit",
@@ -31,6 +32,9 @@ export default defineConfig({
 			'select-n-text-area': 'bg-transparent',
 
 			"text-as-lesser": "text-sm text-lesser-light dark:text-lesser",
+
+			"flex-x-2": "flex items-center gap-x-2",
+			"flex-x-4": "flex items-center gap-x-4",
 
 			"tip-tap-bold": "font-semibold text-summit-light dark:text-summit",
 			"tip-tap-heading": "heading text-3xl",

@@ -4,7 +4,7 @@
 		ColumnCollection,
 		Category,
 		H1,
-    H2,
+		H2,
 		Icon,
 		Image,
 		Main,
@@ -15,7 +15,8 @@
 
 <svelte:head>
 	<title>
-		Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno el 25 de julio y otro el 25 de octubre
+		Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno el 25
+		de julio y otro el 25 de octubre
 	</title>
 </svelte:head>
 
@@ -23,19 +24,16 @@
 	<div class="flex flex-col place-items-start gap-10 lg:(grid grid-cols-12)">
 		<article class="col-span-8 grid gap-10">
 			<div class="px-4">
-				<Category.Root variant="column" label="Viernes Contemporaneo" href="/columns/column"/>
+				<Category.Column column="Viernes Contemporaneo" href="/columns/column" size="medium" />
 				<!-- ARTICLE-HEADING -->
 				<header class="grid gap-4">
 					<div>
-						<H1 variant="article-page">
+						<H1 variant="content-page">
 							Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños,
 							uno el 25 de julio y otro el 25 de octubre
 						</H1>
 						<!-- ARTICLE-TAGS -->
-						<Category.Group>
-							<Category.Root variant="geographic-reach" label="Nacional" size="text-base" />
-							<Category.Root variant="category" label="Sociedad" size="text-base" />
-						</Category.Group>
+						<Category.Collection bigger reach="NATIONAL" topics={['SOCIETY']} />
 					</div>
 					<div class="flex items-center gap-8 flex-wrap">
 						<div>
@@ -48,17 +46,15 @@
 								</span>
 							</div>
 							<Icon.Group>
-								<Time variant="absolute" size="sm" label="Publicado" />
-								<Time variant="absolute" size="sm" label="Actualizado" />
+								<Time variant="absolute" created_at={new Date('2024-07-19')} />
+								<Time variant="absolute" updated_at={new Date('2024-07-20')} />
 							</Icon.Group>
 						</div>
 						<div class="ml-auto flex items-center gap-2">
 							<Button.Square size="10" icon="bxs-bookmark">
 								<Paragraph>
 									Añadir a
-									<a href="/bookmarks" class="link font-medium">
-										Marcadores
-									</a>
+									<a href="/bookmarks" class="link font-medium"> Marcadores </a>
 								</Paragraph>
 							</Button.Square>
 							<Button.Square size="10" icon="bxs-cog" label="Editar Columna" />
@@ -153,7 +149,7 @@
 			<ColumnCollection variant="column">
 				<div class="grid">
 					<span>Más en</span>
-					<Category.Root variant="column" label="Viernes Contemporaneo" href="/columns/column" size="text-2xl md:text-3xl"/>
+					<Category.Column column="Viernes Contemporaneo" href="/columns/column" size="large" />
 				</div>
 			</ColumnCollection>
 		</aside>

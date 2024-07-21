@@ -19,17 +19,14 @@
 		</div>
 		<div class="col-span-6 grid gap-3">
 			<div>
-				<Category.Root variant="column" label={column} />
+				<Category.Column {column} size="medium" />
 				<h3 class="heading text-2xl sm:text-base lg:text-3xl">
 					<a href="/column" class="link">
 						Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno
 						el 25 de julio y otro el 25 de octubre
 					</a>
 				</h3>
-				<Category.Group>
-					<Category.Root variant="geographic-reach" label="Nacional" size="text-sm" />
-					<Category.Root variant="category" label={'Sociedad'} size="text-sm" />
-				</Category.Group>
+				<Category.Collection bigger reach={'NATIONAL'} topics={['SOCIETY']} />
 			</div>
 			<span>
 				<span class="text-sm">Por</span>
@@ -53,17 +50,14 @@
 		/>
 		<div class="grid gap-3">
 			<div>
-				<Category.Root variant="column" label={column} />
+				<Category.Column {column} size="medium" />
 				<h3 class="heading text-3xl lg:text-2xl xl:text-3xl">
 					<a href="/column" class="link">
 						Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno
 						el 25 de julio y otro el 25 de octubre
 					</a>
 				</h3>
-				<Category.Group>
-					<Category.Root variant="geographic-reach" label="Nacional" size="text-sm" />
-					<Category.Root variant="category" label={'Sociedad'} size="text-sm" />
-				</Category.Group>
+				<Category.Collection bigger reach={'NATIONAL'} topics={['SOCIETY']} />
 			</div>
 			<span>
 				<span class="text-sm">Por</span>
@@ -84,7 +78,7 @@
 		<div class="w-full grid gap-4 animate-pulse">
 			<div class="bg-button-light dark:bg-button aspect-3/2"></div>
 			<div class="grid gap-3">
-				<div class="h-3 w-36 bg-column-light/35 dark:bg-column/35"></div>
+				<Category.Column loading />
 				<div class="grid gap-4">
 					<div class="grid gap-2.5">
 						<div class="grid gap-2">
@@ -92,10 +86,7 @@
 							<div class="h-4 bg-button-light dark:bg-button"></div>
 							<div class="h-4 w-1/2 bg-button-light dark:bg-button"></div>
 						</div>
-						<Category.Group>
-							<div class="h-2.5 w-10 bg-accent-light/35 dark:bg-accent/35"></div>
-							<div class="h-2.5 w-10 bg-marque-light/35 dark:bg-marque/35"></div>
-						</Category.Group>
+						<Category.Collection loading />
 					</div>
 					<div class="flex gap-2">
 						<div class="h-3 w-6 bg-button-light dark:bg-button"></div>
@@ -122,17 +113,14 @@
 			/>
 			<div class="grid gap-3">
 				<div>
-					<Category.Root variant="column" label={column} />
+					<Category.Column {column} />
 					<h3 class="heading text-lg">
 						<a href="/column" class="link">
 							Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños,
 							uno el 25 de julio y otro el 25 de octubre
 						</a>
 					</h3>
-					<Category.Group>
-						<Category.Root variant="geographic-reach" label="Nacional" size="text-sm" />
-						<Category.Root variant="category" label={'Sociedad'} size="text-sm" />
-					</Category.Group>
+					<Category.Collection reach={'NATIONAL'} topics={['SOCIETY']} />
 				</div>
 				<span>
 					<span class="text-sm">Por</span>
@@ -153,17 +141,14 @@
 	<article class="grid gap-4">
 		<div class="grid gap-3">
 			<div>
-				<Category.Root variant="column" label={column} size="text-sm" />
+				<Category.Column {column} />
 				<h3 class="heading text-lg sm:text-base md:text-base lg:text-lg">
 					<a href="/column" class="link">
 						Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno
 						el 25 de julio y otro el 25 de octubre
 					</a>
 				</h3>
-				<Category.Group>
-					<Category.Root variant="geographic-reach" label="Nacional" size="text-xs" />
-					<Category.Root variant="category" label={'Sociedad'} size="text-xs" />
-				</Category.Group>
+				<Category.Collection reach={'NATIONAL'} topics={['SOCIETY']} />
 			</div>
 			<span class="text-sm">
 				<span class="text-sm">Por</span>

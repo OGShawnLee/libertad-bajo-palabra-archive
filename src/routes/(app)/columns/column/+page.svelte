@@ -13,10 +13,10 @@
 	<div class="flex flex-col place-items-start gap-10 lg:(grid grid-cols-12)">
 		<div class="col-span-8 grid gap-4">
 			<header>
-				<Category.Root label="Columna" variant="column" />
-				<H1 variant="article-page">Viernes Contemporaneo</H1>
+				<Category.Column column="Columna" size="medium" />
+				<H1 variant="page">Viernes Contemporaneo</H1>
 			</header>
-      			<section class="grid gap-4">
+			<section class="grid gap-4">
 				<H2 variant="hidden">Autor</H2>
 				<div class="flex items-center gap-4">
 					<Avatar.Root class="size-16 overflow-hidden">
