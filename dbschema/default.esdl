@@ -77,6 +77,8 @@ module default {
     );
   }
 
+  scalar type GEOReach extending enum<INTERNATIONAL, NATIONAL, STATAL, LOCAL>;
+
   type Draft {
     required author: User;
     required title: str {
@@ -96,6 +98,9 @@ module default {
       constraint min_len_value(3);
       constraint max_len_value(64);
       default := "WEB";
+    }
+    required geographic_reach: GEOReach {
+      default := GEOReach.NATIONAL;
     }
     required created_at: datetime {
       rewrite insert using (std::datetime_of_statement());

@@ -1,6 +1,8 @@
-<script>
+<script lang="ts">
 	import Editor from '$lib/editor';
-	import { Button, H1, H2, Input, Main, Select } from '$lib/components';
+	import { GEOReachLabel } from '$lib/schema/article';
+	import { Select } from '$lib/components/Select';
+	import { Button, H1, H2, Input, Main, Select as OGSelect } from '$lib/components';
 	import { Control, Field, FieldErrors } from 'formsnap';
 	import { DraftSchema } from '$lib/schema/article';
 	import { valibotClient } from 'sveltekit-superforms/adapters';
@@ -66,9 +68,9 @@
 				<Field {form} name="image">
 					<Input.Root>
 						<Input.Uploader
-						bind:files={$files}
-						imageURL={$input['image-url']}
-						imageKey={$input['image-key']}
+							bind:files={$files}
+							imageURL={$input['image-url']}
+							imageKey={$input['image-key']}
 						/>
 						<Input.Error />
 					</Input.Root>
@@ -105,8 +107,22 @@
 			<section class="grid gap-10">
 				<H2>Categorización</H2>
 				<Input.Group>
-					<Select variant="geographic-reach" />
-					<Select variant="categories" />
+					<Field {form} name="geographic-reach">
+						<Control let:attrs>
+							<Input.Label for={attrs.name} label="Alcance Geográfico" />
+							<Select.Root.Single
+								bind:value={$input['geographic-reach']}
+								enumeration={GEOReachLabel}
+								let:items
+							>
+								<Select.Trigger placeholder="Alcance Geografico" icon="bxs-map" />
+								<Select.Content {items} />
+								<Select.Input name={attrs.name} />
+							</Select.Root.Single>
+						</Control>
+						<Input.Error />
+					</Field>
+					<OGSelect variant="categories" />
 					<Input.Checkbox name="featured" label="Avenida Principal" />
 				</Input.Group>
 			</section>

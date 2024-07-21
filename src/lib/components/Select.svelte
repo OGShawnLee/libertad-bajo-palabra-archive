@@ -22,7 +22,7 @@
 	/>
 {/if}
 
-{#if variant === 'geographic-reach'}
+{#if variant === 'categories'}
 	{@const items = [
 		{ value: 'SCIENCE', label: 'Ciencia' },
 		{ value: 'CRIME', label: 'Crimen' },

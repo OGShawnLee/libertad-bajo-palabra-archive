@@ -1,5 +1,15 @@
+import type { GEOReach } from "$lib/interfaces";
 import * as v from "valibot";
-import { sanitize } from "$lib";
+import { getKeysOf, sanitize } from "$lib";
+
+export const GEOReachLabel: Record<GEOReach, string> = {
+  INTERNATIONAL: "Internacional",
+  NATIONAL: "Nacional",
+  STATAL: "Estatal",
+  LOCAL: "Local",
+};
+const GEOReachUnion = getKeysOf(GEOReachLabel);
+const GEOReachSchema = v.picklist(GEOReachUnion, "Alcance geográfico invalido.");
 
 const ImageSchema = v.pipe(
   v.instance(File, "Imagen debe ser un archivo."),
@@ -48,6 +58,7 @@ export const DraftSchema = v.object({
       v.minLength(3, "Fuente debe tener al menos 3 caracteres."),
       v.maxLength(64, "Fuente debe tener menos de 64 caracteres.")
     )),
+  "geographic-reach": v.nullable(GEOReachSchema, "NATIONAL"),
 });
 
 export type DraftSchemaOutput = v.InferOutput<typeof DraftSchema>;

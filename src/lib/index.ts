@@ -37,6 +37,14 @@ export const formatter = new Intl.DateTimeFormat('es-MX', {
 	day: '2-digit'
 });
 
+export function getEntriesOf<T extends object>(object: T) {
+	return Object.entries(object) as [keyof T, T[keyof T]][];
+}
+
+export function getKeysOf<T extends object>(obj: T): (keyof T)[] {
+	return Object.keys(obj) as (keyof T)[];
+}
+
 export function isNullish(data: unknown): data is null | undefined {
 	return data === null || data === undefined;
 }
