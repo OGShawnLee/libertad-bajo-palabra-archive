@@ -1,5 +1,5 @@
 <script>
-	import { H1, Log, Table } from '$lib/components';
+	import { Dashboard, H1, Table } from '@components';
 
 	export let data;
 </script>
@@ -19,15 +19,10 @@
 			</Table.Row>
 		</thead>
 		<tbody>
-			{#each data.logs as { id, action, record, created_at } (id)}
-				<Log variant="table-row" {action} {record} {created_at} />
+			{#each data.logs as log (log.id)}
+				<Dashboard.Log variant="table-row" {log} />
 			{/each}
 		</tbody>
 	</Table.Root>
 </main>
 
-<style>
-	.cabinet-heading {
-		--uno: 'font-cabinet text-summit-light dark:text-summit';
-	}
-</style>

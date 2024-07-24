@@ -1,8 +1,9 @@
 <script lang="ts">
-	import type { Action, Log } from '@interfaces';
-	import Time from './Time.svelte';
-	import { Icon } from './Icon';
-	import { Table } from './Table';
+	import type { Action } from '@interfaces';
+	import Time from '@components/Time.svelte';
+	import { Icon } from '@components/Icon';
+	import { Table } from '@components/Table';
+	import { f } from '$lib';
 
 	export let log: {
 		id: string;
@@ -67,7 +68,12 @@
 		</Table.Cell>
 		{#if log.record}
 			<Table.Cell span="col-span-8" class="flex items-center">
-				<a href="/dashboard/{log.record.id}/editor" class="link font-medium">
+				<a
+					href={log.record.is_article
+						? '/article/' + log.record.id
+						: f('/dashboard/{0}/editor', log.record.id)}
+					class="link font-medium"
+				>
 					{log.record.title}
 				</a>
 			</Table.Cell>

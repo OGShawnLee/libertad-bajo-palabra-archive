@@ -1,16 +1,5 @@
 <script lang="ts">
-	import {
-		Button,
-		Card,
-		Category,
-		Dashboard,
-		H1,
-		H2,
-		Log,
-		Separator,
-		Social,
-		Time
-	} from '@components';
+	import { Button, Card, Category, Dashboard, H1, H2, Separator, Social, Time } from '@components';
 	import { enhance } from '$app/forms';
 
 	export let data;
@@ -119,7 +108,7 @@
 			<Dashboard.Section title="Registros" subtitle="Mantengase al tanto de sus acciones.">
 				<div class="grid gap-8">
 					{#each data.logs as log (log.id)}
-						<Log {log} />
+						<Dashboard.Log {log} />
 					{/each}
 				</div>
 				<Separator class="-mx-8 my-4" />

@@ -11,7 +11,6 @@ export { default as H2 } from './H2.svelte';
 export { Icon } from './Icon';
 export { Input } from './Input';
 export { default as Image } from './Image.svelte';
-export { default as Log } from './Log.svelte';
 export { default as Main } from './Main.svelte';
 export { default as Paragraph } from './Text/Paragraph.svelte';
 export { default as Select } from './Select.svelte';
