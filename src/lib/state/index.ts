@@ -1,4 +1,4 @@
-import type { CurrentUser } from "$lib/server/auth";
-import { createGlobalState } from "$lib";
+import type { CurrentUser } from '$lib/server/auth';
+import { createGlobalState } from '$lib';
 
-export const UserState = createGlobalState<CurrentUser | null>("user");
+export const UserState = createGlobalState<CurrentUser | null>('user');

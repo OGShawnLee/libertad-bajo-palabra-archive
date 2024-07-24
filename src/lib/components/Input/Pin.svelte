@@ -11,7 +11,12 @@
 	$: value = innerValue.join('');
 </script>
 
-<PinInput.Root bind:value={innerValue} class="flex items-center justify-between" {type} placeholder="0">
+<PinInput.Root
+	bind:value={innerValue}
+	class="flex items-center justify-between"
+	{type}
+	placeholder="0"
+>
 	<div class="contents sm:(flex gap-2)">
 		<PinInput.Input class="pin" required />
 		<PinInput.Input class="pin" required />

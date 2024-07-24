@@ -1,6 +1,6 @@
 <script lang="ts">
 	export let height: 'h-10' | 'h-12';
-  export let text = "";
+	export let text = '';
 	export let type: 'button' | 'submit' = 'button';
 	export let main = false;
 </script>
@@ -13,5 +13,5 @@
 	{type}
 	on:click
 >
-	<slot> {text} </slot> 
+	<slot>{text}</slot>
 </button>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Content from './Tooltip.svelte';
-	import type { Builder } from "bits-ui"
+	import type { Builder } from 'bits-ui';
 	import { Tooltip, builderActions, getAttrs } from 'bits-ui';
 	import { Icon } from '$lib/components/Icon';
 	import { Paragraph } from '..';
@@ -10,7 +10,7 @@
 	export let icon: string;
 	export let size: '10' | '12';
 	export let label = '';
-	export let type: "button" | "submit" = "button";
+	export let type: 'button' | 'submit' = 'button';
 	export let builders: Builder[] = [];
 </script>
 
@@ -18,7 +18,7 @@
 	<Tooltip.Trigger asChild let:builder>
 		{#if href}
 			<a
-				class="button button-square-{size} {main ? "button--main" : "button--side"}"
+				class="button button-square-{size} {main ? 'button--main' : 'button--side'}"
 				{href}
 				use:builder.action
 				use:builderActions={{ builders }}
@@ -29,7 +29,7 @@
 			</a>
 		{:else}
 			<button
-				class="button button-square-{size} {main ? "button--main" : "button--side"}"
+				class="button button-square-{size} {main ? 'button--main' : 'button--side'}"
 				{type}
 				use:builder.action
 				use:builderActions={{ builders }}
@@ -52,6 +52,6 @@
 
 <style>
 	.button--side {
-		--uno: "text-lesser-light dark:text-lesser focus:(text-summit-light dark:text-summit) hover:(text-summit-light dark:text-summit)"
-	}	
+		--uno: 'text-lesser-light dark:text-lesser focus:(text-summit-light dark:text-summit) hover:(text-summit-light dark:text-summit)';
+	}
 </style>

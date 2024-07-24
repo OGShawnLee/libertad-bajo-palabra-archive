@@ -1,11 +1,11 @@
 <script lang="ts">
-	import Image from "../Image.svelte";
-  import Label from "./Label.svelte";
-  import Root from "./Root.svelte";
-  import { Button } from "../Button";
-  import { Icon } from "../Icon";
+	import Image from '../Image.svelte';
+	import Label from './Label.svelte';
+	import Root from './Root.svelte';
+	import { Button } from '../Button';
+	import { Icon } from '../Icon';
 
-  export let files: FileList;
+	export let files: FileList;
 	export let imageURL: string | null;
 	export let imageKey: string | null;
 
@@ -44,23 +44,23 @@
 </script>
 
 <Root>
-  <Label for="image" label="Imagen" hidden />
-  {#if imagePathURL}
-    <Image variant="image" src={imagePathURL} />
-  {/if}
+	<Label for="image" label="Imagen" hidden />
+	{#if imagePathURL}
+		<Image variant="image" src={imagePathURL} />
+	{/if}
 	<Button.Rectangle height="h-12" on:click={() => inputRef.click()}>
-		{imagePathURL ? "Cambiar" : "Subir"} Imagen
+		{imagePathURL ? 'Cambiar' : 'Subir'} Imagen
 		<Icon.Icon icon="bxs-image-add ml-auto text-lesser-light dark:text-lesser" />
 	</Button.Rectangle>
 	<input type="hidden" name="image-key" value={imageKey} />
 	<input type="hidden" name="image-url" value={imageURL} />
-  <input
-    class="hidden"
-    type="file"
-    id="image"
-    name="image"
-    accept="image/jpg, image/jpeg, image/png, image/webp"
-    bind:this={inputRef}
-    bind:files
-  />
+	<input
+		class="hidden"
+		type="file"
+		id="image"
+		name="image"
+		accept="image/jpg, image/jpeg, image/png, image/webp"
+		bind:this={inputRef}
+		bind:files
+	/>
 </Root>

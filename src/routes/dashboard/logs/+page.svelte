@@ -25,4 +25,3 @@
 		</tbody>
 	</Table.Root>
 </main>
-

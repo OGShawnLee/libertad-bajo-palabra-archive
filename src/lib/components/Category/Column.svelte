@@ -5,7 +5,11 @@
 	export let size: 'small' | 'medium' | 'large' = 'small';
 
 	const font =
-		size === 'small' ? 'text-xs' : size === 'medium' ? 'font-medium text-sm' : 'text-2xl md:text-3xl';
+		size === 'small'
+			? 'text-xs'
+			: size === 'medium'
+				? 'font-medium text-sm'
+				: 'text-2xl md:text-3xl';
 </script>
 
 {#if loading}
@@ -14,7 +18,7 @@
 	<svelte:element
 		this={href ? 'a' : 'span'}
 		class="category text-column-light dark:text-column {font}"
-    class:category--link={href !== null}
+		class:category--link={href !== null}
 		{href}
 	>
 		{column}

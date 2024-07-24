@@ -17,7 +17,8 @@
 			element,
 			editorProps: {
 				attributes: {
-					class: 'px-4 py-3 grid gap-4 border border-t-0 border-button-light dark:border-button outline-none'
+					class:
+						'px-4 py-3 grid gap-4 border border-t-0 border-button-light dark:border-button outline-none'
 				}
 			},
 			extensions: [

@@ -1,3 +1,3 @@
 <div class="grid gap-5">
-  <slot />
+	<slot />
 </div>

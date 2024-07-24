@@ -1,10 +1,10 @@
 <script lang="ts">
 	import H2 from './H2.svelte';
-	import InfiniteLoading from "svelte-infinite-loading"
+	import InfiniteLoading from 'svelte-infinite-loading';
 	import { Card } from './Card';
 	import { Icon } from './Icon';
 
-	export let variant: 'grid-3-4' | "4-columns"  | 'column' | 'row-collection';
+	export let variant: 'grid-3-4' | '4-columns' | 'column' | 'row-collection';
 	export let title = '';
 	export let rows = 1;
 	export let loading = false;
@@ -31,7 +31,7 @@
 		</div>
 	{/if}
 
-	{#if variant === "4-columns"}
+	{#if variant === '4-columns'}
 		<div class="article-collection place-items-start">
 			<!-- WE WOULD USE THIS MANUALLY IN CONVINATION WITH OTHERS -->
 			{#each ['Viernes Contemporaneo', 'Informe Rojo', 'Linea Caliente', 'Prosa Aprisa'] as column (column)}

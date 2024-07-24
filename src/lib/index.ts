@@ -1,13 +1,11 @@
-import type { Writable } from "svelte/store";
-import _sanitize from "sanitize-html";
-import { getContext, setContext } from "svelte";
-import { writable } from "svelte/store";
+import type { Writable } from 'svelte/store';
+import _sanitize from 'sanitize-html';
+import { getContext, setContext } from 'svelte';
+import { writable } from 'svelte/store';
 
-export type Result<Data, Error> = { failed: true, error: Error } | { failed: false, data: Data };
+export type Result<Data, Error> = { failed: true; error: Error } | { failed: false; data: Data };
 
-export function createGlobalState<State>(
-	name: string
-) {
+export function createGlobalState<State>(name: string) {
 	return {
 		mount(value: State) {
 			const state = writable(value);
@@ -16,16 +14,16 @@ export function createGlobalState<State>(
 		getContext() {
 			return getContext(name) as Writable<State | null>;
 		}
-	}
+	};
 }
 
 // FORMAT STRING
 export function f(str: string, ...args: any[]) {
-	return str.replace(/{(\d+)}/g, (match, number) => {
-		return typeof args[number] !== 'undefined'
-			? args[number]
-			: match
-	}).trim();
+	return str
+		.replace(/{(\d+)}/g, (match, number) => {
+			return typeof args[number] !== 'undefined' ? args[number] : match;
+		})
+		.trim();
 }
 
 export const formatter = new Intl.DateTimeFormat('es-MX', {
@@ -50,17 +48,17 @@ export function isNullish(data: unknown): data is null | undefined {
 }
 
 export function join(base: string, ...additional: string[]) {
-	return [base, ...additional].join(" ").trim();
+	return [base, ...additional].join(' ').trim();
 }
 
 export function sanitize(content: string) {
 	return _sanitize(content, {
-		allowedTags: ["blockquote", "em", "h2", "p", "s", "strong", "u"],
+		allowedTags: ['blockquote', 'em', 'h2', 'p', 's', 'strong', 'u'],
 		allowedClasses: {
-			blockquote: ["tip-tap-blockquote"],
-			h2: ["tip-tap-heading"],
-			p: ["tip-tap-paragraph"],
-			strong: ["tip-tap-bold"],
+			blockquote: ['tip-tap-blockquote'],
+			h2: ['tip-tap-heading'],
+			p: ['tip-tap-paragraph'],
+			strong: ['tip-tap-bold']
 		}
 	});
 }

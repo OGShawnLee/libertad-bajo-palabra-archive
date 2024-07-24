@@ -6,7 +6,7 @@
 
 {#if variant == 'input-label-container'}
 	<div
-		class="pl-4 flex-x-2  {color} group-focus-within:text-accent-light dark:group-focus-within:text-accent"
+		class="pl-4 flex-x-2 {color} group-focus-within:text-accent-light dark:group-focus-within:text-accent"
 	>
 		<slot />
 	</div>

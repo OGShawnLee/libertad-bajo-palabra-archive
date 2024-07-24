@@ -1,12 +1,12 @@
 <script lang="ts">
 	import Content from './Tooltip.svelte';
 	import { Tooltip } from 'bits-ui';
-	import { Icon } from "$lib/components/Icon";
+	import { Icon } from '$lib/components/Icon';
 
 	export let active = false;
 	export let disabled: boolean;
 	export let icon: string;
-  export let label: string;
+	export let label: string;
 </script>
 
 <Tooltip.Root>

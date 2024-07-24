@@ -1,5 +1,5 @@
 <script lang="ts">
-  export let top: "top-28" | "top-14"; 
+	export let top: 'top-28' | 'top-14';
 </script>
 
 <div>

@@ -8,6 +8,6 @@
 
 <style>
 	:global(p > strong) {
-		--uno: "tip-tap-bold";
+		--uno: 'tip-tap-bold';
 	}
 </style>

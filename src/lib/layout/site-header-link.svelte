@@ -7,9 +7,6 @@
 	$: isActive = $page.url.pathname === href;
 </script>
 
-<a 
-  class="min-w-max link {isActive ? 'text-accent-light dark:text-accent' : ''}" 
-  {href}
->
-  {text}
+<a class="min-w-max link {isActive ? 'text-accent-light dark:text-accent' : ''}" {href}>
+	{text}
 </a>

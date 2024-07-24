@@ -2,7 +2,7 @@
 	import H2 from '$lib/components/H2.svelte';
 	import { Card } from '$lib/components/Card';
 	import { Icon } from '$lib/components/Icon';
-	import InfiniteLoading from "svelte-infinite-loading"
+	import InfiniteLoading from 'svelte-infinite-loading';
 
 	export let variant: 'landing-hero' | '2-3-grid' | '4-columns' | 'column' | 'row-collection';
 	export let title = '';
@@ -13,8 +13,8 @@
 
 <section class="grid gap-5">
 	<header class="px-4 sm:px-0">
-		{#if $$slots.heading }
-			<slot name="heading"/>
+		{#if $$slots.heading}
+			<slot name="heading" />
 		{:else}
 			<H2>
 				<slot>{title}</slot>
@@ -64,14 +64,26 @@
 	{#if variant === '4-columns'}
 		<div class="article-collection place-items-start">
 			<!-- WE WOULD USE THIS MANUALLY IN CONINATION WITH OTHERS -->
-			{#each ["INTERNATIONAL", "NATIONAL", "STATAL", "LOCAL"] as reach (reach)}
+			{#each ['INTERNATIONAL', 'NATIONAL', 'STATAL', 'LOCAL'] as reach (reach)}
 				<section class="grid gap-5">
 					<h3 class="sr-only">{reach}</h3>
-					<Card.Article variant="medium" article={{ 'geographic-reach': reach, topics: ['CRIME'] }} />
+					<Card.Article
+						variant="medium"
+						article={{ 'geographic-reach': reach, topics: ['CRIME'] }}
+					/>
 					<div class="grid gap-2.5">
-						<Card.Article variant="smallest" article={{ 'geographic-reach': reach, topics: ['CRIME'] }} />
-						<Card.Article variant="smallest" article={{ 'geographic-reach': reach, topics: ['CRIME'] }} />
-						<Card.Article variant="smallest" article={{ 'geographic-reach': reach, topics: ['CRIME'] }} />
+						<Card.Article
+							variant="smallest"
+							article={{ 'geographic-reach': reach, topics: ['CRIME'] }}
+						/>
+						<Card.Article
+							variant="smallest"
+							article={{ 'geographic-reach': reach, topics: ['CRIME'] }}
+						/>
+						<Card.Article
+							variant="smallest"
+							article={{ 'geographic-reach': reach, topics: ['CRIME'] }}
+						/>
 					</div>
 				</section>
 			{/each}
@@ -85,34 +97,36 @@
 				<Card.Article variant="medium" />
 				<Card.Article variant="medium" />
 				<Card.Article variant="medium" />
-				{/each}
-			</div>
-			{#if loading}
-				<InfiniteLoading on:infinite={(event) => {
+			{/each}
+		</div>
+		{#if loading}
+			<InfiniteLoading
+				on:infinite={(event) => {
 					if (count >= 80) {
 						event.detail.loaded();
 						event.detail.complete();
-						return
-					} 
+						return;
+					}
 
 					setTimeout(() => {
 						rows += 1;
 						count += 4;
 						event.detail.loaded();
-					}, 1500)
-				}}>
-					<div class="article-collection" slot="spinner">					
-						<Card.Article variant="medium" loading />
-						<Card.Article variant="medium" loading />
-						<Card.Article variant="medium" loading />
-						<Card.Article variant="medium" loading />
-					</div>
-					<div class="mt-5 flex items-center justify-center" slot="noMore">
-						<Icon.Root>
-							<Icon.Icon icon="bxs-ghost" />
-							<p>No hay más noticias para mostrar.</p>
-						</Icon.Root>
-					</div>
+					}, 1500);
+				}}
+			>
+				<div class="article-collection" slot="spinner">
+					<Card.Article variant="medium" loading />
+					<Card.Article variant="medium" loading />
+					<Card.Article variant="medium" loading />
+					<Card.Article variant="medium" loading />
+				</div>
+				<div class="mt-5 flex items-center justify-center" slot="noMore">
+					<Icon.Root>
+						<Icon.Icon icon="bxs-ghost" />
+						<p>No hay más noticias para mostrar.</p>
+					</Icon.Root>
+				</div>
 			</InfiniteLoading>
 		{/if}
 	{/if}
