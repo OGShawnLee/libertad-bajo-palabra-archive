@@ -7,7 +7,9 @@
 </svelte:head>
 
 <Main gap="gap-10">
-  <H1 variant="page">Columnas</H1>    
+  <header class="px-4 sm:px-0">
+    <H1 variant="page">Columnas</H1>    
+  </header>
   <ColumnCollection variant="grid-3-4" title="Lo Ultimo" />
   <ColumnCollection variant="4-columns" title="Anteriores" />
 </Main>
