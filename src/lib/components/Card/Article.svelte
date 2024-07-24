@@ -21,6 +21,15 @@
 		image_label: 'PLACEHOLDER',
 		image_url: 'https://utfs.io/f/12fbf779-8b0f-419b-a71f-6ec6249cd7a5-5aibtm.jpeg'
 	};
+
+	article.id ??= '1';
+	article.title ??= 'El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso';
+	article.geographic_reach ??= 'NATIONAL';
+	article.topics ??= ['POLITICS'];
+	article.created_at ??= new Date('2024-07-19');
+	article.image_label ??= 'PLACEHOLDER';
+	article.image_url ??= 'https://utfs.io/f/12fbf779-8b0f-419b-a71f-6ec6249cd7a5-5aibtm.jpeg';
+
 	export let loading = false;
 </script>
 

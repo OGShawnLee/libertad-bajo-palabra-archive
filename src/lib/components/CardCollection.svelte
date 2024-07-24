@@ -1,7 +1,7 @@
 <script lang="ts">
-	import H2 from '$lib/components/H2.svelte';
-	import { Card } from '$lib/components/Card';
-	import { Icon } from '$lib/components/Icon';
+	import H2 from '@components/H2.svelte';
+	import { Card } from '@components/Card';
+	import { Icon } from '@components/Icon';
 	import InfiniteLoading from 'svelte-infinite-loading';
 
 	export let variant: 'landing-hero' | '2-3-grid' | '4-columns' | 'column' | 'row-collection';
@@ -67,22 +67,19 @@
 			{#each ['INTERNATIONAL', 'NATIONAL', 'STATAL', 'LOCAL'] as reach (reach)}
 				<section class="grid gap-5">
 					<h3 class="sr-only">{reach}</h3>
-					<Card.Article
-						variant="medium"
-						article={{ 'geographic-reach': reach, topics: ['CRIME'] }}
-					/>
+					<Card.Article variant="medium" article={{ geographic_reach: reach, topics: ['CRIME'] }} />
 					<div class="grid gap-2.5">
 						<Card.Article
 							variant="smallest"
-							article={{ 'geographic-reach': reach, topics: ['CRIME'] }}
+							article={{ geographic_reach: reach, topics: ['CRIME'] }}
 						/>
 						<Card.Article
 							variant="smallest"
-							article={{ 'geographic-reach': reach, topics: ['CRIME'] }}
+							article={{ geographic_reach: reach, topics: ['CRIME'] }}
 						/>
 						<Card.Article
 							variant="smallest"
-							article={{ 'geographic-reach': reach, topics: ['CRIME'] }}
+							article={{ geographic_reach: reach, topics: ['CRIME'] }}
 						/>
 					</div>
 				</section>
