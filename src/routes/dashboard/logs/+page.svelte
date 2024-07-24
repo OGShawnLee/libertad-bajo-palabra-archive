@@ -19,8 +19,8 @@
 			</Table.Row>
 		</thead>
 		<tbody>
-			{#each data.logs as { id, action, article, created_at } (id)}
-				<Log variant="table-row" {action} {article} {created_at} />
+			{#each data.logs as { id, action, record, created_at } (id)}
+				<Log variant="table-row" {action} {record} {created_at} />
 			{/each}
 		</tbody>
 	</Table.Root>

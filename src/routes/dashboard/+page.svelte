@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Category, H1, H2, Log, Separator, Social, Time } from '$lib/components';
+	import { Button, Category, H1, H2, Log, Separator, Social, Time } from '$lib/components';
+	import { enhance } from '$app/forms';
 
 	export let data;
 </script>
@@ -21,7 +22,7 @@
 				</header>
 				<Separator class="-mx-4 my-4" />
 				<p class="text-5xl font-black text-summit-light dark:text-summit">
-					{data.state?.draft_count}
+					{data.statistics?.draft_count}
 				</p>
 			</section>
 			<section class="dashboard-section">
@@ -30,7 +31,7 @@
 				</header>
 				<Separator class="-mx-4 my-4" />
 				<p class="text-5xl font-black text-summit-light dark:text-summit">
-					{data.state?.log_count}
+					{data.statistics?.log_count}
 				</p>
 			</section>
 		</section>
@@ -44,11 +45,7 @@
 			<Separator class="-mx-4 my-4" />
 			<div class="grid gap-8">
 				{#each data.drafts as draft (draft.id)}
-					<article
-						class="flex flex-col gap-4 items-center {draft.image_url
-							? 'sm:(grid grid-cols-12)'
-							: ''}"
-					>
+					<article class="flex flex-col gap-4 {draft.image_url ? 'sm:(grid grid-cols-12)' : ''}">
 						{#if draft.image_url}
 							<div class="sm:col-span-4 w-full h-full">
 								<img
@@ -75,6 +72,21 @@
 								updated_at={draft.updated_at}
 							/>
 						</div>
+						<div class="flex gap-2">
+							{#if draft.can_be_published}
+								<form action="?/publish" method="post" use:enhance>
+									<Button.Square icon="bxs-send" label="Publicar" size="10" type="submit" />
+									<input type="hidden" name="id" value={draft.id} />
+								</form>
+							{/if}
+							<Button.Square
+								icon="bxs-edit"
+								label="Editar"
+								size="10"
+								href="/dashboard/{draft.id}/editor"
+							/>
+							<Button.Square icon="bxs-trash" label="Borrar" size="10" />
+						</div>
 					</article>
 				{/each}
 			</div>
@@ -82,7 +94,7 @@
 		<div class="grid gap-y-8 lg:(col-span-4 gap-y-4)">
 			<section class="dashboard-section">
 				<header>
-				<H2 variant="page">Equipo</H2>
+					<H2 variant="page">Equipo</H2>
 					<p class="text-sm text-lesser-light dark:text-lesser">
 						Visualice los miembros de la plataforma.
 					</p>
@@ -116,8 +128,8 @@
 				</header>
 				<Separator class="-mx-4 my-4" />
 				<div class="grid gap-8">
-					{#each data.logs as { id, action, article, created_at } (id)}
-						<Log {action} {article} {created_at} />
+					{#each data.logs as { id, action, record, created_at } (id)}
+						<Log {action} {record} {created_at} is_article={record?.is_article} />
 					{/each}
 				</div>
 				<Separator class="-mx-8 my-4" />

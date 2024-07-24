@@ -1,8 +1,10 @@
 
+import type { Client } from 'edgedb';
 import auth from '$lib/server/auth.js';
 import e, { createClient } from '$lib/edgeql-js';
-import { error } from '@sveltejs/kit';
-import { useAwait } from '$lib';
+import { error, redirect } from '@sveltejs/kit';
+import { f, useAwait } from '$lib';
+import { isUUID } from '$lib/schema/index.js';
 
 export const ssr = false;
 
@@ -11,11 +13,14 @@ export async function load(event) {
   const res = await useAwait(() => {
     const client = createClient();
     return e.select({
-      state: e.select(e.User, (user) => ({
-        draft_count: true,
-        log_count: true,
-        filter_single: e.op(user.id, '=', e.uuid(currentUser.id)),
-      })),
+      statistics: e.select({
+        draft_count: e.select(
+          e.count(e.select(e.Draft, (draft) => ({ filter: e.op(draft.author.id, '=', e.uuid(currentUser.id)) })))
+        ),
+        log_count: e.select(
+          e.count(e.select(e.Log, (log) => ({ filter: e.op(log.author.id, '=', e.uuid(currentUser.id)) }))
+        )),
+      }),
       drafts: e.select(e.Draft, (draft) => ({
         id: true,
         title: true,
@@ -31,19 +36,25 @@ export async function load(event) {
           display_name: true
         },
         filter: e.op(draft.author.id, '=', e.uuid(currentUser.id)),
+        can_be_published: true,
         order_by: [{
           expression: draft.updated_at,
           direction: "DESC"
         }, {
           expression: draft.created_at,
           direction: "DESC"
-        }]
+        }],
+        limit: 10
       })),
       logs: e.select(e.Log, (log) => ({
         id: true,
         created_at: true,
         action: true,
-        article: { id: true, title: true },
+        record: { 
+          id: true, 
+          title: true,
+          is_article: e.op(log.record.__type__.name, '=', 'default::Article')
+        },
         filter: e.op(log.author.id, '=', e.uuid(currentUser.id)),
         order_by: {
           expression: log.created_at,
@@ -53,20 +64,81 @@ export async function load(event) {
       })),
       members: e.select(e.User, (author) => ({
         id: true,
-        avatar_url: true,
+        image_url: true,
         display_name: true,
         name: true,
         order_by: {
           expression: author.created_at,
           direction: "DESC"
         }
-      })),
+      }))
     }).run(client);
-  })
+  });
 
   if (res.failed) {
     throw error(500, 'No ha sido posible cargar usuarios.');
-  }
+  }  
+
+  res.data.logs
 
   return res.data;
+}
+
+export const actions = {
+  async publish(event) {
+    const data = await event.request.formData();
+    const id = data.get('id');
+
+    if (!isUUID(id)) {
+      throw error(400, { message: "La ID del borrador es invalida" });
+    }
+
+    const currentUser = auth.getAuthToken(event.cookies);
+    const client = createClient();
+    const draft = await findDraftWithOwnerCheck(id, currentUser.id, client);
+
+    if (draft.failed) {
+      throw error(500, { message: "No ha sido posible encontrar el borrador." });
+    }
+
+    if (draft.data.is_not_owner) {
+      throw error(403, { message: "No tienes permisos para publicar este borrador." });
+    }
+
+    if (!draft.data.draft.can_be_published) {
+      throw error(400, { message: "No es posible publicar este borrador porque no puede ser publicado aun" });
+    }
+
+    const article = await useAwait(() => {
+      const draft = e.select(e.Draft, () => ({ filter_single: { id } }));
+      return e.insert(e.Article, {
+        draft,
+        author: draft.author,
+        title: draft.title,
+        content: draft.content,
+        image_url: draft.image_url,
+        image_key: draft.image_key,
+        image_label: draft.image_label,
+        image_src: draft.image_src,
+        geographic_reach: draft.geographic_reach,
+        topics: draft.topics,
+      }).run(client);
+    });
+
+    if (article.failed) {
+      throw error(500, { message: "No ha sido posible publicar el borrador." });
+    }
+
+    throw redirect(303, f("/article/{0}", article.data.id));
+  }
+}
+
+function findDraftWithOwnerCheck(id: string, currentUser: string, client: Client) {
+  const draft = e.select(e.Draft, () => ({ filter_single: { id } }));
+  return useAwait(() => e.with([draft], e.select({
+    is_not_owner: e.select(e.op("not", e.op(draft.author.id, '=', e.uuid(currentUser)))),
+    draft: e.select({
+      can_be_published: draft.can_be_published
+    })
+  })).run(client));
 }

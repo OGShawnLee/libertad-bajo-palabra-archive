@@ -11,7 +11,7 @@ function f(str: string, ...args: any[]) {
 }
 
 export default defineConfig({
-	safelist: ["button-square-10", "button-square-12"],
+	safelist: ["button-square-10", "button-square-12", "tip-tap-bold", "tip-tap-heading", "tip-tap-paragraph", "tip-tap-blockquote"],
 	shortcuts: [
 		{
 			'article-collection': 'grid gap-5 sm:grid-cols-2 lg:grid-cols-4',
@@ -44,7 +44,7 @@ export default defineConfig({
 			"tip-tap-bold": "font-medium text-summit-light dark:text-summit",
 			"tip-tap-heading": "heading text-3xl",
 			"tip-tap-paragraph": "leading-8",
-			"tip-tap-blockquote": "pl-4 border-l-4 border-accent-light dark:border-accent leading-8",
+			"tip-tap-blockquote": "pl-4 border-l-4 border-marque-light dark:border-marque leading-8",
 		},
 		[/^button-square-(.*)$/, (match) => {
 			return f("min-h-{0} min-w-{0} w-{0} grid place-content-center", match[1])

@@ -11,7 +11,7 @@ export async function load(event) {
       id: true,
       created_at: true,
       action: true,
-      article: { id: true, title: true },
+      record: { id: true, title: true },
       filter: e.op(log.author.id, '=', e.uuid(currentUser.id)),
       order_by: {
         expression: log.created_at,

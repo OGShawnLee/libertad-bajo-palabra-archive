@@ -62,56 +62,81 @@ const TopicSchema = v.pipe(
   v.maxLength(3, "No puede seleccionar más de 3 categorías"),
 );
 
-
 const ImageSchema = v.pipe(
   v.instance(File, "Imagen debe ser un archivo."),
   v.mimeType(["image/jpeg", "image/jpg", "image/png", "image/webp"], "Imagen debe ser un archivo de imagen."),
   v.maxSize(4 * 1024 * 1024, "Imagen debe pesar menos de 4MB.")
 );
 
+const ImageURLSchema = v.pipe(
+  v.string("URL de imagen debe de ser una string"),
+  v.trim(),
+  v.minLength(6, "URL de imagen debe tener al menos 6 caracteres."),
+  v.maxLength(256, "URL de imagen debe tener menos de 256 caracters.")
+);
+
+const ImageKeySchema = v.pipe(
+  v.string("Clave de image debe ser una string"),
+  v.trim(),
+  v.minLength(6, "Clave de imagen debe tener al menos 6 caracteres."),
+  v.maxLength(256, "Clave de imagen debe tener menos de 256 caracters.")
+);
+
+const ImageLabelSchema = v.pipe(
+  v.string("Descripción de imagen invalida."),
+  v.trim(),
+  v.minLength(6, "Descripción de imagen debe tener al menos 6 caracteres."),
+  v.maxLength(256, "Descrición debe tener menos de 256 caracteres.")
+);
+
+const ImageSourceSchema = v.pipe(
+  v.string("Fuente invalida."),
+  v.trim(),
+  v.minLength(3, "Fuente debe tener al menos 3 caracteres."),
+  v.maxLength(64, "Fuente debe tener menos de 64 caracteres.")
+);
+
+const TitleSchema = v.pipe(
+  v.string("Título invalido."),
+  v.trim(),
+  v.minLength(32, "Título debe tener al menos 32 caracteres."),
+  v.maxLength(256, "Título debe tener menos de 256 caracters.")
+);
+
+const ContentSchema = v.pipe(
+  v.string("Contenido invalido."),
+  v.trim(),
+  v.transform(sanitize),
+  v.maxLength(4096, "Título debe tener menos de 4096 caracters."),
+);
+
 export const DraftSchema = v.object({
-  title: v.pipe(
-    v.string("Título invalido."),
-    v.trim(),
-    v.minLength(32, "Título debe tener al menos 32 caracteres."),
-    v.maxLength(256, "Título debe tener menos de 256 caracters.")
-  ),
-  content: v.nullable(v.pipe(
-    v.string("Contenido invalido."),
-    v.trim(),
-    v.maxLength(4096, "Título debe tener menos de 4096 caracters."),
-    v.transform(sanitize)
-  )),
+  title: TitleSchema,
+  content: v.nullable(ContentSchema),
   image: v.nullable(ImageSchema),
-  "image-url": v.nullable(
-    v.pipe(
-      v.string("URL de imagen debe de ser una string"),
-      v.trim(),
-    )
-  ),
-  "image-key": v.nullable(
-    v.pipe(
-      v.string("Clave de image debe ser una string"),
-      v.trim(),
-    )
-  ),
-  "image-label": v.nullable(
-    v.pipe(
-      v.string("Descripción de imagen invalida."),
-      v.trim(),
-      v.minLength(6, "Descripción de imagen debe tener al menos 6 caracteres."),
-      v.maxLength(256, "Descrición debe tener menos de 256 caracteres.")
-    ),
-  ),
-  "image-src": v.nullable(
-    v.pipe(
-      v.string("Fuente invalida."),
-      v.trim(),
-      v.minLength(3, "Fuente debe tener al menos 3 caracteres."),
-      v.maxLength(64, "Fuente debe tener menos de 64 caracteres.")
-    )),
+  "image-url": v.nullable(ImageURLSchema),
+  "image-key": v.nullable(ImageKeySchema),
+  "image-label": v.nullable(ImageLabelSchema),
+  "image-src": v.nullable(ImageSourceSchema),
   "geographic-reach": v.nullable(GEOReachSchema, "NATIONAL"),
-  "topics": TopicSchema,
+  "topics": v.nullable(TopicSchema, ["OTHER"]),
 });
 
 export type DraftSchemaOutput = v.InferOutput<typeof DraftSchema>;
+
+export const ArticleSchema = v.object({
+  title: TitleSchema,
+  content: ContentSchema,
+  image_url: ImageURLSchema,
+  image_key: ImageKeySchema,
+  image_label: ImageLabelSchema,
+  image_src: ImageSourceSchema,
+  geographic_reach: GEOReachSchema,
+  topics: TopicSchema
+});
+
+export type ArticleSchemaOutput = v.InferOutput<typeof ArticleSchema>;
+
+export const WithUUIDSchema = v.object({
+  id: v.pipe(v.string(), v.trim(), v.uuid("ID debe ser un UUID")),
+});

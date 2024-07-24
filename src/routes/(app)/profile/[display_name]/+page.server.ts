@@ -13,8 +13,8 @@ export async function load(event) {
     const client = createClient();
     return e.select(e.User, () => ({
       id: true,
-      avatar_url: true,
-      avatar_key: true,
+      image_key: true,
+      image_url: true,
       name: true,
       display_name: true,
       biography: true,
@@ -24,6 +24,7 @@ export async function load(event) {
     })).run(client);
   });
 
+  
   if (result.failed) {
     throw error(500, 'No ha sido posible encontrar autor.');
   }

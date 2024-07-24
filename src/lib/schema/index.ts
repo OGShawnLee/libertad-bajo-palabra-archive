@@ -1,6 +1,16 @@
 import sanitize from "sanitize-html";
 import * as v from "valibot";
 
+const UUIDSchema = v.pipe(
+  v.string("La id no es una cadena de texto."),
+  v.trim(),
+  v.uuid("La id no es una uuid valida.")
+);
+
+export function isUUID(value: unknown): value is string {
+  return v.safeParse(UUIDSchema, value).success;
+}
+
 const EmailSchema = v.pipe(
   v.string("Correo inválido."),
   v.trim(),
