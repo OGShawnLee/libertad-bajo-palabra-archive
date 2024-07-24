@@ -3,7 +3,7 @@ import type { Cookies, Handle } from "@sveltejs/kit";
 import JWT from "jsonwebtoken";
 import BCrypt from "bcrypt";
 import { redirect } from "@sveltejs/kit";
-import { useAwait, useCatch } from "$lib";
+import { isNullish, useAwait, useCatch } from "$lib";
 
 type Errors = "NOT-SIGNED" | "INVALID";
 
@@ -113,6 +113,7 @@ function createAuthClient<Payload extends object, User extends object>({
       if (token.failed) throw token.error;
       const result = await useAwait(() => findCurrentUser(token.data));
       if (result.failed) throw "FAILED";
+      if (isNullish(result.data)) deleteAuthCookie(cookies);
       return result.data;
     })
   }
