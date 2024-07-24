@@ -2,7 +2,7 @@
 	import Editor from '$lib/editor';
 	import { GEOReachEnumeration, TopicEnumeration } from '$lib/schema/article';
 	import { Select } from '$lib/components/Select';
-	import { Button, H1, H2, Input, Main, Select as OGSelect } from '$lib/components';
+	import { Button, H1, H2, Input, Main } from '$lib/components';
 	import { Control, Field, FieldErrors } from 'formsnap';
 	import { DraftSchema } from '$lib/schema/article';
 	import { valibotClient } from 'sveltekit-superforms/adapters';
