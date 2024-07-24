@@ -1,17 +1,26 @@
 <script lang="ts">
-	import type { GEOReach, Topic } from '$lib/interfaces';
-	import Image from '$lib/components/Image.svelte';
-	import Paragraph from '$lib/components/Text/Paragraph.svelte';
-	import Time from '$lib/components/Time.svelte';
-	import { Category } from '$lib/components/Category';
-	import { Icon } from '$lib/components/Icon';
+	import type { Article } from '@interfaces';
+	import Image from '@components/Image.svelte';
+	import Paragraph from '@components/Text/Paragraph.svelte';
+	import Time from '@components/Time.svelte';
+	import { Category } from '@components/Category';
+	import { Icon } from '@components/Icon';
 
 	export let variant: 'large' | 'medium' | 'small' | 'smallest';
 	export let preview = false;
-	export let article = {
-		'geographic-reach': 'NATIONAL',
-		topics: ['POLITICS']
-	} as { 'geographic-reach': GEOReach; topics: Topic[] };
+	export let article: Omit<
+		Article,
+		'author' | 'content' | 'draft' | 'image_key' | 'image_src' | 'is_featured'
+	> = {
+		id: '1',
+		title:
+			'El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso',
+		geographic_reach: 'NATIONAL',
+		topics: ['POLITICS'],
+		created_at: new Date('2024-07-19'),
+		image_label: 'PLACEHOLDER',
+		image_url: 'https://utfs.io/f/12fbf779-8b0f-419b-a71f-6ec6249cd7a5-5aibtm.jpeg'
+	};
 	export let loading = false;
 </script>
 
@@ -20,12 +29,11 @@
 		<Image variant="image" />
 		<div class="px-4 grid gap-3">
 			<div>
-				<Category.Collection bigger reach={article['geographic-reach']} topics={article.topics} />
+				<Category.Collection bigger reach={article.geographic_reach} topics={article.topics} />
 				<header>
 					<h2 class="heading heading--card text-3xl">
-						<a href="/article" class="link">
-							El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el
-							PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso
+						<a href={article.id === '1' ? '/article' : '/article/' + article.id} class="link">
+							{article.title}
 						</a>
 					</h2>
 				</header>
@@ -41,7 +49,7 @@
 				</Paragraph>
 			{/if}
 			<Icon.Group>
-				<Time variant="relative" created_at={new Date('2024-07-19')} />
+				<Time variant="relative" created_at={article.created_at} />
 				<Time reading={5} />
 			</Icon.Group>
 		</div>
@@ -75,21 +83,20 @@
 		</div>
 	{:else}
 		<article class="grid gap-3">
-			<Image variant="image" />
+			<Image variant="image" src={article.image_url} caption={article.image_label} />
 			<div class="px-4 grid gap-3">
 				<div>
-					<Category.Collection reach={article['geographic-reach']} topics={article.topics} />
+					<Category.Collection reach={article.geographic_reach} topics={article.topics} />
 					<header>
 						<h2 class="heading heading--card text-lg">
-							<a href="/article" class="link">
-								El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el
-								PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso
+							<a href={article.id === '1' ? '/article' : '/article/' + article.id} class="link">
+								{article.title}
 							</a>
 						</h2>
 					</header>
 				</div>
 				<Icon.Group>
-					<Time variant="relative" created_at={new Date('2024-07-19')} />
+					<Time variant="relative" created_at={article.created_at} />
 					<Time reading={5} />
 				</Icon.Group>
 			</div>
@@ -101,18 +108,17 @@
 	<article class="grid gap-3">
 		<div class="px-4 grid gap-3">
 			<div>
-				<Category.Collection reach={article['geographic-reach']} topics={article.topics} />
+				<Category.Collection reach={article.geographic_reach} topics={article.topics} />
 				<header>
 					<h2 class="heading heading--card">
-						<a href="/article" class="link">
-							El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el
-							PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso
+						<a href={article.id === '1' ? '/article' : '/article/' + article.id} class="link">
+							{article.title}
 						</a>
 					</h2>
 				</header>
 			</div>
 			<Icon.Group>
-				<Time variant="relative" created_at={new Date('2024-07-19')} />
+				<Time variant="relative" created_at={article.created_at} />
 				<Time reading={5} />
 			</Icon.Group>
 		</div>

@@ -1,5 +1,16 @@
 <script lang="ts">
-	import { Button, Category, H1, H2, Log, Separator, Social, Time } from '$lib/components';
+	import {
+		Button,
+		Card,
+		Category,
+		Dashboard,
+		H1,
+		H2,
+		Log,
+		Separator,
+		Social,
+		Time
+	} from '@components';
 	import { enhance } from '$app/forms';
 
 	export let data;
@@ -16,33 +27,26 @@
 			class="grid grid-cols-2 grid-cols-12 gap-4 sm:grid-cols-3 lg:(col-span-12 grid-cols-6)"
 		>
 			<H2 variant="hidden">Estadisticas</H2>
-			<section class="dashboard-section">
-				<header>
-					<h3 class="heading-3">Borradores</h3>
-				</header>
-				<Separator class="-mx-4 my-4" />
-				<p class="text-5xl font-black text-summit-light dark:text-summit">
-					{data.statistics?.draft_count}
-				</p>
-			</section>
-			<section class="dashboard-section">
-				<header>
-					<h3 class="heading-3">Registros</h3>
-				</header>
-				<Separator class="-mx-4 my-4" />
-				<p class="text-5xl font-black text-summit-light dark:text-summit">
-					{data.statistics?.log_count}
-				</p>
-			</section>
+			<Dashboard.Stat title="Artículos" count={data.statistics.article_count} />
+			<Dashboard.Stat title="Borradores" count={data.statistics.draft_count} />
+			<Dashboard.Stat title="Registros" count={data.statistics.log_count} />
 		</section>
-		<section class="lg:col-span-8 dashboard-section">
-			<header>
-				<H2 variant="page">Borradores</H2>
-				<p class="text-sm text-lesser-light dark:text-lesser">
-					Administre los borradores de noticia que usted ha creado.
-				</p>
-			</header>
-			<Separator class="-mx-4 my-4" />
+		<Dashboard.Section
+			width="lg:col-span-12"
+			title="Artículos"
+			subtitle="Administre los artículos que usted ha publicado."
+		>
+			<div class="article-collection">
+				{#each data.articles as article (article.id)}
+					<Card.Article {article} variant="medium" />
+				{/each}
+			</div>
+		</Dashboard.Section>
+		<Dashboard.Section
+			width="lg:col-span-8"
+			title="Borradores"
+			subtitle="Administre los borradores de noticia que usted ha creado."
+		>
 			<div class="grid gap-8">
 				{#each data.drafts as draft (draft.id)}
 					<article class="flex flex-col gap-4 {draft.image_url ? 'sm:(grid grid-cols-12)' : ''}">
@@ -90,16 +94,9 @@
 					</article>
 				{/each}
 			</div>
-		</section>
+		</Dashboard.Section>
 		<div class="grid gap-y-8 lg:(col-span-4 gap-y-4)">
-			<section class="dashboard-section">
-				<header>
-					<H2 variant="page">Equipo</H2>
-					<p class="text-sm text-lesser-light dark:text-lesser">
-						Visualice los miembros de la plataforma.
-					</p>
-				</header>
-				<Separator class="-mx-4 my-4" />
+			<Dashboard.Section title="Equipo" subtitle="Visualice los miembros de la plataforma.">
 				<div class="grid gap-8">
 					{#each data.members as member (member.id)}
 						<article class="flex items-center gap-4">
@@ -118,18 +115,11 @@
 						</article>
 					{/each}
 				</div>
-			</section>
-			<section class="dashboard-section">
-				<header>
-					<H2 variant="page">Registros</H2>
-					<p class="text-sm text-lesser-light dark:text-lesser">
-						Mantenganse al tanto de sus acciones.
-					</p>
-				</header>
-				<Separator class="-mx-4 my-4" />
+			</Dashboard.Section>
+			<Dashboard.Section title="Registros" subtitle="Mantengase al tanto de sus acciones.">
 				<div class="grid gap-8">
-					{#each data.logs as { id, action, record, created_at } (id)}
-						<Log {action} {record} {created_at} is_article={record?.is_article} />
+					{#each data.logs as log (log.id)}
+						<Log {log} />
 					{/each}
 				</div>
 				<Separator class="-mx-8 my-4" />
@@ -141,7 +131,7 @@
 						Ver más registros
 					</a>
 				</footer>
-			</section>
+			</Dashboard.Section>
 		</div>
 	</div>
 </main>

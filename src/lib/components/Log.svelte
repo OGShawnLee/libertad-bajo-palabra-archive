@@ -1,14 +1,16 @@
 <script lang="ts">
-	import type { Action, Draft } from '$lib/interfaces';
+	import type { Action, Log } from '@interfaces';
 	import Time from './Time.svelte';
 	import { Icon } from './Icon';
 	import { Table } from './Table';
 
-	export let action: Action;
-	export let record: Pick<Draft, 'id' | 'title'> | null;
-	export let created_at: Date;
+	export let log: {
+		id: string;
+		action: Action;
+		record: { id: string; title: string; is_article: boolean | null } | null;
+		created_at: Date;
+	};
 	export let variant: 'card' | 'table-row' = 'card';
-	export let is_article: boolean | null;
 
 	const icon: Record<Action, string> = {
 		ADD: 'bxs-file',
@@ -24,18 +26,18 @@
 
 {#if variant === 'card'}
 	<article class="flex items-center gap-4">
-		<i class="bx {icon[action]} text-5xl"></i>
+		<i class="bx {icon[log.action]} text-5xl"></i>
 		<div>
 			<h3>
 				<strong class="font-semibold">
-					{label[action]}
+					{label[log.action]}
 				</strong>
 				un
-				{#if record}
-					{#if is_article}
-						<a class="link font-medium underline" href="/article/{record.id}"> artículo </a>
+				{#if log.record}
+					{#if log.record.is_article}
+						<a class="link font-medium underline" href="/article/{log.record.id}"> artículo </a>
 					{:else}
-						<a class="link font-medium underline" href="/dashboard/{record.id}/editor">
+						<a class="link font-medium underline" href="/dashboard/{log.record.id}/editor">
 							borrador
 						</a>
 					{/if}
@@ -43,7 +45,7 @@
 					<span class="font-medium">borrador</span>
 				{/if}
 			</h3>
-			<Time variant="relative" {created_at} />
+			<Time variant="relative" created_at={log.created_at} />
 		</div>
 	</article>
 {/if}
@@ -51,22 +53,22 @@
 {#if variant === 'table-row'}
 	<Table.Row grid="grid grid-cols-12 gap-24">
 		<Table.Cell class="min-w-max" span="col-span-2">
-			{#if action === 'ADD'}
-				<Time variant="absolute" {created_at} />
+			{#if log.action === 'ADD'}
+				<Time variant="absolute" created_at={log.created_at} />
 			{:else}
-				<Time variant="absolute" updated_at={created_at} />
+				<Time variant="absolute" updated_at={log.created_at} />
 			{/if}
 		</Table.Cell>
 		<Table.Cell span="col-span-2">
 			<Icon.Root>
-				<Icon.Icon icon={icon[action]} />
-				<span class="text-sm text-lesser-light dark:text-lesser">{label[action]}</span>
+				<Icon.Icon icon={icon[log.action]} />
+				<span class="text-sm text-lesser-light dark:text-lesser">{label[log.action]}</span>
 			</Icon.Root>
 		</Table.Cell>
-		{#if record}
+		{#if log.record}
 			<Table.Cell span="col-span-8" class="flex items-center">
-				<a href="/dashboard/{record.id}/editor" class="link font-medium">
-					{record.title}
+				<a href="/dashboard/{log.record.id}/editor" class="link font-medium">
+					{log.record.title}
 				</a>
 			</Table.Cell>
 		{/if}

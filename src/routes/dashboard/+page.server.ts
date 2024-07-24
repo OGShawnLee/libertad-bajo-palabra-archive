@@ -6,21 +6,40 @@ import { error, redirect } from '@sveltejs/kit';
 import { f, useAwait } from '$lib';
 import { isUUID } from '$lib/schema/index.js';
 
-export const ssr = false;
-
 export async function load(event) {
   const currentUser = auth.getAuthToken(event.cookies);
   const res = await useAwait(() => {
     const client = createClient();
     return e.select({
       statistics: e.select({
+        article_count: e.select(
+          e.count(e.select(e.Article, (article) => ({ filter: e.op(article.author.id, '=', e.uuid(currentUser.id)) })))
+        ),
         draft_count: e.select(
           e.count(e.select(e.Draft, (draft) => ({ filter: e.op(draft.author.id, '=', e.uuid(currentUser.id)) })))
         ),
         log_count: e.select(
-          e.count(e.select(e.Log, (log) => ({ filter: e.op(log.author.id, '=', e.uuid(currentUser.id)) }))
-        )),
+          e.count(e.select(e.Log, (log) => ({ filter: e.op(log.author.id, '=', e.uuid(currentUser.id)) })))
+        ),
       }),
+      articles: e.select(e.Article, (article) => ({
+        id: true,
+        title: true,
+        created_at: true,
+        updated_at: true,
+        image_url: true,
+        image_label: true,
+        geographic_reach: true,
+        topics: true,
+        filter: e.op(article.author.id, '=', e.uuid(currentUser.id)),
+        order_by: [{
+          expression: article.updated_at,
+          direction: "DESC"
+        }, {
+          expression: article.created_at,
+          direction: "DESC"
+        }],
+      })),
       drafts: e.select(e.Draft, (draft) => ({
         id: true,
         title: true,
@@ -30,11 +49,6 @@ export async function load(event) {
         image_label: true,
         geographic_reach: true,
         topics: true,
-        author: {
-          id: true,
-          name: true,
-          display_name: true
-        },
         filter: e.op(draft.author.id, '=', e.uuid(currentUser.id)),
         can_be_published: true,
         order_by: [{
@@ -50,8 +64,8 @@ export async function load(event) {
         id: true,
         created_at: true,
         action: true,
-        record: { 
-          id: true, 
+        record: {
+          id: true,
           title: true,
           is_article: e.op(log.record.__type__.name, '=', 'default::Article')
         },
@@ -77,9 +91,7 @@ export async function load(event) {
 
   if (res.failed) {
     throw error(500, 'No ha sido posible cargar usuarios.');
-  }  
-
-  res.data.logs
+  }
 
   return res.data;
 }
@@ -124,6 +136,7 @@ export const actions = {
         topics: draft.topics,
       }).run(client);
     });
+
 
     if (article.failed) {
       throw error(500, { message: "No ha sido posible publicar el borrador." });

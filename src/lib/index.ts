@@ -25,7 +25,7 @@ export function f(str: string, ...args: any[]) {
 		return typeof args[number] !== 'undefined'
 			? args[number]
 			: match
-	})
+	}).trim();
 }
 
 export const formatter = new Intl.DateTimeFormat('es-MX', {
