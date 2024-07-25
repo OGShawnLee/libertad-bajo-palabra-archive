@@ -30,12 +30,7 @@
 			<SiteMenu variant="main">
 				<Button.Square icon="bxs-search" size="10" href="/search" label="Ir a Busqueda" />
 				{#if $user}
-					<Button.Square
-						icon="bxs-file"
-						size="10"
-						href="/dashboard/editor"
-						label="Crear Artículo"
-					/>
+					<SiteButton.Create />
 				{/if}
 				<SiteModeToggle />
 				<SiteButton.SignInOut square />
@@ -52,7 +47,7 @@
 				</div>
 			</div>
 			<SiteMenu variant="dashboard">
-				<Button.Square icon="bxs-file" size="10" href="/dashboard/editor" label="Crear Artículo" />
+				<SiteButton.Create />
 				<SiteModeToggle />
 				<SiteButton.SignInOut square />
 				<Social.Status variant="desktop" />
