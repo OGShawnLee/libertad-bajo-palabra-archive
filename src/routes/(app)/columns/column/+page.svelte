@@ -10,7 +10,7 @@
 </svelte:head>
 
 <Main gap="gap-20">
-	<div class="flex flex-col place-items-start gap-10 lg:(grid grid-cols-12)">
+	<div class="px-4 sm:px-0 flex flex-col place-items-start gap-10 lg:(grid grid-cols-12)">
 		<div class="col-span-8 grid gap-4">
 			<header>
 				<Category.Column column="Columna" size="medium" />
