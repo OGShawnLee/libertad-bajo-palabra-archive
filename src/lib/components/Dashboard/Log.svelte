@@ -8,7 +8,12 @@
 	export let log: {
 		id: string;
 		action: Action;
-		record: { id: string; title: string; is_article: boolean | null } | null;
+		record: {
+			id: string;
+			title: string;
+			is_article: boolean | null;
+			is_column: boolean | null;
+		} | null;
 		created_at: Date;
 	};
 	export let variant: 'card' | 'table-row' = 'card';
@@ -33,12 +38,16 @@
 				<strong class="font-semibold">
 					{label[log.action]}
 				</strong>
-				un
 				{#if log.record}
 					{#if log.record.is_article}
-						<a class="link font-medium underline" href="/article/{log.record.id}"> artículo </a>
+						un
+						<a class="link font-medium underline underline-offset-3" href="/article/{log.record.id}"> artículo </a>
+					{:else if log.record.is_column}
+						una
+						<a class="link font-medium underline underline-offset-3" href="/column/{log.record.id}"> columna </a>
 					{:else}
-						<a class="link font-medium underline" href="/dashboard/{log.record.id}/editor">
+						un
+						<a class="link font-medium underline underline-offset-3" href="/dashboard/{log.record.id}/editor">
 							borrador
 						</a>
 					{/if}
@@ -68,14 +77,19 @@
 		</Table.Cell>
 		{#if log.record}
 			<Table.Cell span="col-span-8" class="flex items-center">
-				<a
-					href={log.record.is_article
-						? '/article/' + log.record.id
-						: f('/dashboard/{0}/editor', log.record.id)}
-					class="link font-medium"
-				>
-					{log.record.title}
-				</a>
+				{#if log.record.is_column}
+					<a href="/column/{log.record.id}" class="link font-medium">
+						{log.record.title}
+					</a>
+				{:else if log.record.is_article}
+					<a href="/article/{log.record.id}" class="link font-medium">
+						{log.record.title}
+					</a>
+				{:else}
+					<a href={f('/dashboard/{0}/editor', log.record.id)} class="link font-medium">
+						{log.record.title}
+					</a>
+				{/if}
 			</Table.Cell>
 		{/if}
 	</Table.Row>

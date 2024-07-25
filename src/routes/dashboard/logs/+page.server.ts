@@ -15,7 +15,8 @@ export async function load(event) {
 				record: {
 					id: true,
 					title: true,
-					is_article: e.op(log.record.__type__.name, '=', 'default::Article')
+					is_article: e.op(log.record.__type__.name, '=', 'default::Article'),
+					is_column: e.op(log.record.__type__.name, '=', 'default::Column'),
 				},
 				filter: e.op(log.author.id, '=', e.uuid(currentUser.id)),
 				order_by: {
