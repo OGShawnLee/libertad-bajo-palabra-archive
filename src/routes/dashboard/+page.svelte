@@ -17,6 +17,7 @@
 		>
 			<H2 variant="hidden">Estadisticas</H2>
 			<Dashboard.Stat title="Artículos" count={data.statistics.article_count} />
+			<Dashboard.Stat title="Columnas" count={data.statistics.column_count} />
 			<Dashboard.Stat title="Borradores" count={data.statistics.draft_count} />
 			<Dashboard.Stat title="Registros" count={data.statistics.log_count} />
 		</section>
@@ -108,6 +109,24 @@
 									class="link text-sm text-lesser-light dark:text-lesser">@{member.display_name}</a
 								>
 							</div>
+						</article>
+					{/each}
+				</div>
+			</Dashboard.Section>
+			<Dashboard.Section title="Columnas" subtitle="Su rincón personal donde puede expresar su opinión.">
+				<div class="grid gap-8">
+					{#each data.columns as column (column.id)}
+						<article>
+							<h3 class="heading-3">
+								<a href="/column/{column.id}" class="link">
+									{column.title}
+								</a>
+							</h3>
+							<Time
+								variant="absolute"
+								created_at={column.created_at}
+								updated_at={column.updated_at}
+							/>
 						</article>
 					{/each}
 				</div>

@@ -19,6 +19,13 @@ export async function load(event) {
 							}))
 						)
 					),
+					column_count: e.select(
+						e.count(
+							e.select(e.Column, (column) => ({
+								filter: e.op(column.author.id, '=', e.uuid(currentUser.id))
+							}))
+						)
+					),
 					draft_count: e.select(
 						e.count(
 							e.select(e.Draft, (draft) => ({
@@ -55,6 +62,24 @@ export async function load(event) {
 						}
 					]
 				})),
+				columns: e.select(e.Column, (column) => ({
+					id: true,
+					title: true,
+					content: true,
+					created_at: true,
+					updated_at: true,
+					filter: e.op(column.author.id, '=', e.uuid(currentUser.id)),
+					order_by: [
+						{
+							expression: column.updated_at,
+							direction: 'DESC'
+						},
+						{
+							expression: column.created_at,
+							direction: 'DESC'
+						}
+					]
+				})),
 				drafts: e.select(e.Draft, (draft) => ({
 					id: true,
 					title: true,
@@ -86,7 +111,8 @@ export async function load(event) {
 					record: {
 						id: true,
 						title: true,
-						is_article: e.op(log.record.__type__.name, '=', 'default::Article')
+						is_article: e.op(log.record.__type__.name, '=', 'default::Article'),
+						is_column: e.op(log.record.__type__.name, '=', 'default::Column'),
 					},
 					filter: e.op(log.author.id, '=', e.uuid(currentUser.id)),
 					order_by: {
