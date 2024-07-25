@@ -73,7 +73,7 @@
 <div>
 	<div
 		class="sticky z-5 flex justify-between {variant === 'dialog-editor'
-			? '-top-8 bg-ground-light dark:bg-ground'
+			? '-top-8.25 bg-ground-light dark:bg-ground'
 			: 'top-14 bg-milleu-light dark:bg-milleu'} border-b border-button-light dark:border-button"
 	>
 		<Button.Toggle
