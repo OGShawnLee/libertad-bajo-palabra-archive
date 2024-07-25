@@ -1,8 +1,8 @@
 <script>
 	import { AuthLayout } from '$lib/layout';
-	import { Button, Input } from '$lib/components';
+	import { Button, Input } from '@components';
 	import { Control, Field, FieldErrors } from 'formsnap';
-	import { SignUpSchema } from '$lib/schema';
+	import { SignUpSchema } from '@schema/user';
 	import { valibotClient } from 'sveltekit-superforms/adapters';
 	import { superForm as useSuperForm } from 'sveltekit-superforms';
 

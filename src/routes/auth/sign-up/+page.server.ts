@@ -1,8 +1,8 @@
-import auth from '$lib/server/auth';
+import auth from '@auth';
 import e from '$lib/edgeql-js';
 import { createClient } from 'edgedb';
 import { ACCESS_PIN } from '$env/static/private';
-import { SignUpSchema } from '$lib/schema';
+import { SignUpSchema } from '@schema/user';
 import { fail, redirect } from '@sveltejs/kit';
 import { superValidate as useSuperValidate } from 'sveltekit-superforms';
 import { valibot } from 'sveltekit-superforms/adapters';

@@ -1,10 +1,10 @@
 <script>
 	import { AuthLayout } from '$lib/layout';
-	import { Button, Input } from '$lib/components';
+	import { Button, Input } from '@components';
 	import { Control, Field, FieldErrors } from 'formsnap';
-	import { SignInSchema } from '$lib/schema';
+	import { SignInSchema } from '@schema/user';
 	import { valibotClient } from 'sveltekit-superforms/adapters';
-	import Debugger, { superForm as useSuperForm } from 'sveltekit-superforms';
+	import { superForm as useSuperForm } from 'sveltekit-superforms';
 
 	export let data;
 

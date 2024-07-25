@@ -1,9 +1,9 @@
 import type { Client } from 'edgedb';
-import auth from '$lib/server/auth.js';
+import auth from '@auth';
 import e, { createClient } from '$lib/edgeql-js';
 import { error, redirect } from '@sveltejs/kit';
 import { f, isNullish, useAwait } from '$lib';
-import { isUUID } from '$lib/schema/index.js';
+import { isUUID } from '@schema/core';
 
 export async function load(event) {
 	const currentUser = auth.getAuthToken(event.cookies);

@@ -1,10 +1,10 @@
-import type { AuthToken } from '$lib/schema';
+import type { AuthToken } from '@schema/user';
 import type { User } from '$lib/interfaces';
 import createAuthClient from './mini-auth';
 import e from '$lib/edgeql-js';
 import { createClient } from 'edgedb';
 import { ACCESS_TOKEN, AUTH_COOKIE } from '$env/static/private';
-import { AuthTokenSchema } from '$lib/schema';
+import { AuthTokenSchema } from '@schema/user';
 import { safeParse } from 'valibot';
 
 export type CurrentUser = Pick<User, 'id' | 'display_name' | 'name'>;

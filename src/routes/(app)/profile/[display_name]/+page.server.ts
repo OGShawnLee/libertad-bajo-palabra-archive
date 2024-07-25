@@ -3,7 +3,7 @@ import e from '$lib/edgeql-js';
 import { createClient } from 'edgedb';
 import { isNullish, useAwait } from '$lib';
 import { error } from '@sveltejs/kit';
-import { UserSchema } from '$lib/schema';
+import { UserSchema } from '@schema/user';
 import { fail, superValidate as useSuperValidate } from 'sveltekit-superforms';
 import { valibot } from 'sveltekit-superforms/adapters';
 

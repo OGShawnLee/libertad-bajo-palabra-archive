@@ -17,7 +17,7 @@
 	import { Control, Field, FieldErrors } from 'formsnap';
 	import { valibotClient } from 'sveltekit-superforms/adapters';
 	import { superForm as useSuperForm } from 'sveltekit-superforms';
-	import { UserSchema } from '@schema';
+	import { UserSchema } from '@schema/user';
 
 	export let data;
 
