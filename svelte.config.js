@@ -13,8 +13,10 @@ const config = {
 		// See https://kit.svelte.dev/docs/adapters for more information about adapters.
 		adapter: adapter(),
 		alias: {
+			'@auth': "src/lib/server/auth",
 			'@components': 'src/lib/components',
-			'@interfaces': 'src/lib/interfaces'
+			'@interfaces': 'src/lib/interfaces',
+			'@schema': 'src/lib/schema'
 		}
 	}
 };

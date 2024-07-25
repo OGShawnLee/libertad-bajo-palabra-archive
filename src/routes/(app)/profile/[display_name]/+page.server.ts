@@ -1,4 +1,4 @@
-import sanitize from 'sanitize-html';
+import auth from '@auth';
 import e from '$lib/edgeql-js';
 import { createClient } from 'edgedb';
 import { isNullish, useAwait } from '$lib';
@@ -6,13 +6,12 @@ import { error } from '@sveltejs/kit';
 import { UserSchema } from '$lib/schema';
 import { fail, superValidate as useSuperValidate } from 'sveltekit-superforms';
 import { valibot } from 'sveltekit-superforms/adapters';
-import auth from '$lib/server/auth.js';
 
 export async function load(event) {
 	const result = await useAwait(() => {
 		const client = createClient();
 		return e
-			.select(e.User, () => ({
+			.select(e.User, (author) => ({
 				id: true,
 				image_key: true,
 				image_url: true,
@@ -21,6 +20,21 @@ export async function load(event) {
 				biography: true,
 				location: true,
 				created_at: true,
+				articles: e.select(e.Article, (article) => ({
+					id: true,
+					title: true,
+					created_at: true,
+					image_url: true,
+					image_label: true,
+					geographic_reach: true,
+					topics: true,
+					filter: e.op(article.author.id, '=', author.id),
+					limit: 4,
+					order_by: {
+						expression: article.created_at,
+						direction: 'DESC'
+					}
+				})),
 				filter_single: { display_name: event.params.display_name }
 			}))
 			.run(client);
@@ -34,7 +48,7 @@ export async function load(event) {
 		throw error(404, 'Autor no encontrado.');
 	}
 
-	return { profile: result.data, form: await useSuperValidate(result.data, valibot(UserSchema)) };
+	return { user: result.data, form: await useSuperValidate(result.data, valibot(UserSchema)) };
 }
 
 export const actions = {

@@ -1,5 +1,5 @@
-import sanitize from 'sanitize-html';
 import * as v from 'valibot';
+import { sanitize } from '$lib';
 
 const UUIDSchema = v.pipe(
 	v.string('La id no es una cadena de texto.'),

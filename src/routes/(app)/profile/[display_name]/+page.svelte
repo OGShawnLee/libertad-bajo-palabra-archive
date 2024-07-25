@@ -13,11 +13,11 @@
 		Social,
 		Text,
 		Time
-	} from '$lib/components';
+	} from '@components';
 	import { Control, Field, FieldErrors } from 'formsnap';
 	import { valibotClient } from 'sveltekit-superforms/adapters';
 	import { superForm as useSuperForm } from 'sveltekit-superforms';
-	import { UserSchema } from '$lib/schema';
+	import { UserSchema } from '@schema';
 
 	export let data;
 
@@ -35,7 +35,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.profile.name} (@{data.profile.display_name}) - LBP Noticias</title>
+	<title>{data.user.name} (@{data.user.display_name}) - LBP Noticias</title>
 </svelte:head>
 
 <Main gap="gap-20">
@@ -53,24 +53,24 @@
 				<div class="flex flex-col justify-between gap-6">
 					<Social.Avatar class="sm:hidden" size="size-24" />
 					<div>
-						<H1 variant="content-page">{data.profile.name}</H1>
-						<Social.DisplayName large link={false} display_name={data.profile.display_name} />
+						<H1 variant="content-page">{data.user.name}</H1>
+						<Social.DisplayName large link={false} display_name={data.user.display_name} />
 					</div>
 				</div>
 				<Icon.Group>
-					{#if data.profile.location}
+					{#if data.user.location}
 						<Icon.Root>
 							<Icon.Icon icon="bx-map" size="text-base" />
-							<span class="text-as-lesser">{data.profile.location}</span>
+							<span class="text-as-lesser">{data.user.location}</span>
 						</Icon.Root>
 					{/if}
-					<Time joined_at={data.profile.created_at} />
+					<Time joined_at={data.user.created_at} />
 				</Icon.Group>
 				<div class="mr-auto flex gap-2">
 					<Button.Rectangle height="h-10" main text="Seguir" />
 					<Button.Square size="10" icon="bxs-message" label="Enviar Mensaje" />
 					<Button.Square size="10" icon="bxs-radiation" label="Reportar" />
-					{#if data.currentUser && data.currentUser.id === data.profile.id}
+					{#if data.currentUser && data.currentUser.id === data.user.id}
 						<Dialog.Root bind:open>
 							<Dialog.Trigger asChild let:builder>
 								<Button.Square
@@ -89,7 +89,7 @@
 													<Input.Label for={attrs.name} label="Nombre" />
 													<Input.Input
 														id={attrs.name}
-														placeholder={data.profile.name}
+														placeholder={data.user.name}
 														bind:value={$input.name}
 													/>
 												</Control>
@@ -102,7 +102,7 @@
 													<Input.Label for={attrs.name} label="Ubicación" />
 													<Input.Input
 														id={attrs.name}
-														placeholder={data.profile.location ?? 'Introduzca su ubicación'}
+														placeholder={data.user.location ?? 'Introduzca su ubicación'}
 														bind:value={$input.location}
 													/>
 												</Control>
@@ -130,13 +130,13 @@
 					{/if}
 				</div>
 			</header>
-			{#if data.profile.biography}
+			{#if data.user.biography}
 				<Text.Group padding="px-0">
-					{@html data.profile.biography ?? '<p>Este usuario no ha escrito una biografía.</p>'}
+					{@html data.user.biography ?? '<p>Este usuario no ha escrito una biografía.</p>'}
 				</Text.Group>
 			{/if}
 		</div>
 	</div>
-	<CardCollection variant="row-collection" title="Articulos" />
+	<CardCollection variant="row-collection" title="Articulos" articles={data.user.articles}/>
 	<ColumnCollection variant="row-collection" title="Columnas" />
 </Main>

@@ -1,9 +1,13 @@
 <script lang="ts">
+	import type { Article } from '@interfaces';
+	import InfiniteLoading from 'svelte-infinite-loading';
 	import H2 from '@components/H2.svelte';
 	import { Card } from '@components/Card';
 	import { Icon } from '@components/Icon';
-	import InfiniteLoading from 'svelte-infinite-loading';
 
+	export let articles:
+		| Omit<Article, 'author' | 'content' | 'draft' | 'image_key' | 'image_src' | 'is_featured'>[]
+		| null = null;
 	export let variant: 'landing-hero' | '2-3-grid' | '4-columns' | 'column' | 'row-collection';
 	export let title = '';
 	export let rows = 1;
@@ -89,12 +93,18 @@
 
 	{#if variant === 'row-collection'}
 		<div class="article-collection place-items-start">
-			{#each { length: rows } as length}
-				<Card.Article variant="medium" />
-				<Card.Article variant="medium" />
-				<Card.Article variant="medium" />
-				<Card.Article variant="medium" />
-			{/each}
+			{#if articles}
+				{#each articles as article (article.id)}
+					<Card.Article variant="medium" {article} />
+				{/each}
+			{:else}
+				{#each { length: rows } as length}
+					<Card.Article variant="medium" />
+					<Card.Article variant="medium" />
+					<Card.Article variant="medium" />
+					<Card.Article variant="medium" />
+				{/each}
+			{/if}
 		</div>
 		{#if loading}
 			<InfiniteLoading
