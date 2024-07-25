@@ -50,7 +50,7 @@ export default defineConfig({
 			'tip-tap-bold': 'font-medium text-summit-light dark:text-summit',
 			'tip-tap-heading': 'heading text-3xl',
 			'tip-tap-paragraph': 'leading-8',
-			'tip-tap-blockquote': 'pl-4 border-l-4 border-marque-light dark:border-marque leading-8'
+			'tip-tap-blockquote': 'p-4 px-8 border-l-4 border-common-light dark:border-common bg-button-light/25 dark:bg-button border-common-light dark:border-common font-recia leading-8'
 		},
 		[
 			/^button-square-(.*)$/,
@@ -90,7 +90,8 @@ export default defineConfig({
 		presetWebFonts({
 			provider: 'fontshare',
 			fonts: {
-				switzer: 'Switzer'
+				switzer: 'Switzer',
+				recia: "Recia"
 			}
 		})
 	]
