@@ -22,6 +22,6 @@ vite.config.ts.timestamp-*
 
 
 src/lib/edgeql-js
-src/lib/queries
+src/lib/queries.ts
 src/lib/interfaces.ts
 dbschema/migrations
