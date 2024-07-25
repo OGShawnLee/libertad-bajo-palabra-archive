@@ -15,6 +15,7 @@ const config = {
 		alias: {
 			'@auth': "src/lib/server/auth",
 			'@components': 'src/lib/components',
+			'@db': "src/lib/server/db",
 			'@interfaces': 'src/lib/interfaces',
 			'@schema': 'src/lib/schema'
 		}
