@@ -1,7 +1,10 @@
 <script>
 	import { Button, CardCollection, Category, H1, Image, Main, Text, Time } from '$lib/components';
+	import { UserState } from '$lib/state';
 
 	export let data;
+
+	const user = UserState.getContext();
 </script>
 
 <svelte:head>
@@ -50,7 +53,20 @@
 									Añadir a <a href="/bookmarks" class="link font-medium">Marcadores</a>
 								</Text.Paragraph>
 							</Button.Square>
-							<Button.Square size="10" icon="bxs-cog" label="Editar Artículo" />
+							{#if $user && $user.id === data.article.author.id}
+								{#if data.article.draft}
+									<Button.Square
+										size="10"
+										icon="bxs-cog"
+										label="Editar Artículo"
+										href="/dashboard/{data.article.draft.id}/editor"
+									/>
+								{/if}
+								<!-- TODO: HANDLE ARTICLE WITH DELETED DRAFT -->
+								<!-- WE USE THE ARTICLE ID INSTEAD OF THE DRAFT -->
+								<!-- DRAFT WILL NOT BE FOUND THEN WE FETCH THE ARTICLE AND CLONE IT INTO A DRAFT -->
+								<!-- THEN WE SET THE ARTICLE DRAFT PROPERTY TO THAT NEW DRAFT -->
+							{/if}
 							<Button.Square size="10" icon="bxs-share-alt" label="Compartir" />
 						</div>
 					</div>

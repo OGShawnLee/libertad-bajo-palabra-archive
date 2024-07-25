@@ -6,8 +6,10 @@ export async function load(event) {
 	const article = await useAwait(() =>
 		e
 			.select(e.Article, () => ({
+				id: true,
 				title: true,
 				author: { id: true, display_name: true, name: true },
+				draft: { id: true },
 				content: true,
 				image_url: true,
 				image_label: true,
