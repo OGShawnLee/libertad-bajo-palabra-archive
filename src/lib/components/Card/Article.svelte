@@ -106,7 +106,11 @@
 				</div>
 				<Icon.Group>
 					<Time variant="relative" created_at={article.created_at} />
-					<Time reading={5} />
+					{#if article.updated_at}
+						<Time variant="relative" updated_at={article.updated_at} />
+					{:else}
+						<Time reading={5} />
+					{/if}
 				</Icon.Group>
 			</div>
 		</article>

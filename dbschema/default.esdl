@@ -80,7 +80,9 @@ module default {
 
   type Log extending WithAuthor, WithCreatedAt {
     required action: Action;
-    record: Record;
+    record: Record {
+      on target delete allow;
+    }
   }
 
   type Record extending WithAuthor, WithCreatedAt, WithUpdatedAt {
@@ -145,14 +147,15 @@ module default {
           and exists .topics
       );
     }
+    is_published := (select exists .<draft[is Article]);
   }
 
   type Article extending Content {
-    overloaded title: str {
+    overloaded required title: str {
       constraint min_len_value(32);
       constraint max_len_value(256);
     }
-    overloaded content: str {
+    overloaded required content: str {
       constraint min_len_value(512);
       constraint max_len_value(4096);
     }
@@ -168,6 +171,7 @@ module default {
     }
     draft: Draft {
       annotation description := "The draft from which this article was published.";
+      constraint exclusive;
       on target delete allow;
     }
   }

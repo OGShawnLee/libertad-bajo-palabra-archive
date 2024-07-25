@@ -2,7 +2,7 @@ import type { Client } from 'edgedb';
 import auth from '$lib/server/auth.js';
 import e, { createClient } from '$lib/edgeql-js';
 import { error, redirect } from '@sveltejs/kit';
-import { f, useAwait } from '$lib';
+import { f, isNullish, useAwait } from '$lib';
 import { isUUID } from '$lib/schema/index.js';
 
 export async function load(event) {
@@ -66,6 +66,7 @@ export async function load(event) {
 					topics: true,
 					filter: e.op(draft.author.id, '=', e.uuid(currentUser.id)),
 					can_be_published: true,
+					is_published: true,
 					order_by: [
 						{
 							expression: draft.updated_at,
@@ -142,6 +143,35 @@ export const actions = {
 			});
 		}
 
+		if (draft.data.draft.is_published) {
+			const article = await useAwait(() => {
+				const draft = e.select(e.Draft, () => ({ filter_single: { id } }));
+				return e.update(e.Article, (article) => ({
+					set: {
+						title: draft.title,
+						content: draft.content,
+						image_url: draft.image_url,
+						image_key: draft.image_key,
+						image_label: draft.image_label,
+						image_src: draft.image_src,
+						geographic_reach: draft.geographic_reach,
+						topics: draft.topics
+					},
+					filter_single: e.op(article.draft.id, '=', draft.id)
+				})).run(client);
+			});
+
+			if (article.failed) {
+				throw error(500, { message: 'No ha sido posible actualizar el articulo.' });
+			}
+
+			if (isNullish(article.data)) {
+				throw error(500, { message: 'No ha sido posible encontrar el articulo a actualizar.' });
+			}
+
+			throw redirect(303, f('/article/{0}', article.data.id));
+		}
+
 		const article = await useAwait(() => {
 			const draft = e.select(e.Draft, () => ({ filter_single: { id } }));
 			return e
@@ -177,7 +207,8 @@ function findDraftWithOwnerCheck(id: string, currentUser: string, client: Client
 				e.select({
 					is_not_owner: e.select(e.op('not', e.op(draft.author.id, '=', e.uuid(currentUser)))),
 					draft: e.select({
-						can_be_published: draft.can_be_published
+						can_be_published: draft.can_be_published,
+						is_published: draft.is_published
 					})
 				})
 			)

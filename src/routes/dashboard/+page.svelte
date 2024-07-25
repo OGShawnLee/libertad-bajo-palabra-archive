@@ -67,10 +67,17 @@
 						</div>
 						<div class="flex gap-2">
 							{#if draft.can_be_published}
-								<form action="?/publish" method="post" use:enhance>
-									<Button.Square icon="bxs-send" label="Publicar" size="10" type="submit" />
-									<input type="hidden" name="id" value={draft.id} />
-								</form>
+								{#if draft.is_published}
+									<form action="?/publish" method="post" use:enhance>
+										<Button.Square icon="bxs-send" label="Actualizar Artículo" size="10" type="submit" />
+										<input type="hidden" name="id" value={draft.id} />
+									</form>
+								{:else}
+									<form action="?/publish" method="post" use:enhance>
+										<Button.Square main icon="bxs-send" label="Publicar" size="10" type="submit" />
+										<input type="hidden" name="id" value={draft.id} />
+									</form>
+								{/if}
 							{/if}
 							<Button.Square
 								icon="bxs-edit"

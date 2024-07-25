@@ -64,7 +64,7 @@
 	{/if}
 	{#if updated_at}
 		<Icon.Root>
-			<Icon.Icon icon={variant === 'absolute' ? 'bx-calendar-edit' : 'bx-time'} size="text-base" />
+			<Icon.Icon icon='bx-edit' size="text-base" />
 			<time class="text-as-lesser" datetime={updated_at.toISOString()}>
 				{variant === 'absolute' ? formatter.format(updated_at) : getRelativeDate(updated_at)}
 			</time>
