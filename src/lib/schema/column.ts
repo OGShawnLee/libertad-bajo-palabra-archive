@@ -6,15 +6,15 @@ export const ColumnSchema = object({
   title: pipe(
     string("Título invalido."),
     trim(),
-    minLength(4, "Nombre debe tener al menos 4 caracteres."),
-    maxLength(32, "Nombre debe tener menos de 32 caracteres.")
+    minLength(4, "Título debe tener al menos 4 caracteres."),
+    maxLength(32, "Título debe tener menos de 32 caracteres.")
   ),
   content: pipe(
-    string("Contenido invalido."),
+    string("Descripción invalida."),
     trim(),
     transform(sanitize),
-    minLength(256, "Tipo debe tener al menos 256 caracteres."),
-    maxLength(2048, "Tipo debe tener menos de 2048 caracteres.")
+    minLength(256, "Descripción debe tener al menos 256 caracteres."),
+    maxLength(2048, "Descripción debe tener menos de 2048 caracteres.")
   ),
 });
 
