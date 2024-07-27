@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { mode, toggleMode } from 'mode-watcher';
 	import { Moon, Sun } from 'lucide-svelte';
+	import { mode, toggleMode } from 'mode-watcher';
+	import { Button } from '@components';
 </script>
 
-<button
-	class="size-10 grid place-content-center border border-button-light dark:border-button"
-	type="button"
+<Button.Square
+	size="size-10"
+	icon={$mode === 'dark' ? Sun : Moon}
+	label={$mode === 'dark' ? 'Activar Modo Claro' : 'Activar Modo Oscuro'}
 	on:click={toggleMode}
->
-	<svelte:component this={$mode === 'dark' ? Sun : Moon} />
-</button>
+/>

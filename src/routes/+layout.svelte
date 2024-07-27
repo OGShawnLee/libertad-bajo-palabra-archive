@@ -10,6 +10,6 @@
 
 <style>
   :global(body) {
-    --uno: "bg-ground-light dark:bg-ground font-geist text-common-light dark:text-common";
+    --uno: "bg-milleu-light dark:bg-milleu font-geist text-common-light dark:text-common";
   }
 </style>

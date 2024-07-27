@@ -2,7 +2,7 @@
 	import SiteModeToggle from './site-mode-toggle.svelte';
 </script>
 
-<header class="fixed inset-x-0 bg-ground-light dark:bg-ground border-b border-button-light dark:border-button">
+<header class="fixed inset-x-0 bg-milleu-light dark:bg-milleu border-b border-button-light dark:border-button">
 	<div class="wrapper h-14 flex items-center justify-between">
 		<div class="flex gap-8">
 			<div>
