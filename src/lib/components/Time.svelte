@@ -2,7 +2,7 @@
   import { CalendarPlus, BookOpen } from 'lucide-svelte';
 </script>
 
-<div class="icon-collection">
+<div class="icon-collection text-lesser">
   <div class="icon-group">
     <CalendarPlus size="16" />
     <span class="text-xs">Hace 2 días</span>

@@ -3,7 +3,9 @@ import { transformerDirectives, transformerVariantGroup } from "unocss";
 
 export default defineConfig({
   shortcuts: {
-    "site-header-link": "w-max text-sm hover:text-marque",
+    // COMPONENTS
+    "link": "hover:(text-marque-light dark:text-marque)",
+    "site-header-link": "link w-max text-sm",
     "site-header-link-group": "flex items-center gap-4",
 
     // TYPOGRAPHY
@@ -12,8 +14,8 @@ export default defineConfig({
     "heading--2": "font-bold text-3xl",
     "heading--3": "font-semibold text-2xl",
     "category": "uppercase font-medium",
-    "category--reach": "text-accent",
-    "category--topic": "text-marque",
+    "category--reach": "text-accent-light dark:text-accent",
+    "category--topic": "text-marque-light dark:text-marque",
     
     // LAYOUT
     "wrapper": "max-w-7xl px-4 mx-auto",
@@ -25,12 +27,18 @@ export default defineConfig({
   theme: {
     colors: {
       accent: '#FB923C',
+      "accent-light": '#EA580C',
 			marque: '#38BDF8',
+      "marque-light": '#0284C7',
 			column: '#F87171',
       summit: "#FFFFFF",
+      "summit-light": "#000000",
       ground: "#09090B",
+      "ground-light": "#FAFAFA",
       common: "#A1A1AA",
+      "common-light": "#52525B",
       button: "#18181B",
+      "button-light": "#E4E4E7",
       lesser: "#737373"
     },
     fontFamily: {
