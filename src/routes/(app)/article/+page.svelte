@@ -1,17 +1,17 @@
 <script>
-	import { Button, Categories, Image, Time } from '@components';
+	import { Button, Categories, Card, Image, Time } from '@components';
 	import { Bookmark, Settings, Share } from 'lucide-svelte';
 </script>
 
 <svelte:head>
 	<title>
-		El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el
-		PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso - LBP Noticias
+		El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD. 2017 el
+		año en que AMLO los llamó, pero ellos no le hicieron caso - LBP Noticias
 	</title>
 </svelte:head>
 
-<div>
-	<div class="grid lg:grid-cols-12">
+<div class="grid gap-24">
+	<div class="grid gap-12 lg:grid-cols-12">
 		<main class="lg:col-span-8">
 			<div class="grid gap-16">
 				<div class="px-4 sm:px-16 grid gap-4">
@@ -30,7 +30,11 @@
 								Por
 								<a href="/profile" class="link font-medium">Luis Donaldo Ortiz García</a>
 							</span>
-							<Time variant="absolute" created_at={new Date("2024-07-24")} updated_at={new Date("2024-07-27")} />
+							<Time
+								variant="absolute"
+								created_at={new Date('2024-07-24')}
+								updated_at={new Date('2024-07-27')}
+							/>
 						</div>
 						<div class="flex gap-2">
 							<Button.Square size="size-10" icon={Bookmark} label="Añadir a Marcadores" />
@@ -87,6 +91,24 @@
 				</div>
 			</div>
 		</main>
-		<aside class="lg:col-span-4"></aside>
+		<aside class="sm:px-16 lg:(px-0 col-span-4)">
+			<section class="grid gap-8">
+				<header class="px-4 sm:px-0">
+					<h2 class="heading heading--2">Recomendados</h2>
+				</header>
+				<Card.Article.Root size="medium" />
+				<div class="grid gap-8">
+					<Card.Article.Root size="small" />
+					<Card.Article.Root size="small" />
+					<Card.Article.Root size="small" />
+					<Card.Article.Root size="small" />
+				</div>
+			</section>
+		</aside>
 	</div>
+	<Card.Article.Collection
+		variant="row-collection"
+		title="Relacionados"
+		rows={2}
+	/>
 </div>
