@@ -4,12 +4,15 @@
 	"private": true,
 	"scripts": {
 		"dev": "vite dev",
-		"build": "vite build",
+		"build": "pnpm generate && vite build",
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check .",
-		"format": "prettier --write ."
+		"format": "prettier --write .",
+		"migration": "edgedb migration create && edgedb migration apply",
+		"migrate": "edgedb migration create && edgedb migration apply && pnpm run generate",
+		"generate": "npx @edgedb/generate edgeql-js --output-dir src/lib/edgeql-js && npx @edgedb/generate queries --file src/lib/queries && npx @edgedb/generate interfaces --file src/lib/interfaces.ts"
 	},
 	"devDependencies": {
 		"@edgedb/generate": "^0.5.4",
