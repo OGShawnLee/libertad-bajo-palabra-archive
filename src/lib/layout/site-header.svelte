@@ -10,7 +10,7 @@
 				<span class="text-3xl text-button-light dark:text-button">|</span>
 				<span class="uppercase font-light text-2xl text-marque-light dark:text-marque tracking-widest">Noticias</span>
 			</div>
-			<div class="site-header-link-group">
+			<div class="site-header-link-group hidden sm:flex">
 				<a class="site-header-link" href="/">Inicio</a>
 				<a class="site-header-link" href="/dashboard">Dashboard</a>
 			</div>
