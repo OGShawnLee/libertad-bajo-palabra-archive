@@ -8,7 +8,7 @@
 
 <figure class="grid gap-2">
 	<img class="w-full aspect-ratio-3/2" {src} alt={caption} />
-	<figcaption class="px-4 sm:px-8 text-sm" class:hidden={captionless}>
+	<figcaption class="px-4 sm:px-8 text-xs" class:hidden={captionless}>
 		<span class="text-lesser-light dark:text-lesser">
 			{caption} (Fuente: {source})
 		</span>

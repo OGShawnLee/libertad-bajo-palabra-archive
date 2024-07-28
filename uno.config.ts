@@ -1,5 +1,5 @@
 import { defineConfig } from "unocss/vite";
-import { transformerDirectives, transformerVariantGroup } from "unocss";
+import { presetUno, presetWebFonts, transformerDirectives, transformerVariantGroup } from "unocss";
 
 export default defineConfig({
   shortcuts: {
@@ -12,9 +12,10 @@ export default defineConfig({
     
     // TYPOGRAPHY
     "heading": "text-summit-light dark:text-summit",
-    "heading--1": "font-black text-4xl sm:text-5xl",
-    "heading--2": "font-bold text-3xl",
-    "heading--3": "font-semibold text-2xl",
+    "heading--1": "font-bold text-4xl",
+    "heading--2": "font-semibold text-3xl",
+    "heading--3": "font-medium text-2xl",
+    "heading--4": "font-medium text-lg",
     "category": "uppercase font-medium",
     "category--reach": "text-accent-light dark:text-accent",
     "category--topic": "text-marque-light dark:text-marque",
@@ -24,9 +25,16 @@ export default defineConfig({
     "wrapper-body": "max-w-7xl mx-auto sm:px-4",
     "icon-collection": "flex items-center gap-3",
     "icon-group": "flex items-center gap-1",
+    "card-collection-gap": "gap-y-8 gap-x-4",
+    "card-row-collection": "card-collection-gap grid place-items-start sm:grid-cols-2 lg:grid-cols-4",
 
     // UTILS
     "grid-center": "grid place-content-center",
+
+    // CONTENT
+    "tip-tap-paragraph": "font-light leading-8",
+    "tip-tap-strong": "font-semibold text-summit-light dark:text-summit",
+    "tip-tap-blockquote": "py-4 px-8 border-l-4 border-summit-light dark:border-summit bg-button-light/50 dark:bg-button/50 font-satoshi",
   },
   transformers: [transformerDirectives({ applyVariable: ['--uno'] }), transformerVariantGroup()],
   theme: {
@@ -38,18 +46,27 @@ export default defineConfig({
 			column: '#F87171',
       summit: "#FFFFFF",
       "summit-light": "#000000",
-      milleu: "#09090B",
+      milleu: "#0A0A0A",
       "milleu-light": "#FAFAFA",
       ground: "#000000",
       "ground-light": "#FFFFFF",
-      common: "#A1A1AA",
-      "common-light": "#52525B",
-      button: "#18181B",
-      "button-light": "#E4E4E7",
+      common: "#A3A3A3",
+      "common-light": "#525252",
+      button: "#171717",
+      "button-light": "#E5E5E5",
       lesser: "#737373"
     },
     fontFamily: {
       geist: "Geist, sans-serif",
-    }
-  }
+    },
+  },
+  presets: [
+    presetUno(),
+    presetWebFonts({
+      provider: "google",
+      fonts: {
+        satoshi: "Noto Serif",
+      }
+    })
+  ]
 });
