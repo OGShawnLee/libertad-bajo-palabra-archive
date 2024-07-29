@@ -2,4 +2,4 @@
 	import { FieldErrors } from 'formsnap';
 </script>
 
-<FieldErrors class="text-xs text-middle" />
+<FieldErrors class="text-xs text-lesser" />
