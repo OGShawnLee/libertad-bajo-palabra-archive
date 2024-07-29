@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { Button, Separator } from '@components';
-  import { ArrowLeft } from "lucide-svelte";
+	import { Button, Separator } from "@components";
+	import { ArrowLeft } from "lucide-svelte";
 
-	export let variant: 'sign-in' | 'sign-up';
+	export let variant: "sign-in" | "sign-up";
 </script>
 
 <div class="sm:(min-h-screen grid place-content-center)">
@@ -11,7 +11,7 @@
 	>
 		<header class="flex items-center justify-between">
 			<h1 class="heading heading--2">
-				{variant === 'sign-in' ? 'Acceso' : 'Registro'}
+				{variant === "sign-in" ? "Acceso" : "Registro"}
 			</h1>
 			<Button.Square size="size-10" icon={ArrowLeft} href="/" label="Salir" />
 		</header>

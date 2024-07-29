@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ComponentType } from 'svelte';
-	import type { Icon } from 'lucide-svelte';
+	import type { ComponentType } from "svelte";
+	import type { Icon } from "lucide-svelte";
 
 	let name: string;
 
@@ -14,7 +14,7 @@
 	<label id="{name}-label" class="sr-only" for={name}>{label}</label>
 {:else}
 	<div class="button-collection px-4">
-		<svelte:component class="group-focus-within:text-accent" this={icon} size={16} />
+		<svelte:component this={icon} class="group-focus-within:text-accent" size={16} />
 		<label id="{name}-label" class="text-summit-light dark:text-summit" for={name}>{label}</label>
 	</div>
 {/if}

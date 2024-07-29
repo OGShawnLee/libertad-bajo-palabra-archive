@@ -1,10 +1,10 @@
 <script lang="ts">
-  let className: string | undefined = undefined;
+	let className: string | undefined = undefined;
 
-  export { className as class };
-  export let icon: IconProp | undefined = undefined;
+	export { className as class };
+	export let icon: IconProp | undefined = undefined;
 </script>
 
 <slot>
-  <svelte:component class={className} this={icon} />
+	<svelte:component this={icon} class={className} />
 </slot>

@@ -1,7 +1,7 @@
 <script>
-	import SiteMenuLink from '../site-menu-link.svelte';
-  import { LogIn, LogOut } from "lucide-svelte";
-	import { UserState } from '$lib/state';
+	import SiteMenuLink from "../site-menu-link.svelte";
+	import { LogIn, LogOut } from "lucide-svelte";
+	import { UserState } from "$lib/state";
 
 	export let square = false;
 
@@ -9,9 +9,9 @@
 </script>
 
 <SiteMenuLink
-	href={$user ? '/auth/sign-out' : '/auth/sign-in'}
+	href={$user ? "/auth/sign-out" : "/auth/sign-in"}
 	icon={$user ? LogOut : LogIn}
-	label={$user ? 'Cerrar Sesión' : 'Iniciar Sesión'}
+	label={$user ? "Cerrar Sesión" : "Iniciar Sesión"}
 	{square}
 	on:click
 />

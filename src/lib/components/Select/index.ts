@@ -1,8 +1,8 @@
-import _Content from './Content.svelte';
-import _Trigger from './Trigger.svelte';
-import Multiple from './Multiple.svelte';
-import Single from './Single.svelte';
-import { Select as _Select } from 'bits-ui';
+import _Content from "./Content.svelte";
+import _Trigger from "./Trigger.svelte";
+import Multiple from "./Multiple.svelte";
+import Single from "./Single.svelte";
+import { Select as _Select } from "bits-ui";
 
 export namespace Select {
 	export const Content = _Content;

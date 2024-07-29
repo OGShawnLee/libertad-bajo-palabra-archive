@@ -1,11 +1,11 @@
-import auth from '@auth';
-import e, { getClient } from '@db';
-import { ACCESS_PIN } from '$env/static/private';
-import { SignUpSchema } from '@schema/user';
-import { fail, redirect } from '@sveltejs/kit';
-import { superValidate } from 'sveltekit-superforms';
-import { valibot } from 'sveltekit-superforms/adapters';
-import { useAwait } from '$lib';
+import auth from "@auth";
+import e, { getClient } from "@db";
+import { ACCESS_PIN } from "$env/static/private";
+import { SignUpSchema } from "@schema/user";
+import { fail, redirect } from "@sveltejs/kit";
+import { superValidate } from "sveltekit-superforms";
+import { valibot } from "sveltekit-superforms/adapters";
+import { useAwait } from "$lib";
 
 export async function load() {
 	return {
@@ -19,11 +19,11 @@ export const actions = {
 
 		if (form.data.pin !== ACCESS_PIN) {
 			form.valid = false;
-			form.errors.pin = ['PIN incorrecto.'];
+			form.errors.pin = ["PIN incorrecto."];
 		}
 
 		if (form.valid === false) {
-			form.data.password = '';
+			form.data.password = "";
 			return fail(400, { form });
 		}
 
@@ -31,7 +31,7 @@ export const actions = {
 			return e
 				.insert(e.User, {
 					name: form.data.name,
-					display_name: form.data['display-name'],
+					display_name: form.data["display-name"],
 					email: form.data.email,
 					hashed_password: await auth.bcrypt.hash(form.data.password)
 				})
@@ -44,4 +44,4 @@ export const actions = {
 
 		throw redirect(303, auth.signInRoute);
 	}
-}
+};

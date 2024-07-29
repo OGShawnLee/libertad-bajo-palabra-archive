@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Dialog, Separator } from 'bits-ui';
-	import { Button } from '@components';
-  import { X } from 'lucide-svelte';
+	import { Dialog, Separator } from "bits-ui";
+	import { Button } from "@components";
+	import { X } from "lucide-svelte";
 
 	export let title: string;
 </script>
@@ -13,7 +13,7 @@
 	>
 		<header class="flex items-center justify-between">
 			<Dialog.Title asChild let:builder>
-				<h2 class="heading heading--2"  use:builder.action {...builder}>
+				<h2 class="heading heading--2" use:builder.action {...builder}>
 					{title}
 				</h2>
 			</Dialog.Title>

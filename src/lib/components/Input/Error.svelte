@@ -1,5 +1,5 @@
 <script>
-	import { FieldErrors } from 'formsnap';
+	import { FieldErrors } from "formsnap";
 </script>
 
 <FieldErrors class="text-xs text-lesser" />

@@ -5,9 +5,9 @@
 
 	export let id: string;
 	export let placeholder: string;
-	export let type: 'email' | 'password' | 'text' = 'text';
-	export let value: string | null = '';
-	export let variant: 'input' | 'search-input' = 'input';
+	export let type: "email" | "password" | "text" = "text";
+	export let value: string | null = "";
+	export let variant: "input" | "search-input" = "input";
 
 	let changingType = type;
 
@@ -16,7 +16,7 @@
 	}
 </script>
 
-{#if variant === 'input'}
+{#if variant === "input"}
 	<div class="button-collection">
 		<input
 			class="input input--input"
@@ -28,13 +28,13 @@
 			{value}
 			on:input={onInput}
 		/>
-		{#if type === 'password'}
+		{#if type === "password"}
 			<Visibility bind:type={changingType} />
 		{/if}
 	</div>
 {/if}
 
-{#if variant === 'search-input'}
+{#if variant === "search-input"}
 	<div
 		class="relative h-12 w-full bg-transparent with-border overflow-hidden focus-within:(border-summit-light dark:border-summit)"
 	>

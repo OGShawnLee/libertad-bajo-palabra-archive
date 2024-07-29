@@ -1,17 +1,16 @@
 <script lang="ts">
-  import Categories from "@components/Categories.svelte";
-  import Time from "@components/Time.svelte";
-	import { Image } from '@components/Image';
+	import Categories from "@components/Categories.svelte";
+	import Time from "@components/Time.svelte";
+	import { Image } from "@components/Image";
 
-	export let size: 'landing' | 'large' | 'medium' | 'small';
+	export let size: "landing" | "large" | "medium" | "small";
 	export let geographic_reach: "LOCAL" | "STATAL" | "NATIONAL" | "INTERNATIONAL" = "NATIONAL";
 	export let topics: string[] = ["Crimen"];
 
-	const created_at = new Date('2024-07-24');
-
+	const created_at = new Date("2024-07-24");
 </script>
 
-{#if size === 'landing'}
+{#if size === "landing"}
 	<article class="grid md:grid-cols-2 items-center gap-6">
 		<Image.Figure captionless />
 		<div class="px-4 grid gap-3">
@@ -24,12 +23,12 @@
 					</a>
 				</h3>
 			</div>
-      <Time variant="relative" {created_at} reading={5} />
+			<Time variant="relative" {created_at} reading={5} />
 		</div>
 	</article>
 {/if}
 
-{#if size === 'large'}
+{#if size === "large"}
 	<article class="grid gap-6">
 		<Image.Figure captionless />
 		<div class="px-4 grid gap-3">
@@ -42,17 +41,17 @@
 					</a>
 				</h3>
 			</div>
-      <Time variant="relative" {created_at} reading={4} />
+			<Time variant="relative" {created_at} reading={4} />
 		</div>
 	</article>
 {/if}
 
-{#if size === 'medium'}
+{#if size === "medium"}
 	<article class="grid gap-6">
 		<Image.Figure captionless />
 		<div class="px-4 grid gap-3">
 			<div class="grid gap-1.5">
-		    <Categories {geographic_reach} {topics} />
+				<Categories {geographic_reach} {topics} />
 				<h3 class="heading heading--4">
 					<a href="/article" class="link">
 						El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD.
@@ -60,12 +59,12 @@
 					</a>
 				</h3>
 			</div>
-      <Time variant="relative" {created_at} reading={3} />
+			<Time variant="relative" {created_at} reading={3} />
 		</div>
 	</article>
-	{/if}
-	
-	{#if size === 'small'}
+{/if}
+
+{#if size === "small"}
 	<article class="grid gap-6">
 		<div class="px-4 grid gap-3">
 			<div class="grid gap-1.5">

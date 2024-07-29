@@ -1,5 +1,5 @@
-import adapter from '@sveltejs/adapter-auto';
-import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import adapter from "@sveltejs/adapter-auto";
+import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -20,7 +20,7 @@ const config = {
 			"@schema": "src/lib/schema",
 			"@db": "src/lib/server/db",
 			"@interfaces": "src/lib/interfaces",
-			"@state": "src/lib/state",
+			"@state": "src/lib/state"
 		}
 	}
 };

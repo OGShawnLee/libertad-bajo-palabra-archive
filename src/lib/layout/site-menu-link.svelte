@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, Icon } from '@components';
+	import { Button, Icon } from "@components";
 
 	export let href: string;
 	export let label: string;

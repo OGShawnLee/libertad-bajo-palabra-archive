@@ -1,9 +1,9 @@
 <script lang="ts" generics="T extends string">
-	import type { Selected } from 'bits-ui';
-	import { Select } from 'bits-ui';
-	import { fade } from 'svelte/transition';
-	import { Icon } from '@components/Icon';
-	import { Circle } from 'lucide-svelte';
+	import type { Selected } from "bits-ui";
+	import { Select } from "bits-ui";
+	import { fade } from "svelte/transition";
+	import { Icon } from "@components/Icon";
+	import { Circle } from "lucide-svelte";
 
 	export let multiple = false;
 	export let items: Selected<T>[];
@@ -29,10 +29,10 @@
 			{value}
 			{label}
 		>
-			{label}	
+			{label}
 			{#if multiple === false}
 				<Select.ItemIndicator asChild={false}>
-					<Icon.Lucide class={multiple ? 'hidden' : 'inline'} icon={Circle} />
+					<Icon.Lucide class={multiple ? "hidden" : "inline"} icon={Circle} />
 				</Select.ItemIndicator>
 			{/if}
 		</Select.Item>

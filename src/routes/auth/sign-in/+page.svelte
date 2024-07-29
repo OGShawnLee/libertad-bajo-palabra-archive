@@ -1,11 +1,11 @@
 <script>
-	import { AuthLayout } from '@layout';
-	import { Icon, Button, Input } from '@components';
+	import { AuthLayout } from "@layout";
+	import { Icon, Button, Input } from "@components";
 	import { Control, Field } from "formsnap";
-	import { SignInSchema } from '@schema/user';
-	import { valibotClient } from 'sveltekit-superforms/adapters';
-	import { superForm } from 'sveltekit-superforms';
-	import { Lock, Mail } from 'lucide-svelte';
+	import { SignInSchema } from "@schema/user";
+	import { valibotClient } from "sveltekit-superforms/adapters";
+	import { superForm } from "sveltekit-superforms";
+	import { Lock, Mail } from "lucide-svelte";
 
 	export let data;
 
@@ -58,7 +58,7 @@
 				href="/auth/sign-up">¿No tiene una cuenta?</a
 			>
 			<div class="button-collection justify-center">
-				<Button.Square size="size-12" label="Acceda con Apple" >
+				<Button.Square size="size-12" label="Acceda con Apple">
 					<Icon.Boxicon icon="bxl-apple" />
 				</Button.Square>
 				<Button.Square size="size-12" label="Acceda con Google">

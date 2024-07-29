@@ -1,13 +1,13 @@
 <script lang="ts">
-	import SiteMenu from './site-menu.svelte';
-	import SiteModeToggle from './site-mode-toggle.svelte';
-	import SiteLogo from './site-logo.svelte';
-	import { SiteButton } from './site-button';
-	import { Button, Social } from '@components';
-	import { UserState } from '@state';
+	import SiteMenu from "./site-menu.svelte";
+	import SiteModeToggle from "./site-mode-toggle.svelte";
+	import SiteLogo from "./site-logo.svelte";
+	import { SiteButton } from "./site-button";
+	import { Button, Social } from "@components";
+	import { UserState } from "@state";
 	import { Search } from "lucide-svelte";
 
-	export let variant: 'dashboard' | 'public' = 'public';
+	export let variant: "dashboard" | "public" = "public";
 
 	const user = UserState.getContext();
 </script>
@@ -16,7 +16,7 @@
 	class="fixed inset-x-0 z-10 bg-milleu-light dark:bg-milleu border-b border-button-light dark:border-button"
 >
 	<div class="wrapper h-14 flex items-center justify-between">
-		{#if variant === 'public'}
+		{#if variant === "public"}
 			<div class="flex gap-8">
 				<SiteLogo variant="main" />
 				<div class="site-header-link-group hidden sm:flex">
@@ -33,7 +33,7 @@
 				<Social.Status variant="desktop" />
 			</SiteMenu>
 		{/if}
-		{#if variant === 'dashboard'}
+		{#if variant === "dashboard"}
 			<div class="flex items-center gap-8">
 				<div class="flex items-center gap-8">
 					<SiteLogo variant="dashboard" />

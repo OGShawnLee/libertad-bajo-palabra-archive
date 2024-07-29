@@ -1,11 +1,11 @@
 <script>
-	import { GEOReachSearchEnumeration, TopicSearchEnumeration } from '@schema/search';
-	import { Button, Card, Input, Select, Text } from '@components';
-	import { Control, Field } from 'formsnap';
-	import { SearchSchema } from '@schema/search';
-	import { valibotClient } from 'sveltekit-superforms/adapters';
-	import { superForm } from 'sveltekit-superforms';
-	import { Earth, Search, Shapes } from 'lucide-svelte';
+	import { GEOReachSearchEnumeration, TopicSearchEnumeration } from "@schema/search";
+	import { Button, Card, Input, Select, Text } from "@components";
+	import { Control, Field } from "formsnap";
+	import { SearchSchema } from "@schema/search";
+	import { valibotClient } from "sveltekit-superforms/adapters";
+	import { superForm } from "sveltekit-superforms";
+	import { Earth, Search, Shapes } from "lucide-svelte";
 
 	export let data;
 
@@ -30,7 +30,12 @@
 		<form class="form-vertical" method="get">
 			<div class="flex items-center gap-2">
 				<Input.Label for="term" label="Termino de busqueda" hidden />
-				<Input.Input id="term" variant="search-input" placeholder="Busque por título o contenido" bind:value={$input.term} />
+				<Input.Input
+					id="term"
+					variant="search-input"
+					placeholder="Busque por título o contenido"
+					bind:value={$input.term}
+				/>
 				<div class="hidden sm:block">
 					<Button.Rectangle height="h-12" main text="Buscar" type="submit" />
 				</div>
@@ -46,14 +51,18 @@
 							<Select.Root.Single
 								enumeration={GEOReachSearchEnumeration}
 								let:items
-								bind:value={$input['geographic-reach']}
+								bind:value={$input["geographic-reach"]}
 							>
-								<Select.Trigger placeholder="Seleccione un alcance geográfico" icon={Earth} {attrs} />
+								<Select.Trigger
+									placeholder="Seleccione un alcance geográfico"
+									icon={Earth}
+									{attrs}
+								/>
 								<Select.Content {items} />
 								<Select.Input name="geographic-reach" />
 							</Select.Root.Single>
-							</Control> 
-							<Input.Error />
+						</Control>
+						<Input.Error />
 					</Field>
 				</Input.Group>
 				<Input.Group>
@@ -65,11 +74,15 @@
 								bind:values={$input.topics}
 								let:items
 							>
-								<Select.Trigger placeholder="Seleccione una o más categorías" icon={Shapes} {attrs} />
+								<Select.Trigger
+									placeholder="Seleccione una o más categorías"
+									icon={Shapes}
+									{attrs}
+								/>
 								<Select.Content {items} multiple name="topics" />
 								<Select.Input name={attrs.name} />
 							</Select.Root.Multiple>
-						</Control> 
+						</Control>
 						<Input.Error />
 					</Field>
 				</Input.Group>

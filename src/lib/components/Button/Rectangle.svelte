@@ -1,7 +1,7 @@
 <script lang="ts">
-	export let height: 'h-10' | 'h-12';
-	export let text = '';
-	export let type: 'button' | 'submit' = 'button';
+	export let height: "h-10" | "h-12";
+	export let text = "";
+	export let type: "button" | "submit" = "button";
 	export let main = false;
 </script>
 

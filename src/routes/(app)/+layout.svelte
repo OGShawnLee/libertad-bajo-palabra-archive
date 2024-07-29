@@ -1,5 +1,5 @@
 <script>
-  import { SiteHeader } from "@layout";
+	import { SiteHeader } from "@layout";
 </script>
 
 <SiteHeader>
@@ -22,6 +22,6 @@
 	</div>
 </SiteHeader>
 
-<div class="wrapper-body pt-35 pb-14">  
-  <slot />
+<div class="wrapper-body pt-35 pb-14">
+	<slot />
 </div>

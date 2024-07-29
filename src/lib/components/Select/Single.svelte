@@ -1,7 +1,7 @@
 <script lang="ts" generics="T extends string">
-	import type { Selected } from 'bits-ui';
-	import { getEntriesOf } from '$lib';
-	import { Select } from 'bits-ui';
+	import type { Selected } from "bits-ui";
+	import { getEntriesOf } from "$lib";
+	import { Select } from "bits-ui";
 
 	export let value: T;
 	export let enumeration: Record<T, string>;

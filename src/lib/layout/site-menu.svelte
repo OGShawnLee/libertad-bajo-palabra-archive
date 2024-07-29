@@ -1,15 +1,15 @@
 <script lang="ts">
-	import SiteLogo from '@layout/site-logo.svelte';
-	import SiteModeToggle from '@layout/site-mode-toggle.svelte';
-	import SiteMenuLink from '@layout/site-menu-link.svelte';
-	import { SiteButton } from '@layout/site-button';
-	import { Button, Separator, Social } from '@components';
-	import { Dialog } from 'bits-ui';
-  import { File, Home, LayoutDashboard, Menu, Search, X } from "lucide-svelte";
-	import { UserState } from '@state';
-	import { fade } from 'svelte/transition';
+	import SiteLogo from "@layout/site-logo.svelte";
+	import SiteModeToggle from "@layout/site-mode-toggle.svelte";
+	import SiteMenuLink from "@layout/site-menu-link.svelte";
+	import { SiteButton } from "@layout/site-button";
+	import { Button, Separator, Social } from "@components";
+	import { Dialog } from "bits-ui";
+	import { File, Home, LayoutDashboard, Menu, Search, X } from "lucide-svelte";
+	import { UserState } from "@state";
+	import { fade } from "svelte/transition";
 
-	export let variant: 'dashboard' | 'main' = 'main';
+	export let variant: "dashboard" | "main" = "main";
 
 	const user = UserState.getContext();
 

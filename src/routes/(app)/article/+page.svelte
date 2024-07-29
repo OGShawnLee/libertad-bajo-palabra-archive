@@ -1,6 +1,6 @@
 <script>
-	import { Button, Categories, Card, Image, Time } from '@components';
-	import { Bookmark, Settings, Share } from 'lucide-svelte';
+	import { Button, Categories, Card, Image, Time } from "@components";
+	import { Bookmark, Settings, Share } from "lucide-svelte";
 </script>
 
 <svelte:head>
@@ -32,8 +32,8 @@
 							</span>
 							<Time
 								variant="absolute"
-								created_at={new Date('2024-07-24')}
-								updated_at={new Date('2024-07-27')}
+								created_at={new Date("2024-07-24")}
+								updated_at={new Date("2024-07-27")}
 							/>
 						</div>
 						<div class="button-collection">
@@ -106,9 +106,5 @@
 			</section>
 		</aside>
 	</div>
-	<Card.Article.Collection
-		variant="row-collection"
-		title="Relacionados"
-		rows={2}
-	/>
+	<Card.Article.Collection variant="row-collection" title="Relacionados" rows={2} />
 </div>

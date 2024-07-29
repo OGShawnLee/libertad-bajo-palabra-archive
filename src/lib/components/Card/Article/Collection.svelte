@@ -1,12 +1,12 @@
 <script lang="ts">
-  import Card from './Root.svelte';
+	import Card from "./Root.svelte";
 
 	export let title: string;
-	export let variant: 'landing' | '2-row-collection' | 'row-collection' | 'column';
-  export let rows = 1;
+	export let variant: "landing" | "2-row-collection" | "row-collection" | "column";
+	export let rows = 1;
 </script>
 
-{#if variant === 'landing'}
+{#if variant === "landing"}
 	<section class="grid gap-12">
 		<h2 class="sr-only">{title}</h2>
 		<div>
@@ -21,7 +21,7 @@
 	</section>
 {/if}
 
-{#if variant === '2-row-collection'}
+{#if variant === "2-row-collection"}
 	<section class="grid gap-8">
 		<header class="px-4 sm:px-0">
 			<h2 class="heading heading--2">{title}</h2>
@@ -41,18 +41,18 @@
 	</section>
 {/if}
 
-{#if variant === 'row-collection'}
-  <section class="grid gap-8">
-    <header class="px-4 sm:px-0">
+{#if variant === "row-collection"}
+	<section class="grid gap-8">
+		<header class="px-4 sm:px-0">
 			<h2 class="heading heading--2">{title}</h2>
-    </header>
-    <div class="card-row-collection">
-      {#each { length: rows } as length}
-        <Card size="medium" />
-        <Card size="medium" />
-        <Card size="medium" />
-        <Card size="medium" />
-      {/each}
-    </div>
-  </section>
+		</header>
+		<div class="card-row-collection">
+			{#each { length: rows } as length}
+				<Card size="medium" />
+				<Card size="medium" />
+				<Card size="medium" />
+				<Card size="medium" />
+			{/each}
+		</div>
+	</section>
 {/if}

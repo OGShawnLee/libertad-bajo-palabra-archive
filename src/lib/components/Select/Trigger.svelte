@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Select } from 'bits-ui';
-	import { Icon } from '@components/Icon';
+	import { Select } from "bits-ui";
+	import { Icon } from "@components/Icon";
 
 	export let attrs: Record<string, string | undefined> = {};
 	export let placeholder: string;

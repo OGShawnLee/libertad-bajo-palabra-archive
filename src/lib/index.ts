@@ -1,6 +1,6 @@
-import type { Writable } from 'svelte/store';
-import { getContext, setContext } from 'svelte';
-import { writable } from 'svelte/store';
+import type { Writable } from "svelte/store";
+import { getContext, setContext } from "svelte";
+import { writable } from "svelte/store";
 
 export type Result<Data, Error> = { failed: true; error: Error } | { failed: false; data: Data };
 
@@ -19,18 +19,18 @@ export function createGlobalState<State>(name: string) {
 export function f(str: string, ...args: any[]) {
 	return str
 		.replace(/{(\d+)}/g, (match, number) => {
-			return typeof args[number] !== 'undefined' ? args[number] : match;
+			return typeof args[number] !== "undefined" ? args[number] : match;
 		})
 		.trim();
 }
 
-export const formatter = new Intl.DateTimeFormat('es-MX', {
-	year: 'numeric',
+export const formatter = new Intl.DateTimeFormat("es-MX", {
+	year: "numeric",
 	hour12: true,
-	hour: '2-digit',
-	minute: '2-digit',
-	month: '2-digit',
-	day: '2-digit'
+	hour: "2-digit",
+	minute: "2-digit",
+	month: "2-digit",
+	day: "2-digit"
 });
 
 export function getEntriesOf<T extends object>(object: T) {

@@ -1,11 +1,11 @@
-import type { Result } from '$lib';
-import type { Cookies, Handle } from '@sveltejs/kit';
-import JWT from 'jsonwebtoken';
-import BCrypt from 'bcrypt';
-import { redirect } from '@sveltejs/kit';
-import { isNullish, useAwait, useCatch } from '$lib';
+import type { Result } from "$lib";
+import type { Cookies, Handle } from "@sveltejs/kit";
+import JWT from "jsonwebtoken";
+import BCrypt from "bcrypt";
+import { redirect } from "@sveltejs/kit";
+import { isNullish, useAwait, useCatch } from "$lib";
 
-type Errors = 'NOT-SIGNED' | 'INVALID';
+type Errors = "NOT-SIGNED" | "INVALID";
 
 interface Configuration<Payload extends object, User extends object> {
 	ACCESS_TOKEN: string;
@@ -52,28 +52,28 @@ function createAuthClient<Payload extends object, User extends object>({
 	}
 
 	function deleteAuthCookie(cookies: Cookies): void {
-		cookies.set(AUTH_COOKIE, '', {
+		cookies.set(AUTH_COOKIE, "", {
 			expires: new Date(Date.now() - 3600),
 			httpOnly: true,
-			path: '/'
+			path: "/"
 		});
 	}
 
 	function findAuthToken(cookies: Cookies): Result<Payload, Errors> {
 		return useCatch<Payload, Errors>(() => {
 			const token = cookies.get(AUTH_COOKIE);
-			if (token === undefined || token.trim() === '') throw 'NOT-SIGNED';
+			if (token === undefined || token.trim() === "") throw "NOT-SIGNED";
 
 			const payload = JWT.verify(token, ACCESS_TOKEN);
 			if (isValidToken(payload)) return payload;
 
-			throw 'INVALID';
+			throw "INVALID";
 		});
 	}
 
 	function setAuthCookie(cookies: Cookies, payload: Payload): Payload {
 		const token = createAuthToken(payload);
-		cookies.set(AUTH_COOKIE, token, { httpOnly: true, path: '/' });
+		cookies.set(AUTH_COOKIE, token, { httpOnly: true, path: "/" });
 		return payload;
 	}
 
@@ -90,7 +90,7 @@ function createAuthClient<Payload extends object, User extends object>({
 			// @ts-ignore
 			event.locals.auth = null;
 
-			if (token.error === 'NOT-SIGNED') {
+			if (token.error === "NOT-SIGNED") {
 				if (route && isInProtectedRoute(route)) {
 					throw redirect(303, signInRoute);
 				}
@@ -104,7 +104,7 @@ function createAuthClient<Payload extends object, User extends object>({
 			event.locals.auth = token.data;
 
 			if (route && authRoutes.includes(route)) {
-				throw redirect(303, '/');
+				throw redirect(303, "/");
 			}
 
 			return resolve(event);
@@ -116,7 +116,7 @@ function createAuthClient<Payload extends object, User extends object>({
 			const token = findAuthToken(cookies);
 			if (token.failed) throw token.error;
 			const result = await useAwait(() => findCurrentUser(token.data));
-			if (result.failed) throw 'FAILED';
+			if (result.failed) throw "FAILED";
 			if (isNullish(result.data)) deleteAuthCookie(cookies);
 			return result.data;
 		});

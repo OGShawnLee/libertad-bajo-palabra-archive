@@ -1,14 +1,14 @@
 <script lang="ts">
-	import Visibility from './Visibility.svelte';
-	import { PinInput } from 'bits-ui';
+	import Visibility from "./Visibility.svelte";
+	import { PinInput } from "bits-ui";
 
 	export let id: string;
 	export let value: string;
 
-	let type: 'password' | 'text' = 'password';
-	let innerValue = value.split('');
+	let type: "password" | "text" = "password";
+	let innerValue = value.split("");
 
-	$: value = innerValue.join('');
+	$: value = innerValue.join("");
 </script>
 
 <PinInput.Root

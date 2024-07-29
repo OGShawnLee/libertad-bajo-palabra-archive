@@ -1,11 +1,11 @@
 <script>
-	import { AuthLayout } from '@layout';
-	import { Icon, Button, Input } from '@components';
-	import { Control, Field } from "formsnap"
-  import { SignUpSchema } from '@schema/user';
-	import { valibotClient } from 'sveltekit-superforms/adapters';
-	import { superForm } from 'sveltekit-superforms';
-  import { AtSign, Key, Lock, Mail, User } from "lucide-svelte"
+	import { AuthLayout } from "@layout";
+	import { Icon, Button, Input } from "@components";
+	import { Control, Field } from "formsnap";
+	import { SignUpSchema } from "@schema/user";
+	import { valibotClient } from "sveltekit-superforms/adapters";
+	import { superForm } from "sveltekit-superforms";
+	import { AtSign, Key, Lock, Mail, User } from "lucide-svelte";
 
 	export let data;
 
@@ -42,7 +42,7 @@
 						<Input.Input
 							id={attrs.name}
 							placeholder="Introduzca su nombre de usuario"
-							bind:value={$input['display-name']}
+							bind:value={$input["display-name"]}
 						/>
 					</Control>
 					<Input.Error />
@@ -93,7 +93,7 @@
 				href="/auth/sign-in">¿Ya tiene una cuenta?</a
 			>
 			<div class="button-collection justify-center">
-				<Button.Square size="size-12" label="Acceda con Apple" >
+				<Button.Square size="size-12" label="Acceda con Apple">
 					<Icon.Boxicon icon="bxl-apple" />
 				</Button.Square>
 				<Button.Square size="size-12" label="Acceda con Google">
