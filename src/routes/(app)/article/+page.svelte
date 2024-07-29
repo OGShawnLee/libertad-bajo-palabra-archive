@@ -36,7 +36,7 @@
 								updated_at={new Date('2024-07-27')}
 							/>
 						</div>
-						<div class="flex gap-2">
+						<div class="button-collection">
 							<Button.Square size="size-10" icon={Bookmark} label="Añadir a Marcadores" />
 							<Button.Square size="size-10" icon={Share} label="Compartir" />
 							<Button.Square size="size-10" icon={Settings} label="Editar Artículo" />

@@ -4,8 +4,12 @@ import { presetUno, presetWebFonts, transformerDirectives, transformerVariantGro
 export default defineConfig({
   shortcuts: {
     // COMPONENTS
+    "input": " with-border w-full px-4 placeholder-text-lesser",
+    "input--input": "h-12 bg-milleu-light dark:bg-milleu text-summit-light dark:text-summit",
+    "input-pin": "button size-12 min-w-12 dark:bg-milleu dark:text-summit text-center",
     "with-border": "border border-button-light dark:border-button outline-none focus:(border-summit-light dark:border-summit)",
-    "button": "with-border focus:(text-summit-light dark:text-summit)",
+    "button": "with-border hover:(text-summit-light dark:text-summit) focus:(text-summit-light dark:text-summit)",
+    "button--main": "px-8 uppercase font-medium text-lg tracking-widest text-summit-light dark:text-summit",
     "link": "hover:(text-marque-light dark:text-marque)",
     "site-header-link": "link w-max text-sm",
     "site-header-link-group": "flex items-center gap-4",
@@ -23,6 +27,10 @@ export default defineConfig({
     // LAYOUT
     "wrapper": "max-w-7xl px-4 mx-auto",
     "wrapper-body": "max-w-7xl mx-auto sm:px-4",
+    "button-collection": "flex gap-2",
+    "form-vertical": "grid gap-8",
+    "input-collection": "grid gap-5",
+    "input-group": "group grid gap-2",
     "icon-collection": "flex items-center gap-3",
     "icon-group": "flex items-center gap-1",
     "card-collection-gap": "gap-y-8 gap-x-4",
@@ -54,7 +62,7 @@ export default defineConfig({
       "common-light": "#525252",
       button: "#171717",
       "button-light": "#E5E5E5",
-      lesser: "#737373"
+      lesser: "#737373",
     },
     fontFamily: {
       geist: "Geist, sans-serif",

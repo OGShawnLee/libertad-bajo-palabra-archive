@@ -1,21 +1,50 @@
-<script>
+<script lang="ts">
+	import SiteMenu from './site-menu.svelte';
 	import SiteModeToggle from './site-mode-toggle.svelte';
+	import SiteLogo from './site-logo.svelte';
+	import { SiteButton } from './site-button';
+	import { Social } from '@components';
+	import { UserState } from '@state';
+
+	export let variant: 'dashboard' | 'public' = 'public';
+
+	const user = UserState.getContext();
 </script>
 
-<header class="fixed inset-x-0 bg-milleu-light dark:bg-milleu border-b border-button-light dark:border-button">
+<header
+	class="fixed inset-x-0 bg-milleu-light dark:bg-milleu border-b border-button-light dark:border-button"
+>
 	<div class="wrapper h-14 flex items-center justify-between">
-		<div class="flex gap-8">
-			<a href="/">
-				<span class="font-black text-2xl text-summit-light dark:text-summit">LBP</span>
-				<span class="text-3xl text-button-light dark:text-button">|</span>
-				<span class="uppercase font-light text-2xl text-marque-light dark:text-marque tracking-widest">Noticias</span>
-			</a>
-			<div class="site-header-link-group hidden sm:flex">
-				<a class="site-header-link" href="/">Inicio</a>
-				<a class="site-header-link" href="/dashboard">Dashboard</a>
+		{#if variant === 'public'}
+			<div class="flex gap-8">
+				<SiteLogo variant="main" />
+				<div class="site-header-link-group hidden sm:flex">
+					<a class="site-header-link" href="/">Inicio</a>
+					{#if $user}
+						<a class="site-header-link" href="/dashboard">Dashboard</a>
+					{/if}
+				</div>
 			</div>
-		</div>
-		<SiteModeToggle />
+			<SiteMenu>
+				<SiteModeToggle />
+				<SiteButton.SignInOut square />
+				<Social.Status variant="desktop" />
+			</SiteMenu>
+		{/if}
+		{#if variant === 'dashboard'}
+			<div class="flex items-center gap-8">
+				<div class="flex items-center gap-8">
+					<SiteLogo variant="dashboard" />
+					<a href="/dashboard" class="link hidden text-sm sm:inline">Inicio</a>
+					<a href="/" class="link hidden text-sm sm:inline">Sitio Principal</a>
+				</div>
+			</div>
+			<SiteMenu variant="dashboard">
+				<SiteModeToggle />
+				<SiteButton.SignInOut square />
+				<Social.Status variant="desktop" />
+			</SiteMenu>
+		{/if}
 	</div>
 	{#if $$slots.default}
 		<div class="wrapper h-14 flex items-center justify-between gap-12 overflow-x-auto text-sm">

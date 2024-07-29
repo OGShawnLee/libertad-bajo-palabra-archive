@@ -1,12 +1,14 @@
 <script lang="ts">
-	import type { ComponentType } from 'svelte';
-	import type { Icon } from 'lucide-svelte';
+	import type { Builder } from 'bits-ui';
 	import { Tooltip } from '@components/Tooltip';
+	import { builderActions, getAttrs } from 'bits-ui';
 
 	export let size: 'size-10' | 'size-12';
 	export let href = '';
-	export let icon: ComponentType<Icon>;
+	export let icon: IconProp | undefined = undefined;
 	export let label: string;
+	export let type: "button" | "submit" = "button";
+	export let builders: Builder[] = [];
 </script>
 
 <Tooltip.Root>
@@ -15,21 +17,34 @@
 			<a
 				{href}
 				class="button grid-center {size}"
+				class:min-w-10={size === 'size-10'}
+				class:min-w-12={size === 'size-12'}
 				use:builder.action
+				use:builderActions={{ builders }}
+				{...getAttrs(builders)}
 				{...builder}
 				aria-label={label}
 			>
-				<svelte:component this={icon} />
+					<slot>
+						<svelte:component this={icon} />
+					</slot>
 			</a>
 		{:else}
 			<button
 				class="button grid-center {size}"
+				class:min-w-10={size === 'size-10'}
+				class:min-w-12={size === 'size-12'}
 				use:builder.action
+				use:builderActions={{ builders }}
+				{...getAttrs(builders)}
 				{...builder}
 				aria-label={label}
 				on:click
+				{type}
 			>
-				<svelte:component this={icon} />
+					<slot>
+						<svelte:component this={icon} />
+					</slot>
 			</button>
 		{/if}
 	</Tooltip.Trigger>

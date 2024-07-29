@@ -1,6 +1,11 @@
 export { Button } from './Button';
 export { Card } from './Card';
 export { default as Categories } from './Categories.svelte';
+export { Dialog } from './Dialog';
+export { Icon } from './Icon';
 export { Image } from './Image';
+export { Input } from './Input';
+export { default as Separator } from './Separator.svelte';
+export { Social } from './Social';
 export { default as Time } from './Time.svelte';
 export { Tooltip } from './Tooltip';

@@ -35,7 +35,7 @@
 
 <div class="icon-collection text-lesser">
 	{#if created_at}
-		<div class="icon-group">
+	<div class="icon-group">
 			<CalendarPlus size="16" />
 			<time class="text-xs" datetime={created_at.toISOString()}>
 				{#if variant === 'absolute'}
@@ -51,15 +51,15 @@
 			<CalendarCog size="16" />
 			<time class="text-xs" datetime={updated_at.toISOString()}>
 				{#if variant === 'absolute'}
-					{formatter.format(updated_at)}
+				{formatter.format(updated_at)}
 				{:else}
-					{getRelativeDate(updated_at)}
+				{getRelativeDate(updated_at)}
 				{/if}
 			</time>
 		</div>
 	{/if}
 	{#if reading}
-		<div class="icon-group">
+	<div class="icon-group">
 			<BookOpen size="16" />
 			<span class="text-xs">{reading} minutos</span>
 		</div>
