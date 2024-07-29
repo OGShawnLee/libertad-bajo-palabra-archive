@@ -33,9 +33,9 @@ export default defineConfig({
 		// LAYOUT
 		wrapper: 'max-w-7xl px-4 mx-auto',
 		'wrapper-body': 'max-w-7xl mx-auto sm:px-4',
-		'button-collection': 'flex gap-2',
+		'button-collection': 'flex items-center gap-2',
 		'form-vertical': 'grid gap-8',
-		'input-collection': 'grid gap-5',
+		'input-collection': 'grid gap-4',
 		'input-group': 'group grid gap-2',
 		'icon-collection': 'flex items-center gap-3',
 		'icon-group': 'flex items-center gap-1',

@@ -1,3 +1,3 @@
-<div class="input-group w-full">
+<div class="input-group w-full group">
 	<slot />
 </div>

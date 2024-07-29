@@ -13,7 +13,7 @@
 {#if hidden}
 	<label id="{name}-label" class="sr-only" for={name}>{label}</label>
 {:else}
-	<div class="px-4 flex items-center gap-2">
+	<div class="button-collection px-4">
 		<svelte:component class="group-focus-within:text-accent" this={icon} size={16} />
 		<label id="{name}-label" class="text-summit-light dark:text-summit" for={name}>{label}</label>
 	</div>
