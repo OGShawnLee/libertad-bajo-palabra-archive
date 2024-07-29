@@ -12,10 +12,10 @@
 </script>
 
 {#if size === 'landing'}
-	<article class="grid md:grid-cols-2 items-center gap-y-8 gap-x-4">
+	<article class="grid md:grid-cols-2 items-center gap-6">
 		<Image.Figure captionless />
-		<div class="px-4 grid gap-4">
-			<div class="grid gap-2">
+		<div class="px-4 grid gap-3">
+			<div class="grid gap-1.5">
 				<Categories bigger {geographic_reach} {topics} />
 				<h3 class="heading heading--1 sm:text-2xl lg:text-3xl lg:text-4xl">
 					<a href="/article" class="link">
@@ -30,10 +30,10 @@
 {/if}
 
 {#if size === 'large'}
-	<article class="grid gap-8">
+	<article class="grid gap-6">
 		<Image.Figure captionless />
-		<div class="px-4 grid gap-4">
-			<div class="grid gap-2">
+		<div class="px-4 grid gap-3">
+			<div class="grid gap-1.5">
 				<Categories bigger {geographic_reach} {topics} />
 				<h3 class="heading heading--2">
 					<a href="/article" class="link">
@@ -48,10 +48,10 @@
 {/if}
 
 {#if size === 'medium'}
-	<article class="grid gap-4">
+	<article class="grid gap-6">
 		<Image.Figure captionless />
-		<div class="px-4 grid gap-4">
-			<div class="grid gap-1">
+		<div class="px-4 grid gap-3">
+			<div class="grid gap-1.5">
 		    <Categories {geographic_reach} {topics} />
 				<h3 class="heading heading--4">
 					<a href="/article" class="link">
@@ -66,11 +66,11 @@
 	{/if}
 	
 	{#if size === 'small'}
-	<article class="grid gap-4">
-		<div class="px-4 grid gap-4">
-			<div class="grid gap-1">
+	<article class="grid gap-6">
+		<div class="px-4 grid gap-3">
+			<div class="grid gap-1.5">
 				<Categories {geographic_reach} {topics} />
-				<h3 class="heading heading-4">
+				<h3 class="heading">
 					<a href="/article" class="link">
 						El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD.
 						2017 el año en que AMLO los llamó, pero ellos no le hicieron caso
