@@ -6,7 +6,7 @@
 </script>
 
 <button
-	class="button {height} {main ? 'button--main' : 'px-4'} flex items-center justify-center"
+	class="{height} {main ? 'button-main px-8' : 'button-side px-4'} flex items-center justify-center"
 	{type}
 	on:click
 >

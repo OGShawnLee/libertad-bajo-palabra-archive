@@ -44,7 +44,7 @@
 {#if variant === 'row-collection'}
   <section class="grid gap-8">
     <header class="px-4 sm:px-0">
-      <h2 class="heading heading--2">{title}</h2>
+			<h2 class="heading heading--2">{title}</h2>
     </header>
     <div class="card-row-collection">
       {#each { length: rows } as length}

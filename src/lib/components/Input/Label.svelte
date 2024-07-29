@@ -5,7 +5,7 @@
 	let name: string;
 
 	export let label: string;
-	export let icon: ComponentType<Icon>;
+	export let icon: ComponentType<Icon> | undefined = undefined;
 	export let hidden = false;
 	export { name as for };
 </script>

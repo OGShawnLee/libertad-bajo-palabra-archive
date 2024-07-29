@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Visibility from "./Visibility.svelte";
-	// import { Icon } from '$lib/components/Icon';
+	import { Icon } from "@components/Icon";
+	import { Search } from "lucide-svelte";
 
 	export let id: string;
 	export let placeholder: string;
@@ -16,7 +17,7 @@
 </script>
 
 {#if variant === 'input'}
-	<div class="flex items-center gap-2">
+	<div class="button-collection">
 		<input
 			class="input input--input"
 			{placeholder}
@@ -35,18 +36,19 @@
 
 {#if variant === 'search-input'}
 	<div
-		class="relative h-12 w-full bg-transparent darkborder border border-button-light dark:border-button overflow-hidden focus-within:(border-summit-light dark:border-summit)"
+		class="relative h-12 w-full bg-transparent with-border overflow-hidden focus-within:(border-summit-light dark:border-summit)"
 	>
 		<div
 			class="absolute top-1/2 transform -translate-y-1/2 size-10 hidden place-content-center pointer-events-none sm:grid"
 		>
-			<!-- <Icon.Icon icon="bxs-search text-summit-light dark:text-summit" /> -->
+			<Icon.Lucide class="heading" icon={Search} />
 		</div>
 		<input
-			class="h-full w-full pl-4 pr-4 bg-transparent outline-none font-general placeholder-text-middle sm:pl-10.75"
+			class="h-full w-full pl-4 pr-4 bg-transparent outline-none placeholder-text-lesser sm:pl-10.75"
 			type="text"
 			{id}
 			name={id}
+			required
 			{value}
 			{placeholder}
 		/>

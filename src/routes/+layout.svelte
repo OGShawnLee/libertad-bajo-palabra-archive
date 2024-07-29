@@ -1,6 +1,6 @@
 <script>
 	import 'uno.css';
-	import '@unocss/reset/tailwind.css';
+	import '@unocss/reset/tailwind-compat.css';
 	import { ModeWatcher } from 'mode-watcher';
 	import { UserState } from '@state';
 

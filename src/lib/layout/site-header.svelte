@@ -3,8 +3,9 @@
 	import SiteModeToggle from './site-mode-toggle.svelte';
 	import SiteLogo from './site-logo.svelte';
 	import { SiteButton } from './site-button';
-	import { Social } from '@components';
+	import { Button, Social } from '@components';
 	import { UserState } from '@state';
+	import { Search } from "lucide-svelte";
 
 	export let variant: 'dashboard' | 'public' = 'public';
 
@@ -12,7 +13,7 @@
 </script>
 
 <header
-	class="fixed inset-x-0 bg-milleu-light dark:bg-milleu border-b border-button-light dark:border-button"
+	class="fixed inset-x-0 z-10 bg-milleu-light dark:bg-milleu border-b border-button-light dark:border-button"
 >
 	<div class="wrapper h-14 flex items-center justify-between">
 		{#if variant === 'public'}
@@ -26,6 +27,7 @@
 				</div>
 			</div>
 			<SiteMenu>
+				<Button.Square size="size-10" icon={Search} label="Ir a Busqueda" href="/search" />
 				<SiteModeToggle />
 				<SiteButton.SignInOut square />
 				<Social.Status variant="desktop" />

@@ -70,7 +70,7 @@
 		<div class="px-4 grid gap-4">
 			<div class="grid gap-1">
 				<Categories {geographic_reach} {topics} />
-				<h3 class="heading font-semibold text-sm">
+				<h3 class="heading heading-4">
 					<a href="/article" class="link">
 						El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD.
 						2017 el año en que AMLO los llamó, pero ellos no le hicieron caso

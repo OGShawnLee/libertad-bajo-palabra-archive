@@ -1,4 +1,9 @@
 module default {
+  scalar type GEOReach extending enum<LOCAL, STATAL, NATIONAL, INTERNATIONAL>;
+  scalar type Topic extending enum<
+    CRIME, CULTURE, ECONOMY, EDUCATION, ENTERNTAINMENT, ENVIRONMENT, HEALTH, OTHER, POLITICS, PRESS_RELEASE, SOCIETY, SCIENCE, SPORTS, TECH
+  >;
+
   type User {
     image_key: str;
     image_url: str;

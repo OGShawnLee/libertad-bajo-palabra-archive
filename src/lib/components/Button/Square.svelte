@@ -7,6 +7,7 @@
 	export let href = '';
 	export let icon: IconProp | undefined = undefined;
 	export let label: string;
+	export let main = false;
 	export let type: "button" | "submit" = "button";
 	export let builders: Builder[] = [];
 </script>
@@ -16,7 +17,7 @@
 		{#if href}
 			<a
 				{href}
-				class="button grid-center {size}"
+				class="{main ? 'button-main' : 'button-side'} grid-center {size}"
 				class:min-w-10={size === 'size-10'}
 				class:min-w-12={size === 'size-12'}
 				use:builder.action
@@ -31,7 +32,7 @@
 			</a>
 		{:else}
 			<button
-				class="button grid-center {size}"
+				class="{main ? 'button-main' : 'button-side'} grid-center {size}"
 				class:min-w-10={size === 'size-10'}
 				class:min-w-12={size === 'size-12'}
 				use:builder.action
