@@ -9,5 +9,5 @@
 
 <Select.Trigger class="input-select" {...attrs}>
 	<Select.Value {placeholder} />
-	<Icon.Lucide class="ml-auto text-middle" {icon} />
+	<Icon.Lucide class="ml-auto text-lesser" {icon} />
 </Select.Trigger>

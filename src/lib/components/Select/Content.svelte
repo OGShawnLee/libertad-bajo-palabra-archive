@@ -25,7 +25,7 @@
 	{/if}
 	{#each items as { value, label } (value)}
 		<Select.Item
-			class="h-10 px-3 flex items-center justify-between text-middle cursor-pointer transition duration-150 data-[highlighted]:(bg-button-light dark:bg-button) data-[selected]:(text-summit-light dark:text-summit)"
+			class="h-10 px-3 flex items-center justify-between text-lesser cursor-pointer transition duration-150 data-[highlighted]:(bg-button-light dark:bg-button) data-[selected]:(text-summit-light dark:text-summit)"
 			{value}
 			{label}
 		>
