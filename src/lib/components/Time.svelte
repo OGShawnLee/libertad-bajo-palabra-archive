@@ -6,6 +6,7 @@
 	export let reading = 0;
 	export let created_at: Date | null = null;
 	export let updated_at: Date | null = null;
+	export let joined_at: Date | null = null;
 
 	function getRelativeDate(date: Date) {
 		const now = new Date();
@@ -31,9 +32,25 @@
 			return f("Hace {0} segundo{1}", seconds, seconds > 1 ? "s" : "");
 		}
 	}
+	
 </script>
 
 <div class="icon-collection text-lesser">
+	{#if joined_at}
+		{@const friendlyFormatter = new Intl.DateTimeFormat("es-MX", {
+			year: "numeric",
+			month: "long",
+			day: "numeric",
+			weekday: "long",
+		})}
+		<div class="icon-group">
+			<CalendarPlus size="16" />
+			<time class="text-xs" datetime={joined_at.toISOString()}>
+				Se unió el
+				{friendlyFormatter.format(joined_at)}
+			</time>
+		</div>
+	{/if}
 	{#if created_at}
 		<div class="icon-group">
 			<CalendarPlus size="16" />

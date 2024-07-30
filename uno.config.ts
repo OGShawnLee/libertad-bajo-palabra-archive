@@ -26,6 +26,7 @@ export default defineConfig({
 		"heading--2": "font-semibold text-3xl",
 		"heading--3": "font-medium text-2xl",
 		"heading--4": "font-medium text-lg",
+		"heading--1-profile": "font-bold text-2xl sm:text-4xl",
 		category: "uppercase font-medium",
 		"category--reach": "text-accent-light dark:text-accent",
 		"category--topic": "text-marque-light dark:text-marque",

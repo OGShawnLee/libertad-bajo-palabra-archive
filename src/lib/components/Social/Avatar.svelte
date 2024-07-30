@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Avatar } from "bits-ui";
 
-	export let size: "size-10" | "size-12";
+	export let size: "size-10" | "size-12" | "size-24";
 </script>
 
 <Avatar.Root class={size}>
