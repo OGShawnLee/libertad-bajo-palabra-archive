@@ -7,7 +7,7 @@
 
 <div class="sm:(min-h-screen grid place-content-center)">
 	<main
-		class="min-h-screen py-8 p-4 bg-ground-light dark:bg-ground dark:border-button sm:(min-h-fit w-lg p-8 border border-button-light)"
+		class="dialog min-h-screen sm:(min-h-fit w-lg)"
 	>
 		<header class="flex items-center justify-between">
 			<h1 class="heading heading--2">

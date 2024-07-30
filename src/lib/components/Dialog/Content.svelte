@@ -1,16 +1,14 @@
 <script lang="ts">
-	import { Dialog, Separator } from "bits-ui";
-	import { Button } from "@components";
+	import { Dialog } from "bits-ui";
+	import { Button, Separator } from "@components";
 	import { X } from "lucide-svelte";
 
 	export let title: string;
 </script>
 
 <Dialog.Portal>
-	<Dialog.Overlay class="fixed inset-0 z-50 bg-milleu-light/90 dark:bg-milleu/90" />
-	<Dialog.Content
-		class="fixed-center w-full z-50 p-8 bg-ground-light dark:bg-ground overflow-y-auto sm:(w-lg max-h-[calc(100vh-5rem)] border border-button-light dark:border-button) outline-none"
-	>
+	<Dialog.Overlay class="dialog-overlay" />
+	<Dialog.Content class="dialog dialog--fixed">
 		<header class="flex items-center justify-between">
 			<Dialog.Title asChild let:builder>
 				<h2 class="heading heading--2" use:builder.action {...builder}>
@@ -23,10 +21,10 @@
       -->
 			<div class="button-square-10" aria-hidden />
 		</header>
-		<Separator.Root class="-mx-8 mt-8 mb-4 h-0.25 block bg-button-light dark:bg-button" />
+		<Separator class="-mx-4 mt-8 mb-4 sm:-mx-8" />
 		<slot />
 		<Dialog.Close asChild let:builder>
-			<div class="absolute top-8 right-8">
+			<div class="absolute top-8 right-4">
 				<Button.Square size="size-10" icon={X} label="Cerrar Ventana" builders={[builder]} />
 			</div>
 		</Dialog.Close>
