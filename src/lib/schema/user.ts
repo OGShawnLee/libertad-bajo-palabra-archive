@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import { purify } from "$lib";
 
 export const AuthTokenSchema = v.object({
 	id: v.pipe(v.string("ID debe ser una cadena de texto."), v.trim(), v.uuid("ID debe ser un UUID."))
@@ -26,15 +27,17 @@ export const SignInSchema = v.object({
 	password: PasswordSchema
 });
 
+const NameSchema = v.pipe(
+	v.string("Nombre debe ser una cadena de texto."),
+	v.trim(),
+	v.minLength(20, "Nombre debe tener al menos 20 caracteres."),
+	v.maxLength(64, "Nombre debe tener como máximo 64 caracteres.")
+);
+
 export const SignUpSchema = v.object({
 	email: EmailSchema,
 	password: PasswordSchema,
-	name: v.pipe(
-		v.string("Nombre debe ser una cadena de texto."),
-		v.trim(),
-		v.minLength(20, "Nombre debe tener al menos 20 caracteres."),
-		v.maxLength(64, "Nombre debe tener como máximo 64 caracteres.")
-	),
+	name: NameSchema,
 	"display-name": v.pipe(
 		v.string("Usuario debe ser una cadena de texto."),
 		v.trim(),
@@ -42,4 +45,24 @@ export const SignUpSchema = v.object({
 		v.maxLength(16, "Usuario debe tener como máximo 16 caracteres.")
 	),
 	pin: v.pipe(v.string("Clave inválida."), v.length(5, "Clave debe tener 5 caracteres."))
+});
+
+export const UserSchema = v.object({
+  name: v.optional(NameSchema),
+  location: v.nullable(
+    v.pipe(
+      v.string('Ubicación debe ser una cadena de texto.'),
+      v.minLength(6, 'Ubicación debe tener al menos 4 caracteres.'),
+      v.maxLength(32, 'Ubicación debe tener menos de 32 caracteres.'),
+      v.trim()
+    )
+  ),
+  biography: v.nullable(
+    v.pipe(
+      v.string('Biografía debe ser una cadena de texto.'),
+      v.minLength(32, 'Biografía debe tener al menos 32 caracteres.'),
+      v.maxLength(2048, 'Biografía debe tener menos de 2048 caracteres.'),
+      v.transform(purify)
+    )
+  )
 });

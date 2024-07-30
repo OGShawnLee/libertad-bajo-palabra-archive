@@ -46,6 +46,7 @@ export default defineConfig({
 
 		// UTILS
 		"grid-center": "grid place-content-center",
+		"fixed-center": "fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2",
 
 		// CONTENT
 		"tip-tap-paragraph": "font-light leading-8",

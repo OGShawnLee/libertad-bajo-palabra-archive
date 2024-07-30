@@ -1,6 +1,7 @@
 import type { Writable } from "svelte/store";
 import { getContext, setContext } from "svelte";
 import { writable } from "svelte/store";
+import sanitize from "sanitize-html";
 
 export type Result<Data, Error> = { failed: true; error: Error } | { failed: false; data: Data };
 
@@ -43,6 +44,18 @@ export function getKeysOf<T extends object>(obj: T): (keyof T)[] {
 
 export function isNullish(data: unknown): data is null | undefined {
 	return data === null || data === undefined;
+}
+
+export function purify(content: string) {
+	return sanitize(content, {
+		allowedTags: ['blockquote', 'em', 'h2', 'p', 's', 'strong', 'u'],
+		allowedClasses: {
+			blockquote: ['tip-tap-blockquote'],
+			h2: ['tip-tap-heading'],
+			p: ['tip-tap-paragraph'],
+			strong: ['tip-tap-bold']
+		}
+	});
 }
 
 export async function useAwait<Data, Error>(fn: () => Promise<Data>): Promise<Result<Data, Error>> {

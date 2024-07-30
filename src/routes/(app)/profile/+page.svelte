@@ -36,26 +36,27 @@
 			</div>
 			<Text.Group>
 				<Text.Paragraph>
-					<strong>Luis Donaldo Ortiz García</strong> es un periodista mexicano reconocido por su versatilidad
-					y su capacidad para analizar temas complejos de manera clara y concisa. A lo largo de su carrera,
-					ha cubierto una amplia gama de temas, desde deportes hasta economía y política, siempre con
-					un enfoque riguroso y una búsqueda constante de la verdad.
+					<strong>Luis Donaldo Ortiz García </strong>nació en la <em>Ciudad de México </em>en el seno de una familia de clase media. Desde pequeño, se
+					sintió atraído por el mundo de la comunicación y la información. A los 18 años, ingresó a la <em>Escuela de Periodismo Carlos Septién García</em>, donde se <strong>destacó por su talento para la escritura y su compromiso con la verdad.</strong>
 				</Text.Paragraph>
 				<Text.Paragraph>
-					Su trabajo como editor ha sido fundamental para consolidar a "Sin Censura" como uno de los
-					medios de comunicación digitales más importantes de México. Bajo su dirección, el
-					periódico ha ganado prestigio por su periodismo crítico e independiente.
+					Tras graduarse con honores, Luis comenzó su carrera como reportero en un pequeño periódico local. Su pasión por el periodismo lo llevó a cubrir una amplia gama de temas, desde la política y la economía hasta la cultura y el deporte. Su trabajo se caracterizó por su <strong>rigor, su honestidad y su capacidad para conectar con las personas</strong>.
 				</Text.Paragraph>
 				<Text.Paragraph>
-					Además de su trayectoria profesional, <strong>Luis Donaldo Ortiz García</strong> es también
-					un columnista habitual en diversos medios de comunicación.
+					Con el tiempo, Luis se convirtió en <strong>uno de los periodistas más respetados de México</strong>. Su trabajo le valió numerosos premios y reconocimientos, tanto nacionales como internacionales. Entre sus logros más destacados se encuentran el <strong>Premio Nacional de Periodismo,  Premio Ortega y Gasset y el Premio María Moors Cabot</strong>.
 				</Text.Paragraph>
 				<Text.Paragraph>
-					<strong>
-						Luis Donaldo Ortiz García es un periodista ejemplar que ha dedicado su vida a la defensa
-						de la verdad y la justicia. Su trabajo es una inspiración para las nuevas generaciones
-						de periodistas.
-					</strong>
+					Luis siempre ha utilizado su plataforma como periodista para defender a los más
+					vulnerables y luchar por la justicia social. Ha sido un crítico acérrimo de la corrupción,
+					la impunidad y la violencia. Su trabajo ha inspirado a muchos jóvenes a seguir una carrera
+					en el periodismo y a defender sus derechos.
+				</Text.Paragraph>
+				<Text.Paragraph>
+					<strong>Luis Donaldo Ortiz García es un ejemplo de lo que un buen periodista puede lograr. Su
+						compromiso con la verdad, la justicia y la libertad lo ha convertido en una figura
+						emblemática del periodismo mexicano. Su legado continuará inspirando a las nuevas
+						generaciones de periodistas a luchar por un mundo más justo e informado
+					</strong>.
 				</Text.Paragraph>
 			</Text.Group>
 		</div>

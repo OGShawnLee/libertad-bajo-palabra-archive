@@ -27,6 +27,7 @@ interface AuthClient<Payload extends object, User extends object> {
 	getAuthToken(cookies: Cookies): Payload;
 	findAuthToken(cookies: Cookies): Result<Payload, Errors>;
 	findCurrentUser(cookie: Cookies): Promise<Result<User | null, string>>;
+	getcurrentUser(cookies: Cookies): Promise<User>;
 	setAuthCookie(cookies: Cookies, payload: Payload): Payload;
 	handle: Handle;
 	signInRoute: string;
@@ -122,6 +123,12 @@ function createAuthClient<Payload extends object, User extends object>({
 		});
 	}
 
+	async function getCurrentFromCookies(cookies: Cookies) {
+		const user = await findCurrentUserFromCookies(cookies);
+		if (user.failed || isNullish(user.data)) throw redirect(303, signInRoute);
+		return user.data;
+	}
+
 	async function checkAuthorizationFromCookies(cookies: Cookies, id: string) {
 		const res = await useAwait<boolean, string>(async () => {
 			const token = findAuthToken(cookies);
@@ -139,6 +146,7 @@ function createAuthClient<Payload extends object, User extends object>({
 		handle,
 		setAuthCookie,
 		signInRoute,
+		getcurrentUser: getCurrentFromCookies,
 		findCurrentUser: findCurrentUserFromCookies,
 		getAuthToken(cookies) {
 			const token = findAuthToken(cookies);
