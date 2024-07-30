@@ -117,9 +117,11 @@
           </div>
         {/if}
 			</div>
-			<Text.Group>
-        {@html data.author.biography}
-			</Text.Group>
+			{#if data.author.biography}
+				<Text.Group>
+					{@html data.author.biography}
+				</Text.Group>
+			{/if}
 		</div>
 	</main>
 	<Card.Article.Collection title="Artículos" variant="row-collection" />
