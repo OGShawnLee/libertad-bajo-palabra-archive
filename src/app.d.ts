@@ -13,6 +13,7 @@ declare global {
 	}
 
 	type IconProp = ComponentType<Icon>;
+	type Nullish<T> = T | null | undefined;
 }
 
 export {};

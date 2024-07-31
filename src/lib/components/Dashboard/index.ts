@@ -1,0 +1,7 @@
+import _Section from "./Section.svelte";
+import _Stat from "./Stat.svelte";
+
+export namespace Dashboard {
+	export const Section = _Section;
+	export const Stat = _Stat;
+}

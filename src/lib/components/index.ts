@@ -1,6 +1,7 @@
 export { Button } from "./Button";
 export { Card } from "./Card";
 export { default as Categories } from "./Categories.svelte";
+export { Dashboard } from "./Dashboard";
 export { Dialog } from "./Dialog";
 export { Icon } from "./Icon";
 export { Image } from "./Image";
@@ -11,3 +12,4 @@ export { Social } from "./Social";
 export { Select } from "./Select";
 export { default as Time } from "./Time.svelte";
 export { Tooltip } from "./Tooltip";
+export { default as Uploader } from "./Uploader.svelte";

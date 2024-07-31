@@ -4,6 +4,7 @@ import _Input from "./Input.svelte";
 import _Label from "./Label.svelte";
 import _Pin from "./Pin.svelte";
 import _Root from "./Root.svelte";
+import _TextArea from "./TextArea.svelte";
 
 export namespace Input {
 	export const Error = _Error;
@@ -12,4 +13,5 @@ export namespace Input {
 	export const Label = _Label;
 	export const Pin = _Pin;
 	export const Root = _Root;
+	export const TextArea = _TextArea;
 }

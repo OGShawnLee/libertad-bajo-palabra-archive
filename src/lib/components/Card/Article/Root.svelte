@@ -1,11 +1,12 @@
 <script lang="ts">
+	import type { GEOReach, Topic } from "@interfaces";
 	import Categories from "@components/Categories.svelte";
 	import Time from "@components/Time.svelte";
 	import { Image } from "@components/Image";
 
 	export let size: "landing" | "large" | "medium" | "small";
-	export let geographic_reach: "LOCAL" | "STATAL" | "NATIONAL" | "INTERNATIONAL" = "NATIONAL";
-	export let topics: string[] = ["Crimen"];
+	export let geographic_reach: Nullish<GEOReach> = "NATIONAL";
+	export let topics: Nullish<Topic[]> = ["CRIME"];
 
 	const created_at = new Date("2024-07-24");
 </script>

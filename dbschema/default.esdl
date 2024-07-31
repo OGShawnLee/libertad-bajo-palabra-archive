@@ -1,12 +1,101 @@
+module Metrics {
+  type Author {
+    required author: default::User {
+      constraint exclusive;
+    }
+    article_count := .news_count + .opinion_count; 
+    required draft_count: int32 {
+      constraint min_value(0);
+      default := 0;
+    }
+    required column_count: int16 {
+      constraint min_value(0);
+      default := 0;
+    }
+    required news_count: int32 {
+      constraint min_value(0);
+      default := 0;
+    }
+    required opinion_count: int32 {
+      constraint min_value(0);
+      default := 0;
+    }
+    log_count := (
+      select count((select default::Log filter .author.id = __source__.author.id))
+    );
+  }
+
+  type Article {
+    required article: default::Article {
+      constraint exclusive;
+    }
+    view_count: int64 {
+      constraint min_value(0);
+      default := 0;
+    }
+  }
+
+  type Column {
+    required column: default::Column {
+      constraint exclusive;
+    }
+    required opinion_count: int32 {
+      constraint min_value(0);
+      default := 0;
+    }
+    required view_count: int64 {
+      constraint min_value(0);
+      default := 0;
+    }
+  }
+}
+
 module default {
+  scalar type Action extending enum <ADD, EDIT, REMOVE>;
   scalar type GEOReach extending enum<LOCAL, STATAL, NATIONAL, INTERNATIONAL>;
   scalar type Topic extending enum<
     CRIME, CULTURE, ECONOMY, EDUCATION, ENTERNTAINMENT, ENVIRONMENT, HEALTH, OTHER, POLITICS, PRESS_RELEASE, SOCIETY, SCIENCE, SPORTS, TECH
   >;
 
+  type Avatar {
+    image_url: str {
+      annotation description := "The URL generated from Uploadthing. Used for displaying the image."; 
+      constraint min_len_value(6);
+      constraint max_len_value(256);
+    } 
+    image_key: str {
+      annotation description := "The unique id of the image. Used for deleting the image from Uploadthing."; 
+      constraint min_len_value(6);
+      constraint max_len_value(256);
+      constraint exclusive;
+    }
+  }
+
+  type Image extending Avatar {
+    image_label: str {
+      constraint min_len_value(6);
+      constraint max_len_value(256);
+    }
+    image_src: str {
+      constraint min_len_value(3);
+      constraint max_len_value(64);
+      default := "WEB";
+    }
+    is_orphan := (select not exists (.<image));
+  }
+
+  type StrictImage extending Image {
+    overloaded required image_url;
+    overloaded required image_key;
+    overloaded required image_label;
+    overloaded required image_src;
+  }
+
   type User {
-    image_key: str;
-    image_url: str;
+    required avatar: Avatar {
+      default := (insert Avatar);
+      constraint exclusive;
+    }
     required name: str {
       constraint min_len_value(20);
       constraint max_len_value(64);
@@ -27,7 +116,7 @@ module default {
     }
     biography: str {
       constraint min_len_value(32);
-      constraint max_len_value(2048);
+      constraint max_len_value(4096);
     }
     required hashed_password: str {
       constraint min_len_value(8);
@@ -38,5 +127,278 @@ module default {
       rewrite insert using (datetime_of_statement());
       default := datetime_of_statement();
     }
+    last_published_at: datetime {
+      annotation description := "When this user last published an article";
+    }
+    metrics := (select Metrics::Author filter .author.id = __source__.id);
+
+    trigger create_user_metrics 
+    after insert 
+    for each do (
+      insert Metrics::Author {
+        author := __new__
+      }
+    );
+  }
+
+  type Log {
+    required author: User;
+    record: Record {
+      on target delete allow;
+    } 
+    required action: Action;
+    required created_at: datetime {
+      readonly := true;
+      rewrite insert using (datetime_of_statement());
+      default := datetime_of_statement();
+    }
+  }
+
+  type Record {
+    required author: User;
+    required title: str;
+    clean_title := str_trim(str_lower(.title));
+    content: str;
+    required created_at: datetime {
+      readonly := true;
+      rewrite insert using (datetime_of_statement());
+      default := datetime_of_statement();
+    }
+
+    trigger create_add_log
+    after insert
+    for each do (
+      insert Log {
+        author := __new__.author,
+        record := __new__,
+        action := Action.ADD
+      }
+    );
+
+    trigger create_edit_log
+    after update 
+    for each do (    
+      insert Log {
+        author := __new__.author,
+        record := __new__,
+        action := Action.EDIT
+      }
+    );
+
+    trigger create_remove_log
+    after delete
+    for each do (
+      insert Log {
+        author := __old__.author,
+        record := __old__,
+        action := Action.REMOVE
+      }
+    );
+  }
+
+  type Draft extending Record {
+    article := (select Article filter .clean_title = __source__.clean_title);
+    column: Column;
+    overloaded required title: str {
+      constraint min_len_value(32);
+      constraint max_len_value(256);
+    } 
+    overloaded content: str {
+      constraint min_len_value(512);
+      constraint max_len_value(4096);
+    }
+    image: Image {
+      on source delete allow;
+      constraint exclusive;
+    }    
+    geographic_reach: GEOReach;
+    topics: array<Topic> {
+      constraint expression on (
+        len(__subject__) > 0 and len(__subject__) < 4
+      );
+    }
+    has_basic_information: bool {
+      rewrite insert, update using (
+        select exists .content 
+          and exists .image
+          and len(.content) > 512
+      );
+    }
+    can_be_published_as_notice: bool {
+      rewrite insert, update using (
+        select .has_basic_information
+          and exists .geographic_reach
+          and exists .topics
+      );
+    }
+    can_be_published_as_opinion: bool {
+      rewrite insert, update using (
+        select .has_basic_information and exists .column
+      );
+    }
+    updated_at: datetime {
+      rewrite update using (
+        std::datetime_of_statement()
+        if <json>__subject__ {**} != <json>__old__ {**}
+        else __old__.updated_at
+      );
+    }
+
+    trigger increment_draft_count
+    after insert
+    for each do (
+      update Metrics::Author 
+      filter .author.id = __new__.author.id
+      set {
+        draft_count := .draft_count + 1
+      } 
+    );
+
+    trigger decrement_draft_count
+    after delete
+    for all do (
+      update Metrics::Author
+      filter .author.id = __old__.author.id
+      set {
+        draft_count := (
+          select count((select Draft filter .author.id = __old__.author.id))
+        )
+      }
+    );
+
+    constraint exclusive on (.clean_title);
+  }
+
+  type Article extending Record {
+    draft := (select Draft filter .clean_title = __source__.clean_title);
+    overloaded required title: str {
+      constraint min_len_value(32);
+      constraint max_len_value(256);
+    } 
+    overloaded required content: str {
+      constraint min_len_value(512);
+      constraint max_len_value(4096);
+    }
+    required image: StrictImage {
+      constraint exclusive;
+    }
+    required geographic_reach: GEOReach;
+    required topics: array<Topic> {
+      constraint expression on (
+        len(__subject__) > 0 and len(__subject__) < 4
+      );
+    }
+    updated_at: datetime {
+      rewrite update using (
+        std::datetime_of_statement()
+        if <json>__subject__ {**} != <json>__old__ {**}
+        else __old__.updated_at
+      );
+    }
+    metrics := (select Metrics::Article filter .article.id = __source__.id);
+
+    trigger create_article_metrics 
+    after insert 
+    for each do (
+      insert Metrics::Article {
+        article := __new__
+      }
+    );
+
+    trigger update_user_last_published_at 
+    after insert 
+    for each do (
+      update User filter .id = __new__.author.id
+      set {
+        last_published_at := __new__.created_at
+      }
+    );
+
+    constraint exclusive on (.clean_title);
+  } 
+
+  type News extending Article {
+    trigger increment_user_metrics_notice_count
+    after insert 
+    for each do (
+      update Metrics::Author filter .author.id = __new__.author.id
+      set {
+        news_count := .news_count + 1
+      }
+    );
+  }
+
+  type Opinion extending Article {
+    required column: Column;
+    overloaded topics;
+    overloaded geographic_reach;
+
+    trigger update_column_last_issued_at
+    after insert 
+    for each do (
+      update Column filter .id = __new__.column.id
+      set {
+        last_issued_at := __new__.created_at
+      }
+    );
+
+    trigger increment_user_metrics_opinion_count
+    after insert 
+    for each do (
+      update Metrics::Author filter .author.id = __new__.author.id
+      set {
+        opinion_count := .opinion_count + 1
+      }
+    );
+
+    trigger increment_column_metrics_opinion_count
+    after insert 
+    for each do (
+      update Metrics::Column filter .column.id = __new__.column.id
+      set {
+        opinion_count := .opinion_count + 1
+      }
+    );
+  }
+
+  type Column extending Record {
+    overloaded required title: str {
+      constraint min_len_value(4);
+      constraint max_len_value(32);
+    }
+    overloaded required content: str {
+      constraint min_len_value(256);
+      constraint max_len_value(2048);
+    }
+
+    last_issued_at: datetime;
+    last_updated_at: datetime {
+      rewrite update using (
+        std::datetime_of_statement()
+        if 
+          not __specified__.last_issued_at
+          or (__subject__.title != __old__.title) 
+          or (__subject__.content != __old__.content)
+        else __old__.last_updated_at
+      );
+    }
+    metrics := (select Metrics::Column filter .column.id = __source__.id);
+
+    trigger create_column_metrics 
+    after insert 
+    for each do (
+      insert Metrics::Column {
+        column := __new__
+      }
+    );
+
+    trigger increment_user_metrics_column_count
+    after insert 
+    for each do (
+      update Metrics::Author filter .author.id = __new__.author.id
+      set {
+        column_count := .column_count + 1
+      }
+    );
   }
 }

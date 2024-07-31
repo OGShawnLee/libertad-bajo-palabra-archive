@@ -20,7 +20,8 @@ const config = {
 			"@schema": "src/lib/schema",
 			"@db": "src/lib/server/db",
 			"@interfaces": "src/lib/interfaces",
-			"@state": "src/lib/state"
+			"@state": "src/lib/state",
+			"@uploadthing": "src/lib/server/uploadthing"
 		}
 	}
 };

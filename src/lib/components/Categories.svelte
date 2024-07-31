@@ -1,20 +1,25 @@
 <script lang="ts">
-	export let bigger = false;
-	export let geographic_reach: "LOCAL" | "STATAL" | "NATIONAL" | "INTERNATIONAL" = "NATIONAL";
-	export let topics: string[] = ["Crimen"];
+	import type { GEOReach, Topic } from "@interfaces";
+	import { GEOReachEnumeration, TopicEnumeration } from "@schema/article";
 
-	const labels = {
-		LOCAL: "Local",
-		STATAL: "Estatal",
-		NATIONAL: "Nacional",
-		INTERNATIONAL: "Internacional"
-	};
-	const label = labels[geographic_reach];
+	export let bigger = false;
+	export let geographic_reach: Nullish<GEOReach> = "NATIONAL";
+	export let topics: Nullish<Topic[]> = ["CRIME"];
 </script>
 
-<div class="flex gap-2">
-	<span class="category category--reach {bigger ? 'text-sm' : 'text-xs'}">{label}</span>
-	{#each topics as topic}
-		<span class="category category--topic {bigger ? 'text-sm' : 'text-xs'}">{topic}</span>
-	{/each}
-</div>
+{#if geographic_reach || topics}
+	<div class="flex gap-2">
+		{#if geographic_reach}
+			<span class="category category--reach {bigger ? 'text-sm' : 'text-xs'}">
+				{GEOReachEnumeration[geographic_reach]}
+			</span>
+		{/if}
+		{#if topics}
+			{#each topics as topic}
+				<span class="category category--topic {bigger ? 'text-sm' : 'text-xs'}">
+					{TopicEnumeration[topic]}
+				</span>
+			{/each}
+		{/if}
+	</div>
+{/if}

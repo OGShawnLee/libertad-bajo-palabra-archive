@@ -5,6 +5,16 @@ import sanitize from "sanitize-html";
 
 export type Result<Data, Error> = { failed: true; error: Error } | { failed: false; data: Data };
 
+export function c(className: string, conditional: Record<string, boolean | undefined>) {
+	return className.concat(
+		" ",
+		Object.entries(conditional)
+			.filter((entry) => entry[1])
+			.map(([key]) => key)
+			.join(" ").trim()
+	);
+}
+
 export function createGlobalState<State>(name: string) {
 	return {
 		mount(value: State) {

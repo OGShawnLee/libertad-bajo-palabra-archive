@@ -5,7 +5,7 @@
 	import { SiteButton } from "./site-button";
 	import { Button, Social } from "@components";
 	import { UserState } from "@state";
-	import { Search } from "lucide-svelte";
+	import { File, Search } from "lucide-svelte";
 
 	export let variant: "dashboard" | "public" = "public";
 
@@ -28,6 +28,9 @@
 			</div>
 			<SiteMenu>
 				<Button.Square size="size-10" icon={Search} label="Ir a Busqueda" href="/search" />
+				{#if $user}
+					<Button.Square size="size-10" icon={File} label="Crear un Artículo" href="/dashboard/editor/start" />
+				{/if}
 				<SiteModeToggle />
 				<SiteButton.SignInOut square />
 				<Social.Status variant="desktop" />
@@ -42,6 +45,9 @@
 				</div>
 			</div>
 			<SiteMenu variant="dashboard">
+				{#if $user}
+					<Button.Square size="size-10" icon={File} label="Crear un Artículo" href="/dashboard/editor/start" />
+				{/if}
 				<SiteModeToggle />
 				<SiteButton.SignInOut square />
 				<Social.Status variant="desktop" />

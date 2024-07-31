@@ -1,11 +1,11 @@
 <script>
 	import Editor from "$lib/editor"
   import { Button, Card, Dialog, Image, Input, Social, Text, Time } from "@components";
-  import { Field, Control } from "formsnap";
-  import { MapPin } from "lucide-svelte";
   import { UserSchema } from "@schema/user";
-	import { valibotClient } from "sveltekit-superforms/adapters";
+  import { MapPin } from "lucide-svelte";
 	import { superForm } from "sveltekit-superforms";
+	import { valibotClient } from "sveltekit-superforms/adapters";
+  import { Field, Control } from "formsnap";
 
   export let data;
 

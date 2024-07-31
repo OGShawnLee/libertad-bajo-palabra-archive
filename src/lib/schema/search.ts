@@ -61,22 +61,18 @@ const TopicSearchSchema = v.pipe(
 		return false;
 	}, "Las categorías no puede contener duplicados"),
 	v.transform((input) => {
-		let output = input;
-
-		// WHEN OTHER IS NOT THE ONLY TOPIC, WE REMOVE IT
+		// REMOVE "ANY" IF OTHER TOPICS ARE SELECTED
 		if (input.includes("ANY") && input.length > 1) {
-			output = input.filter((topic) => topic !== "ANY");
-
-			console.log("HEY");
+			input = input.filter((topic) => topic !== "ANY");
 		}
 
-		// WHEN OTHER IS NOT THE ONLY TOPIC, WE REMOVE IT
+		// REMOVE "OTHER" IF OTHER TOPICS ARE SELECTED
 		if (input.includes("OTHER") && input.length > 1) {
-			output = input.filter((topic) => topic !== "OTHER");
+			input = input.filter((topic) => topic !== "OTHER");
 		}
 
 		// ORDER ALPHABETICALLY BY LABEL (SPANISH)
-		return output.sort((a, b) =>
+		return input.sort((a, b) =>
 			TopicSearchEnumeration[a].localeCompare(TopicSearchEnumeration[b])
 		);
 	})
