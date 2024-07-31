@@ -52,6 +52,10 @@ export function getKeysOf<T extends object>(obj: T): (keyof T)[] {
 	return Object.keys(obj) as (keyof T)[];
 }
 
+export function join(base: string, ...additional: string[]) {
+	return [base, ...additional].join(" ").trim();
+}
+
 export function isNullish(data: unknown): data is null | undefined {
 	return data === null || data === undefined;
 }

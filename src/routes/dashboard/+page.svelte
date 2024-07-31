@@ -105,6 +105,15 @@
 						<Dashboard.Log {log} record={log.record} />
 					{/each}
 				</div>
+				<Separator class="-mx-8 my-4" />
+				<footer class="flex items-center justify-end">
+					<a
+						href="/dashboard/logs"
+						class="ml-auto link font-medium text-sm text-lesser-light dark:text-lesser"
+					>
+						Ver más registros
+					</a>
+				</footer>
 			</Dashboard.Section>
 		</div>
 	</div>

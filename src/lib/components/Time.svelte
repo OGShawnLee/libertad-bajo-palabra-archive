@@ -2,7 +2,7 @@
 	import { CalendarPlus, CalendarCog, BookOpen } from "lucide-svelte";
 	import { f, formatter } from "$lib";
 
-	export let variant: "absolute" | "relative";
+	export let variant: "absolute" | "relative" = "absolute";
 	export let reading = 0;
 	export let created_at: Date | null = null;
 	export let updated_at: Date | null = null;
@@ -35,7 +35,9 @@
 	}
 </script>
 
-{#if created_at || joined_at || reading || updated_at}
+{#if $$slots.default}
+	<slot {formatter} {getRelativeDate} />
+{:else if created_at || joined_at || reading || updated_at}
 	<div class="icon-collection text-lesser">
 		{#if joined_at}
 			{@const friendlyFormatter = new Intl.DateTimeFormat("es-MX", {

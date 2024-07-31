@@ -6,6 +6,7 @@ export { Dialog } from "./Dialog";
 export { Icon } from "./Icon";
 export { Image } from "./Image";
 export { Input } from "./Input";
+export { Table } from "./Table";
 export { Text } from "./Text";
 export { default as Separator } from "./Separator.svelte";
 export { Social } from "./Social";
