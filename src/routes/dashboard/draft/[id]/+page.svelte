@@ -54,11 +54,7 @@
 						</div>
 					</div>
 				</div>
-				<Image.Figure
-					src={data.draft.image?.image_url}
-					caption={data.draft.image?.image_label}
-					source={data.draft.image?.image_src}
-				/>
+				<Image.Figure image={data.draft.image} />
 				<div class="px-4 sm:px-16">
 					{#if data.draft.content}
 						<Text.Group>

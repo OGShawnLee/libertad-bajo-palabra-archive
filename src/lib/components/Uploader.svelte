@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { Button } from '@components/Button';
-	import { Icon } from '@components/Icon';
+	import { Button } from "@components/Button";
+	import { Icon } from "@components/Icon";
 	import { Image } from "@components/Image";
-  import { Input } from "@components/Input";
-  import { ImagePlus }  from "lucide-svelte";
+	import { Input } from "@components/Input";
+	import { ImagePlus } from "lucide-svelte";
 
 	export let files: FileList;
 	export let imageURL: Nullish<string>;
 	export let imageKey: Nullish<string>;
-  export let imageSRC: Nullish<string>;
-  export let imageLabel: Nullish<string>;
+	export let imageSRC: Nullish<string>;
+	export let imageLabel: Nullish<string>;
 
 	let imagePathURL = imageURL;
 	let inputRef: HTMLInputElement;
@@ -25,7 +25,7 @@
 
 	function isValidImageType(type: string) {
 		return (
-			type === 'image/jpg' || type === 'image/jpeg' || type === 'image/png' || type === 'image/webp'
+			type === "image/jpg" || type === "image/jpeg" || type === "image/png" || type === "image/webp"
 		);
 	}
 
@@ -38,7 +38,7 @@
 					resolve(reader.result as string);
 				};
 			} else {
-				reject('Invalid Image Type');
+				reject("Invalid Image Type");
 			}
 		});
 	}
@@ -47,10 +47,12 @@
 <Input.Root>
 	<Input.Label for="image" label="Imagen" hidden />
 	{#if imagePathURL}
-    <Image.Figure src={imagePathURL} caption={imageLabel} source={imageSRC}/>
+		<Image.Figure
+			image={{ image_label: imageLabel, image_src: imageSRC, image_url: imagePathURL }}
+		/>
 	{/if}
 	<Button.Rectangle height="h-12" on:click={() => inputRef.click()}>
-		{imagePathURL ? 'Cambiar' : 'Subir'} Imagen
+		{imagePathURL ? "Cambiar" : "Subir"} Imagen
 		<Icon.Lucide icon={ImagePlus} class="ml-auto text-lesser-light dark:text-lesser" />
 	</Button.Rectangle>
 	<input type="hidden" name="image-key" value={imageKey} />
