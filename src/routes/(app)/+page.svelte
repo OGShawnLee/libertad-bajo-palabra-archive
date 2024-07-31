@@ -18,12 +18,12 @@
 			{#each ["LOCAL", "STATAL", "NATIONAL", "INTERNATIONAL"] as geographic_reach}
 				<section class="grid gap-12">
 					<h3 class="sr-only">{geographic_reach}</h3>
-					<Card.Article.Root size="medium" {geographic_reach} topics={["Economía"]} />
+					<Card.Article.Root size="medium" {geographic_reach} topics={["ECONOMY"]} />
 					<div class="grid gap-8">
-						<Card.Article.Root size="small" {geographic_reach} topics={["Economía"]} />
-						<Card.Article.Root size="small" {geographic_reach} topics={["Economía"]} />
-						<Card.Article.Root size="small" {geographic_reach} topics={["Economía"]} />
-						<Card.Article.Root size="small" {geographic_reach} topics={["Economía"]} />
+						<Card.Article.Root size="small" {geographic_reach} topics={["ECONOMY"]} />
+						<Card.Article.Root size="small" {geographic_reach} topics={["ECONOMY"]} />
+						<Card.Article.Root size="small" {geographic_reach} topics={["ECONOMY"]} />
+						<Card.Article.Root size="small" {geographic_reach} topics={["ECONOMY"]} />
 					</div>
 				</section>
 			{/each}
