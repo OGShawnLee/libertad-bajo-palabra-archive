@@ -1,6 +1,6 @@
 <script>
 	import { Button, Categories, Dashboard, Separator, Social, Time } from "@components";
-	import { Cog, Trash } from "lucide-svelte";
+	import { Cog, Play, Trash } from "lucide-svelte";
 
 	export let data;
 </script>
@@ -68,6 +68,12 @@
 								size="size-10"
 								label="Editar Borrador"
 								href="/dashboard/{draft.id}/editor/start"
+							/>
+							<Button.Square
+								icon={Play}
+								size="size-10"
+								label="Previsualizar Borrador"
+								href="/dashboard/draft/{draft.id}"
 							/>
 							<Button.Square icon={Trash} size="size-10" label="Eliminar Borrador" />
 						</div>

@@ -35,58 +35,60 @@
 	}
 </script>
 
-<div class="icon-collection text-lesser">
-	{#if joined_at}
-		{@const friendlyFormatter = new Intl.DateTimeFormat("es-MX", {
-			year: "numeric",
-			month: "long",
-			day: "numeric",
-			weekday: "long"
-		})}
-		<div class="icon-group">
-			{#if !iconless}
-				<CalendarPlus size="16" />
-			{/if}
-			<time class="text-xs" datetime={joined_at.toISOString()}>
-				Se unió el
-				{friendlyFormatter.format(joined_at)}
-			</time>
-		</div>
-	{/if}
-	{#if created_at}
-		<div class="icon-group">
-			{#if !iconless}
-				<CalendarPlus size="16" />
-			{/if}
-			<time class="text-xs" datetime={created_at.toISOString()}>
-				{#if variant === "absolute"}
-					{formatter.format(created_at)}
-				{:else}
-					{getRelativeDate(created_at)}
+{#if created_at || joined_at || reading || updated_at}
+	<div class="icon-collection text-lesser">
+		{#if joined_at}
+			{@const friendlyFormatter = new Intl.DateTimeFormat("es-MX", {
+				year: "numeric",
+				month: "long",
+				day: "numeric",
+				weekday: "long"
+			})}
+			<div class="icon-group">
+				{#if !iconless}
+					<CalendarPlus size="16" />
 				{/if}
-			</time>
-		</div>
-	{/if}
-	{#if updated_at}
-		<div class="icon-group">
-			{#if !iconless}
-				<CalendarCog size="16" />
-			{/if}
-			<time class="text-xs" datetime={updated_at.toISOString()}>
-				{#if variant === "absolute"}
-					{formatter.format(updated_at)}
-				{:else}
-					{getRelativeDate(updated_at)}
+				<time class="text-xs" datetime={joined_at.toISOString()}>
+					Se unió el
+					{friendlyFormatter.format(joined_at)}
+				</time>
+			</div>
+		{/if}
+		{#if created_at}
+			<div class="icon-group">
+				{#if !iconless}
+					<CalendarPlus size="16" />
 				{/if}
-			</time>
-		</div>
-	{/if}
-	{#if reading}
-		<div class="icon-group">
-			{#if !iconless}
-				<BookOpen size="16" />
-			{/if}
-			<span class="text-xs">{reading} minutos</span>
-		</div>
-	{/if}
-</div>
+				<time class="text-xs" datetime={created_at.toISOString()}>
+					{#if variant === "absolute"}
+						{formatter.format(created_at)}
+					{:else}
+						{getRelativeDate(created_at)}
+					{/if}
+				</time>
+			</div>
+		{/if}
+		{#if updated_at}
+			<div class="icon-group">
+				{#if !iconless}
+					<CalendarCog size="16" />
+				{/if}
+				<time class="text-xs" datetime={updated_at.toISOString()}>
+					{#if variant === "absolute"}
+						{formatter.format(updated_at)}
+					{:else}
+						{getRelativeDate(updated_at)}
+					{/if}
+				</time>
+			</div>
+		{/if}
+		{#if reading}
+			<div class="icon-group">
+				{#if !iconless}
+					<BookOpen size="16" />
+				{/if}
+				<span class="text-xs">{reading} minutos</span>
+			</div>
+		{/if}
+	</div>
+{/if}
