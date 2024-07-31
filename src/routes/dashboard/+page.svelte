@@ -1,0 +1,105 @@
+<script>
+	import { Button, Categories, Dashboard, Separator, Social, Time } from "@components";
+	import { Cog, Trash } from "lucide-svelte";
+
+	export let data;
+</script>
+
+<svelte:head>
+	<title>Dashboard - LBP Noticias</title>
+</svelte:head>
+
+<main class="grid gap-10">
+	<header>
+		<h1 class="heading heading--1">Dashboard</h1>
+	</header>
+	<Separator />
+	<div class="grid items-start gap-4 gap-y-8 lg:(grid-cols-12 gap-y-4)">
+		{#if data.metrics}
+			<section
+				class="grid grid-cols-2 grid-cols-12 gap-4 sm:grid-cols-3 lg:(col-span-12 grid-cols-6)"
+			>
+				<h2 class="sr-only">Estadisticas</h2>
+				<Dashboard.Stat title="Artículos" count={data.metrics.article_count} />
+				<Dashboard.Stat title="Columnas" count={data.metrics.column_count} />
+				<Dashboard.Stat title="Borradores" count={data.metrics.draft_count} />
+				<Dashboard.Stat title="Registros" count={data.metrics.log_count} />
+				<Dashboard.Stat title="Noticias" count={data.metrics.news_count} />
+				<Dashboard.Stat title="Opiniones" count={data.metrics.opinion_count} />
+			</section>
+		{/if}
+		<Dashboard.Section
+			width="lg:col-span-8"
+			title="Borradores"
+			subtitle="Administre y visualice sus borradores de noticia rápidamente."
+		>
+			<div class="grid gap-8">
+				{#each data.drafts as draft (draft.id)}
+					<article
+						class="flex flex-col gap-6 {draft.image ? 'sm:(grid items-center grid-cols-12)' : ''}"
+					>
+						{#if draft.image}
+							<div class="w-full h-full sm:col-span-4">
+								<img
+									class="w-full h-full object-center object-cover"
+									src={draft.image.image_url}
+									alt={draft.image.image_label}
+								/>
+							</div>
+						{/if}
+						<div class="grid gap-3 {draft.image ? 'col-span-8' : 'col-span-12'}">
+							<div class="grid gap-1.5">
+								<Categories geographic_reach={draft.geographic_reach} topics={draft.topics} />
+								<h3 class="heading heading--4">
+									<a href="/dashboard/{draft.id}/editor/start" class="link">
+										{draft.title}
+									</a>
+								</h3>
+							</div>
+							<Time
+								variant="absolute"
+								created_at={draft.created_at}
+								updated_at={draft.updated_at}
+							/>
+						</div>
+						<div class="button-collection">
+							<Button.Square
+								icon={Cog}
+								size="size-10"
+								label="Editar Borrador"
+								href="/dashboard/{draft.id}/editor/start"
+							/>
+							<Button.Square icon={Trash} size="size-10" label="Eliminar Borrador" />
+						</div>
+					</article>
+				{/each}
+			</div>
+		</Dashboard.Section>
+		<div class="grid gap-y-8 lg:(col-span-4 gap-y-4)">
+			<Dashboard.Section title="Equipo" subtitle="Visualice los miembros de la plataforma.">
+				<div class="grid gap-8">
+					{#each data.members as member (member.id)}
+						<article class="icon-collection">
+							<Social.Avatar size="size-12" />
+							<div class="grid">
+								<h3 class="heading heading--4 leading-tight">
+									<a href="/profile/{member.display_name}" class="link">
+										{member.name}
+									</a>
+								</h3>
+								<Social.DisplayName display_name={member.display_name} link smaller />
+							</div>
+						</article>
+					{/each}
+				</div>
+			</Dashboard.Section>
+			<Dashboard.Section title="Registros" subtitle="Mantenganse al tanto de sus acciones">
+				<div class="grid gap-4">
+					{#each data.logs as log (log.id)}
+						<Dashboard.Log {log} record={log.record} />
+					{/each}
+				</div>
+			</Dashboard.Section>
+		</div>
+	</div>
+</main>

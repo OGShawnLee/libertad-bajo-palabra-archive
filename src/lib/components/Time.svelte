@@ -7,6 +7,7 @@
 	export let created_at: Date | null = null;
 	export let updated_at: Date | null = null;
 	export let joined_at: Date | null = null;
+	export let iconless = false;
 
 	function getRelativeDate(date: Date) {
 		const now = new Date();
@@ -32,7 +33,6 @@
 			return f("Hace {0} segundo{1}", seconds, seconds > 1 ? "s" : "");
 		}
 	}
-	
 </script>
 
 <div class="icon-collection text-lesser">
@@ -41,10 +41,12 @@
 			year: "numeric",
 			month: "long",
 			day: "numeric",
-			weekday: "long",
+			weekday: "long"
 		})}
 		<div class="icon-group">
-			<CalendarPlus size="16" />
+			{#if !iconless}
+				<CalendarPlus size="16" />
+			{/if}
 			<time class="text-xs" datetime={joined_at.toISOString()}>
 				Se unió el
 				{friendlyFormatter.format(joined_at)}
@@ -53,7 +55,9 @@
 	{/if}
 	{#if created_at}
 		<div class="icon-group">
-			<CalendarPlus size="16" />
+			{#if !iconless}
+				<CalendarPlus size="16" />
+			{/if}
 			<time class="text-xs" datetime={created_at.toISOString()}>
 				{#if variant === "absolute"}
 					{formatter.format(created_at)}
@@ -65,7 +69,9 @@
 	{/if}
 	{#if updated_at}
 		<div class="icon-group">
-			<CalendarCog size="16" />
+			{#if !iconless}
+				<CalendarCog size="16" />
+			{/if}
 			<time class="text-xs" datetime={updated_at.toISOString()}>
 				{#if variant === "absolute"}
 					{formatter.format(updated_at)}
@@ -77,7 +83,9 @@
 	{/if}
 	{#if reading}
 		<div class="icon-group">
-			<BookOpen size="16" />
+			{#if !iconless}
+				<BookOpen size="16" />
+			{/if}
 			<span class="text-xs">{reading} minutos</span>
 		</div>
 	{/if}

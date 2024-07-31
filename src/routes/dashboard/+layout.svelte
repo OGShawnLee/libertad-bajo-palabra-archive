@@ -4,6 +4,6 @@
 
 <SiteHeader variant="dashboard" />
 
-<div class="wrapper-wide pt-21 pb-14">
+<div class="wrapper pt-21 pb-14">
 	<slot />
 </div>
