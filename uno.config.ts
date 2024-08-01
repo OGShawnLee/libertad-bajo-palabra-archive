@@ -19,7 +19,7 @@ export default defineConfig({
 		"with-border-no-focus": "border border-button-light dark:border-button outline-none",
 		
 		"button-main":
-			"bg-ground dark:bg-summit outline-none border border-transparent uppercase font-medium text-summit dark:text-ground text-lg tracking-widest focus:(bg-transparent border-ground text-ground dark:bg-transparent dark:border-summit dark:text-summit)",
+			"bg-ground dark:bg-summit outline-none border border-transparent uppercase font-medium text-summit dark:text-ground text-lg tracking-tight focus:(bg-transparent border-ground text-ground dark:bg-transparent dark:border-summit dark:text-summit)",
 		"button-side":
 			"with-border bg-transparent hover:(text-summit-light dark:text-summit) focus:(text-summit-light dark:text-summit)",
 
