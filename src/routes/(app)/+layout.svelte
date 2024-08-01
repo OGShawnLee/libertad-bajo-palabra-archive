@@ -1,5 +1,5 @@
 <script>
-	import { SiteHeader } from "@layout";
+	import { SiteHeader, SiteLogo } from "@layout";
 </script>
 
 <SiteHeader>
@@ -25,3 +25,22 @@
 <div class="wrapper-body pt-35 pb-14">
 	<slot />
 </div>
+
+<footer class="py-4 border-t border-button-light dark:border-button">
+	<div class="wrapper">
+		<div class="grid gap-8">
+			<SiteLogo variant="main" />
+			<div>
+				<span class="flex items-center gap-1 text-xs text-lesser">
+					<span>
+						Developed with 
+					</span>
+					<i class="bx bxs-heart text-rose-600 dark:text-rose-400 text-lg animate-pulse"></i> 
+					<span>
+						by <a href="https://github.com/OGShawnLee" class="link text-common-light dark:text-common font-medium">OGShawnLee</a>
+					</span>
+				</span>
+			</div>
+		</div>
+	</div>
+</footer>
