@@ -76,7 +76,11 @@ module default {
     is_orphan := (select not exists .<image);
   }
 
-  type ImageDetails {
+  abstract type Picture {
+    required image: Image;
+    image_id := .image.id;
+    image_url := .image.image_url;
+    image_key := .image.image_key;
     image_label: str {
       constraint min_len_value(6);
       constraint max_len_value(256);
@@ -85,13 +89,53 @@ module default {
       constraint min_len_value(3);
       constraint max_len_value(64);
     }
+    updated_at: datetime {
+      rewrite update using (
+        std::datetime_of_statement()
+        if <json>__subject__ {**} != <json>__old__ {**}
+        else __old__.updated_at
+      );
+    }
   }
 
-  type StrictImageDetails extending ImageDetails {
+  type DraftPicture extending Picture {
+    overloaded required image: Image {
+      constraint exclusive;
+    }
+
+    trigger update_draft_updated_at
+    after update 
+    for each 
+    when (<json>__new__ {*} != <json>__old__ {*})
+    do (
+      update Draft 
+      filter .picture.id = __new__.id
+      set {
+        updated_at := datetime_of_statement()
+      }
+    );
+  }
+
+  type ArticlePicture extending Picture {
+    overloaded required image: Image {
+      constraint exclusive;
+    }
     overloaded required image_label: str;
     overloaded required image_src: str;
+
+    trigger update_article_updated_at
+    after update 
+    for each 
+    when (<json>__new__ {*} != <json>__old__ {*})
+    do (
+      update Article
+      filter .picture.id = __new__.id
+      set {
+        updated_at := datetime_of_statement()
+      }
+    );
   }
-  
+
   type User {
     image: Image {
       constraint exclusive;
@@ -207,10 +251,8 @@ module default {
       constraint min_len_value(512);
       constraint max_len_value(4096);
     }
-    image: Image {
+    picture: DraftPicture {
       constraint exclusive;
-    }
-    image_details: ImageDetails {
       on source delete allow;
     }
     geographic_reach: GEOReach;
@@ -222,7 +264,7 @@ module default {
     has_basic_information: bool {
       rewrite insert, update using (
         select exists .content 
-          and exists .image
+          and exists .picture
           and len(.content) > 512
       );
     }
@@ -241,17 +283,17 @@ module default {
     updated_at: datetime {
       rewrite update using (
         std::datetime_of_statement()
-        if <json>__subject__ {**} != <json>__old__ {**}
+        if __specified__.updated_at or <json>__subject__ {**} != <json>__old__ {**}
         else __old__.updated_at
       );
     }
 
-    trigger delete_old_image_details
+    trigger delete_old_picture
     after update
     for each 
-    when (__old__.image_details.id != __new__.image_details.id)
+    when (__old__.picture.id != __new__.picture.id)
     do (
-      delete ImageDetails filter .id = __old__.image_details.id
+      delete DraftPicture filter .id = __old__.picture.id
     );
 
     trigger increment_draft_count
@@ -292,10 +334,9 @@ module default {
       constraint min_len_value(512);
       constraint max_len_value(4096);
     }
-    required image: Image {
+    required picture: ArticlePicture {
       constraint exclusive;
     }
-    required image_details: StrictImageDetails;
     required geographic_reach: GEOReach;
     required topics: array<Topic> {
       constraint expression on (
@@ -305,7 +346,7 @@ module default {
     updated_at: datetime {
       rewrite update using (
         std::datetime_of_statement()
-        if <json>__subject__ {**} != <json>__old__ {**}
+        if __specified__.updated_at or <json>__subject__ {**} != <json>__old__ {**}
         else __old__.updated_at
       );
     }

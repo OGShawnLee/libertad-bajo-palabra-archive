@@ -16,12 +16,12 @@ export async function load(event) {
 				},
 				title: true,
 				content: true,
-				image: {
+				picture: {
 					id: true,
 					image_key: true,
+					image_label: true,
+					image_src: true,
 					image_url: true,
-					image_label: draft.image_details.image_label,
-					image_src: draft.image_details.image_src
 				},
 				geographic_reach: true,
 				topics: true,

@@ -8,7 +8,7 @@ export type FormStep = "start" | "image" | "categories";
 export const FormStepEnumeration: Record<FormStep, string> = {
 	start: "Inicio",
 	image: "Imagen",
-	categories: "Categorias",
+	categories: "Categorias"
 };
 
 const TitleSchema = v.pipe(
@@ -136,8 +136,9 @@ export const ArticleSchema = v.object({
 	content: ContentSchema,
 	geographic_reach: GEOReachSchema,
 	topics: TopicSchema,
-	image: v.object({
+	picture: v.object({
 		id: UUIDSchema,
+		image_id: UUIDSchema,
 		image_label: ImageLabelSchema,
 		image_key: ImageKeySchema,
 		image_src: ImageSRCSchema,

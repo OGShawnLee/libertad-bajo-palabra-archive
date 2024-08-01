@@ -14,10 +14,10 @@ export async function load(event) {
 		return {
 			form: await superValidate(
 				{
-					"image-label": data.draft.image?.image_label,
-					"image-url": data.draft.image?.image_url,
-					"image-key": data.draft.image?.image_key,
-					"image-src": data.draft.image?.image_src
+					"image-label": data.draft.picture?.image_label,
+					"image-url": data.draft.picture?.image_url,
+					"image-key": data.draft.picture?.image_key,
+					"image-src": data.draft.picture?.image_src
 				},
 				valibot(StepTwoSchema)
 			)
@@ -62,11 +62,11 @@ export const actions = {
 				e
 					.update(e.Draft, (draft) => ({
 						set: {
-							image: e.insert(e.Image, {
-								image_url: image.data.url,
-								image_key: image.data.key
-							}),
-							image_details: e.insert(e.ImageDetails, {
+							picture: e.insert(e.DraftPicture, {
+								image: e.insert(e.Image, {
+									image_url: image.data.url,
+									image_key: image.data.key
+								}),
 								image_label: form.data["image-label"],
 								image_src: form.data["image-src"]
 							})
@@ -96,12 +96,12 @@ export const actions = {
 			const updated = await useAwait(() => {
 				const draft = e.select(e.Draft, () => ({ filter_single: { id } }));
 				return e
-					.update(e.ImageDetails, (details) => ({
+					.update(e.DraftPicture, (picture) => ({
 						set: {
 							image_label: form.data["image-label"],
 							image_src: form.data["image-src"]
 						},
-						filter_single: e.op(details.id, "=", draft.image_details.id)
+						filter_single: e.op(picture.id, "=", draft.picture.id)
 					}))
 					.run(client);
 			});

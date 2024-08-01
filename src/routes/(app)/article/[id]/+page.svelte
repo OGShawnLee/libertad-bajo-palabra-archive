@@ -56,7 +56,7 @@
 						</div>
 					</div>
 				</div>
-				<Image.Figure image={data.article.image} />
+				<Image.Figure picture={data.article.picture} />
 				<div class="px-4 sm:px-16">
           <Text.Group>
             {@html data.article.content}

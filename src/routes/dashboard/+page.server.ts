@@ -26,12 +26,12 @@ export async function load(event) {
 					id: true,
 					title: true,
 					article: { id: true },
-					image: {
+					picture: {
 						id: true,
 						image_key: true,
 						image_url: true,
-						image_label: draft.image_details.image_label,
-						image_src: draft.image_details.image_src
+						image_label: true,
+						image_src: true
 					},
 					geographic_reach: true,
 					topics: true,
@@ -89,12 +89,13 @@ export const actions = {
 						id: true,
 						title: true,
 						content: true,
-						image: {
+						picture: {
 							id: true,
+							image_id: true,
 							image_key: true,
 							image_url: true,
-							image_label: draft.image_details.image_label,
-							image_src: draft.image_details.image_src
+							image_label: true,
+							image_src: true
 						},
 						geographic_reach: true,
 						topics: true,
@@ -121,12 +122,12 @@ export const actions = {
 						content: verified.content,
 						geographic_reach: verified.geographic_reach,
 						topics: verified.topics,
-						image: e.select(e.Image, () => ({
-							filter_single: { id: verified.image.id }
-						})),
-						image_details: e.insert(e.StrictImageDetails, {
-							image_label: verified.image.image_label,
-							image_src: verified.image.image_src
+						picture: e.insert(e.ArticlePicture, {
+							image: e.select(e.Image, () => ({
+								filter_single: { id: verified.picture.image_id }
+							})),
+							image_label: verified.picture.image_label,
+							image_src: verified.picture.image_src
 						})
 					})
 					.run(client);

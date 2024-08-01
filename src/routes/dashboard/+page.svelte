@@ -1,6 +1,7 @@
 <script>
 	import { Button, Categories, Dashboard, Separator, Social, Time } from "@components";
 	import { Cog, Newspaper, Play, Trash } from "lucide-svelte";
+	import { enhance } from "$app/forms";
 
 	export let data;
 </script>
@@ -36,18 +37,18 @@
 			<div class="grid gap-8">
 				{#each data.drafts as draft (draft.id)}
 					<article
-						class="flex flex-col gap-6 {draft.image ? 'sm:(grid items-center grid-cols-12)' : ''}"
+						class="flex flex-col gap-6 {draft.picture ? 'sm:(grid items-center grid-cols-12)' : ''}"
 					>
-						{#if draft.image}
+						{#if draft.picture}
 							<div class="w-full h-full sm:col-span-4">
 								<img
 									class="w-full h-full object-center object-cover"
-									src={draft.image.image_url}
-									alt={draft.image.image_label}
+									src={draft.picture.image_url}
+									alt={draft.picture.image_label}
 								/>
 							</div>
 						{/if}
-						<div class="grid gap-3 {draft.image ? 'col-span-8' : 'col-span-12'}">
+						<div class="grid gap-3 {draft.picture ? 'col-span-8' : 'col-span-12'}">
 							<div class="grid gap-1.5">
 								<Categories geographic_reach={draft.geographic_reach} topics={draft.topics} />
 								<h3 class="heading heading--4">
@@ -71,7 +72,7 @@
 									href="/article/{draft.article.id}"
 								/>
 							{:else if draft.can_be_published_as_notice}
-								<form class="min-w-max" action="?/publish" method="post">
+								<form class="min-w-max" action="?/publish" method="post" use:enhance>
 									<input type="hidden" name="id" value={draft.id} />
 									{#if draft.can_be_published_as_notice}
 										<Button.Rectangle main height="h-10" text="Publicar Noticia" type="submit" />

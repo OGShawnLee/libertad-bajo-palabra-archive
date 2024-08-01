@@ -5,22 +5,22 @@ import { error } from "@sveltejs/kit";
 export async function load(event) {
 	const article = await useAwait(() =>
 		e
-			.select(e.News, (article) => ({
+			.select(e.News, () => ({
 				id: true,
 				author: {
 					id: true,
 					name: true,
 					display_name: true
 				},
-        draft: { id: true },
+				draft: { id: true },
 				title: true,
 				content: true,
-				image: {
+				picture: {
 					id: true,
 					image_key: true,
 					image_url: true,
-					image_label: article.image_details.image_label,
-					image_src: article.image_details.image_src
+					image_label: true,
+					image_src: true
 				},
 				geographic_reach: true,
 				topics: true,

@@ -48,7 +48,7 @@
 	<Input.Label for="image" label="Imagen" hidden />
 	{#if imagePathURL}
 		<Image.Figure
-			image={{ image_label: imageLabel, image_src: imageSRC, image_url: imagePathURL }}
+			picture={{ image_label: imageLabel, image_src: imageSRC, image_url: imagePathURL }}
 		/>
 	{/if}
 	<Button.Rectangle height="h-12" on:click={() => inputRef.click()}>

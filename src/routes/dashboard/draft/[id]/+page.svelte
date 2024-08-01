@@ -54,7 +54,7 @@
 						</div>
 					</div>
 				</div>
-				<Image.Figure image={data.draft.image} />
+				<Image.Figure picture={data.draft.picture} />
 				<div class="px-4 sm:px-16">
 					{#if data.draft.content}
 						<Text.Group>
