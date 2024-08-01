@@ -64,7 +64,9 @@ export const actions = {
 						set: {
 							image: e.insert(e.Image, {
 								image_url: image.data.url,
-								image_key: image.data.key,
+								image_key: image.data.key
+							}),
+							image_details: e.insert(e.ImageDetails, {
 								image_label: form.data["image-label"],
 								image_src: form.data["image-src"]
 							})
@@ -91,18 +93,18 @@ export const actions = {
 		}
 
 		if (form.data["image-key"]) {
-			const key = form.data["image-key"];
-			const updated = await useAwait(() =>
-				e
-					.update(e.Image, (image) => ({
+			const updated = await useAwait(() => {
+				const draft = e.select(e.Draft, () => ({ filter_single: { id } }));
+				return e
+					.update(e.ImageDetails, (details) => ({
 						set: {
 							image_label: form.data["image-label"],
 							image_src: form.data["image-src"]
 						},
-						filter_single: e.op(image.image_key, "=", key)
+						filter_single: e.op(details.id, "=", draft.image_details.id)
 					}))
-					.run(client)
-			);
+					.run(client);
+			});
 
 			if (updated.failed) {
 				return fail(500, { form });

@@ -1,5 +1,6 @@
 import type { GEOReach, Topic } from "@interfaces";
 import * as v from "valibot";
+import { UUIDSchema } from "@schema/core";
 import { getKeysOf, purify } from "$lib";
 
 export type FormStep = "start" | "image" | "categories";
@@ -127,4 +128,19 @@ const TopicSchema = v.pipe(
 export const StepThreeSchema = v.object({
 	"geographic-reach": v.nullish(GEOReachSchema, "NATIONAL"),
 	topics: v.nullish(TopicSchema, ["OTHER"])
+});
+
+export const ArticleSchema = v.object({
+	id: UUIDSchema,
+	title: TitleSchema,
+	content: ContentSchema,
+	geographic_reach: GEOReachSchema,
+	topics: TopicSchema,
+	image: v.object({
+		id: UUIDSchema,
+		image_label: ImageLabelSchema,
+		image_key: ImageKeySchema,
+		image_src: ImageSRCSchema,
+		image_url: ImageURLSchema
+	})
 });

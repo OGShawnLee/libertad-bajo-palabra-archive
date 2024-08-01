@@ -1,7 +1,12 @@
 import auth from "@auth";
 import e, { getClient } from "@db";
-import { useAwait } from "$lib";
-import { error } from "@sveltejs/kit";
+import { f, useAwait } from "$lib";
+import { error, redirect } from "@sveltejs/kit";
+import { superValidate } from "sveltekit-superforms";
+import { AuthTokenSchema } from "@schema/user.js";
+import { valibot } from "sveltekit-superforms/adapters";
+import { ArticleSchema } from "@schema/article.js";
+import { parse } from "valibot";
 
 export async function load(event) {
 	const currentUser = auth.getAuthToken(event.cookies);
@@ -20,7 +25,14 @@ export async function load(event) {
 				drafts: e.select(e.Draft, (draft) => ({
 					id: true,
 					title: true,
-					image: { id: true, image_label: true, image_src: true, image_url: true, is_orphan: true },
+					article: { id: true },
+					image: {
+						id: true,
+						image_key: true,
+						image_url: true,
+						image_label: draft.image_details.image_label,
+						image_src: draft.image_details.image_src
+					},
 					geographic_reach: true,
 					topics: true,
 					created_at: true,
@@ -63,3 +75,68 @@ export async function load(event) {
 
 	return res.data;
 }
+
+export const actions = {
+	async publish(event) {
+		const form = await superValidate(event, valibot(AuthTokenSchema));
+
+		if (form.valid) {
+			const currentUser = auth.getAuthToken(event.cookies);
+			const result = await useAwait(async () => {
+				const client = getClient();
+				const draft = await e
+					.select(e.Draft, (draft) => ({
+						id: true,
+						title: true,
+						content: true,
+						image: {
+							id: true,
+							image_key: true,
+							image_url: true,
+							image_label: draft.image_details.image_label,
+							image_src: draft.image_details.image_src
+						},
+						geographic_reach: true,
+						topics: true,
+						can_be_published_as_notice: true,
+						filter_single: e.op(
+							e.op(draft.id, "=", e.uuid(form.data.id)),
+							"and",
+							e.op(draft.author.id, "=", e.uuid(currentUser.id))
+						)
+					}))
+					.run(client);
+
+				const verified = parse(ArticleSchema, draft);
+
+				return e
+					.insert(e.News, {
+						draft: e.select(e.Draft, () => ({
+							filter_single: { id: verified.id }
+						})),
+						author: e.select(e.User, () => ({
+							filter_single: { id: currentUser.id }
+						})),
+						title: verified.title,
+						content: verified.content,
+						geographic_reach: verified.geographic_reach,
+						topics: verified.topics,
+						image: e.select(e.Image, () => ({
+							filter_single: { id: verified.image.id }
+						})),
+						image_details: e.insert(e.StrictImageDetails, {
+							image_label: verified.image.image_label,
+							image_src: verified.image.image_src
+						})
+					})
+					.run(client);
+			});
+
+			if (result.failed) {
+				throw error(500, { message: "No ha sido posible publicar noticia." });
+			}
+
+			throw redirect(303, f("/article/{0}", result.data.id));
+		}
+	}
+};

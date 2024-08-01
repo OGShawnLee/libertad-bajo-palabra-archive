@@ -57,21 +57,26 @@ module default {
     CRIME, CULTURE, ECONOMY, EDUCATION, ENTERNTAINMENT, ENVIRONMENT, HEALTH, OTHER, POLITICS, PRESS_RELEASE, SOCIETY, SCIENCE, SPORTS, TECH
   >;
 
-  type Avatar {
-    image_url: str {
+  type Image {
+    annotation description := "An image can be owned by an user, draft or article."; 
+
+    required image_url: str {
       annotation description := "The URL generated from Uploadthing. Used for displaying the image."; 
       constraint min_len_value(6);
       constraint max_len_value(256);
+      constraint exclusive;
     } 
-    image_key: str {
+    required image_key: str {
       annotation description := "The unique id of the image. Used for deleting the image from Uploadthing."; 
       constraint min_len_value(6);
       constraint max_len_value(256);
       constraint exclusive;
     }
+
+    is_orphan := (select not exists .<image);
   }
 
-  type Image extending Avatar {
+  type ImageDetails {
     image_label: str {
       constraint min_len_value(6);
       constraint max_len_value(256);
@@ -79,21 +84,16 @@ module default {
     image_src: str {
       constraint min_len_value(3);
       constraint max_len_value(64);
-      default := "WEB";
     }
-    is_orphan := (select not exists (.<image));
   }
 
-  type StrictImage extending Image {
-    overloaded required image_url;
-    overloaded required image_key;
-    overloaded required image_label;
-    overloaded required image_src;
+  type StrictImageDetails extending ImageDetails {
+    overloaded required image_label: str;
+    overloaded required image_src: str;
   }
-
+  
   type User {
-    required avatar: Avatar {
-      default := (insert Avatar);
+    image: Image {
       constraint exclusive;
     }
     required name: str {
@@ -197,7 +197,7 @@ module default {
   }
 
   type Draft extending Record {
-    article := (select Article filter .clean_title = __source__.clean_title);
+    article := (select Article filter .draft.id = __source__.id);
     column: Column;
     overloaded required title: str {
       constraint min_len_value(32);
@@ -208,9 +208,11 @@ module default {
       constraint max_len_value(4096);
     }
     image: Image {
-      on source delete allow;
       constraint exclusive;
-    }    
+    }
+    image_details: ImageDetails {
+      on source delete allow;
+    }
     geographic_reach: GEOReach;
     topics: array<Topic> {
       constraint expression on (
@@ -244,6 +246,14 @@ module default {
       );
     }
 
+    trigger delete_old_image_details
+    after update
+    for each 
+    when (__old__.image_details.id != __new__.image_details.id)
+    do (
+      delete ImageDetails filter .id = __old__.image_details.id
+    );
+
     trigger increment_draft_count
     after insert
     for each do (
@@ -270,7 +280,10 @@ module default {
   }
 
   type Article extending Record {
-    draft := (select Draft filter .clean_title = __source__.clean_title);
+    draft: Draft {
+      on target delete allow;
+      constraint exclusive;
+    }
     overloaded required title: str {
       constraint min_len_value(32);
       constraint max_len_value(256);
@@ -279,9 +292,10 @@ module default {
       constraint min_len_value(512);
       constraint max_len_value(4096);
     }
-    required image: StrictImage {
+    required image: Image {
       constraint exclusive;
     }
+    required image_details: StrictImageDetails;
     required geographic_reach: GEOReach;
     required topics: array<Topic> {
       constraint expression on (

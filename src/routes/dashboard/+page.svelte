@@ -1,6 +1,6 @@
 <script>
 	import { Button, Categories, Dashboard, Separator, Social, Time } from "@components";
-	import { Cog, Play, Trash } from "lucide-svelte";
+	import { Cog, Newspaper, Play, Trash } from "lucide-svelte";
 
 	export let data;
 </script>
@@ -63,6 +63,21 @@
 							/>
 						</div>
 						<div class="button-collection">
+							{#if draft.article}
+								<Button.Square
+									icon={Newspaper}
+									size="size-10"
+									label="Ver Noticia"
+									href="/article/{draft.article.id}"
+								/>
+							{:else if draft.can_be_published_as_notice}
+								<form class="min-w-max" action="?/publish" method="post">
+									<input type="hidden" name="id" value={draft.id} />
+									{#if draft.can_be_published_as_notice}
+										<Button.Rectangle main height="h-10" text="Publicar Noticia" type="submit" />
+									{/if}
+								</form>
+							{/if}
 							<Button.Square
 								icon={Cog}
 								size="size-10"

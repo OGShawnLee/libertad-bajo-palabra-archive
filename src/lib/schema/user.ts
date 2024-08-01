@@ -1,8 +1,9 @@
 import * as v from "valibot";
+import { UUIDSchema } from "@schema/core";
 import { purify } from "$lib";
 
 export const AuthTokenSchema = v.object({
-	id: v.pipe(v.string("ID debe ser una cadena de texto."), v.trim(), v.uuid("ID debe ser un UUID."))
+	id: UUIDSchema
 });
 
 export type AuthToken = v.InferOutput<typeof AuthTokenSchema>;
@@ -48,21 +49,21 @@ export const SignUpSchema = v.object({
 });
 
 export const UserSchema = v.object({
-  name: v.optional(NameSchema),
-  location: v.nullable(
-    v.pipe(
-      v.string('Ubicación debe ser una cadena de texto.'),
-      v.minLength(6, 'Ubicación debe tener al menos 4 caracteres.'),
-      v.maxLength(32, 'Ubicación debe tener menos de 32 caracteres.'),
-      v.trim()
-    )
-  ),
-  biography: v.nullable(
-    v.pipe(
-      v.string('Biografía debe ser una cadena de texto.'),
-      v.minLength(32, 'Biografía debe tener al menos 32 caracteres.'),
-      v.maxLength(2048, 'Biografía debe tener menos de 2048 caracteres.'),
-      v.transform(purify)
-    )
-  )
+	name: v.optional(NameSchema),
+	location: v.nullable(
+		v.pipe(
+			v.string("Ubicación debe ser una cadena de texto."),
+			v.minLength(6, "Ubicación debe tener al menos 4 caracteres."),
+			v.maxLength(32, "Ubicación debe tener menos de 32 caracteres."),
+			v.trim()
+		)
+	),
+	biography: v.nullable(
+		v.pipe(
+			v.string("Biografía debe ser una cadena de texto."),
+			v.minLength(32, "Biografía debe tener al menos 32 caracteres."),
+			v.maxLength(2048, "Biografía debe tener menos de 2048 caracteres."),
+			v.transform(purify)
+		)
+	)
 });
