@@ -51,7 +51,7 @@ export const actions = {
         filter_single: e.op(
           e.op(draft.id, "=", e.uuid(id)),
           "and",
-          e.op(draft.author.id, "=", currentUser.id)
+          e.op(draft.author.id, "=", e.uuid(currentUser.id))
         )
       })).run(getClient())
     );
