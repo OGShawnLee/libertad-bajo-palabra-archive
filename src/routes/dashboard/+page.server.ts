@@ -22,6 +22,17 @@ export async function load(event) {
 					opinion_count: true,
 					filter_single: e.op(metrics.author.id, "=", e.uuid(currentUser.id))
 				})),
+				columns: e.select(e.Column, (column) => ({
+					id: true,
+					title: true,
+					created_at: true,
+					last_issued_at: true,
+					order_by: {
+						expression: column.created_at,
+						direction: e.DESC
+					},
+					filter: e.op(column.author.id, "=", e.uuid(currentUser.id))
+				})),
 				drafts: e.select(e.Draft, (draft) => ({
 					id: true,
 					title: true,
@@ -133,10 +144,11 @@ export const actions = {
 					.run(client);
 			});
 
+			
 			if (result.failed) {
 				throw error(500, { message: "No ha sido posible publicar noticia." });
 			}
-
+			
 			throw redirect(303, f("/article/{0}", result.data.id));
 		}
 	}

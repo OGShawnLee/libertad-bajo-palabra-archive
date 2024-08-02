@@ -41,7 +41,7 @@ export const actions = {
         return fail(500, { form });
       }
 
-      throw redirect(303, f("/dashboard/{0}/editor/image", draft.data.id));
+      throw redirect(303, f("/dashboard/editor/{0}/article/image", draft.data.id));
     }
 
     const id = event.params.id;

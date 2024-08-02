@@ -24,13 +24,13 @@ export async function load(event) {
 		};
 	}
 
-	throw redirect(303, "/dashboard/editor/start");
+	throw redirect(303, "/dashboard/editor/article/start");
 }
 
 export const actions = {
 	async default(event) {
 		if (isNullish(event.params.id)) {
-			throw redirect(303, "/dashboard/editor/start");
+			throw redirect(303, "/dashboard/editor/article/start");
 		}
 
 		const form = await superValidate(event, valibot(StepTwoSchema));
@@ -89,7 +89,7 @@ export const actions = {
 				return fail(500, { form });
 			}
 
-			throw redirect(303, f("/dashboard/{0}/editor/categories", updated.data.id));
+			throw redirect(303, f("/dashboard/editor/{0}/article/categories", updated.data.id));
 		}
 
 		if (form.data["image-key"]) {

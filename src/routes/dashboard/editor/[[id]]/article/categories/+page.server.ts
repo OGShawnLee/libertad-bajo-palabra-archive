@@ -21,13 +21,13 @@ export async function load(event) {
 		};
 	}
 
-	throw redirect(303, "/dashboard/editor/start");
+	throw redirect(303, "/dashboard/editor/article/start");
 }
 
 export const actions = {
 	async default(event) {
 		if (isNullish(event.params.id)) {
-			throw redirect(303, "/dashboard/editor/start");
+			throw redirect(303, "/dashboard/editor/article/start");
 		}
 
 		const form = await superValidate(event, valibot(StepThreeSchema));

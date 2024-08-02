@@ -2,22 +2,22 @@ import { defineConfig } from "unocss/vite";
 import { presetUno, presetWebFonts, transformerDirectives, transformerVariantGroup } from "unocss";
 
 export default defineConfig({
-	shortcuts: {
+	shortcuts: [{
 		// COMPONENTS
 		input: " with-border w-full px-4 placeholder-text-lesser",
 		"input--input": "h-12 bg-milleu-light dark:bg-milleu text-summit-light dark:text-summit",
 		"input-pin": "button-side size-12 min-w-12 dark:bg-milleu dark:text-summit text-center",
 		"input-textarea": "input min-h-12 py-3 bg-transparent leading-8",
 		"input-select": "input input--input min-w-60 inline-flex items-center gap-2 bg-transparent",
-		
+
 		"dialog": "with-border-no-focus px-4 py-8 bg-ground-light dark:bg-ground border sm:px-8",
 		"dialog--fixed": "fixed top-0 inset-0 z-50 max-h-100vh overflow-y-auto sm:(inset-initial top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 max-h-[calc(100vh-5rem)] w-lg)",
 		"dialog-overlay": "fixed inset-0 z-50 bg-milleu-light/90 dark:bg-milleu/90",
 
 		"with-border":
-		"border border-button-light dark:border-button outline-none focus:(border-summit-light dark:border-summit)",
+			"border border-button-light dark:border-button outline-none focus:(border-summit-light dark:border-summit)",
 		"with-border-no-focus": "border border-button-light dark:border-button outline-none",
-		
+
 		"button-main":
 			"bg-ground dark:bg-summit outline-none border border-transparent uppercase font-medium text-summit dark:text-ground text-lg tracking-tight focus:(bg-transparent border-ground text-ground dark:bg-transparent dark:border-summit dark:text-summit)",
 		"button-side":
@@ -61,6 +61,10 @@ export default defineConfig({
 		"tip-tap-blockquote":
 			"py-4 px-8 border-l-4 border-summit-light dark:border-summit bg-button-light/50 dark:bg-button/50 font-satoshi"
 	},
+	[/^button-square-(.*)$/, ([, c]) => {
+		return `size-${c} min-h-${c} min-w-${c} grid place-items-center`;
+	}],
+	],
 	transformers: [transformerDirectives({ applyVariable: ["--uno"] }), transformerVariantGroup()],
 	theme: {
 		colors: {

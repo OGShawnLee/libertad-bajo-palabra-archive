@@ -52,7 +52,7 @@
 							<div class="grid gap-1.5">
 								<Categories geographic_reach={draft.geographic_reach} topics={draft.topics} />
 								<h3 class="heading heading--4">
-									<a href="/dashboard/{draft.id}/editor/start" class="link">
+									<a href="/dashboard/editor/{draft.id}/article/start" class="link">
 										{draft.title}
 									</a>
 								</h3>

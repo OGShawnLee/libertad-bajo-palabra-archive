@@ -28,9 +28,7 @@
 			</div>
 			<SiteMenu>
 				<Button.Square size="size-10" icon={Search} label="Ir a Busqueda" href="/search" />
-				{#if $user}
-					<Button.Square size="size-10" icon={File} label="Crear un Artículo" href="/dashboard/editor/start" />
-				{/if}
+				<SiteButton.CreateContent />
 				<SiteModeToggle />
 				<SiteButton.SignInOut square />
 				<Social.Status variant="desktop" />
@@ -45,9 +43,7 @@
 				</div>
 			</div>
 			<SiteMenu variant="dashboard">
-				{#if $user}
-					<Button.Square size="size-10" icon={File} label="Crear un Artículo" href="/dashboard/editor/start" />
-				{/if}
+				<SiteButton.CreateContent />
 				<SiteModeToggle />
 				<SiteButton.SignInOut square />
 				<Social.Status variant="desktop" />

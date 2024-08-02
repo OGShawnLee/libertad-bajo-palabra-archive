@@ -23,8 +23,8 @@
 				{#each getEntriesOf(FormStepEnumeration) as [step, label], index (step)}
 					{@const isActive = pathname.endsWith(step)}
 					{@const href = data.draft
-						? f("/dashboard/{0}/editor/{1}", data.draft.id, step)
-						: f("/dashboard/editor/{0}", step)}
+						? f("/dashboard/editor/{0}/article/{1}", data.draft.id, step)
+						: f("/dashboard/editor/{0}/article", step)}
 
 					{#if data.draft || step === "start"}
 						<a {href} class="icon-collection hover:(bg-button-light dark:bg-button)">
