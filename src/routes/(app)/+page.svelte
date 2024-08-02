@@ -1,5 +1,7 @@
 <script>
 	import { Card } from "@components";
+
+	export let data;
 </script>
 
 <svelte:head>
@@ -8,8 +10,8 @@
 
 <main class="grid gap-24">
 	<h1 class="sr-only">LBP Noticias</h1>
-	<Card.Article.Collection title="Avenida Principal" variant="landing" />
-	<Card.Article.Collection title="Política" variant="2-row-collection" />
+	<Card.Article.Collection title="Avenida Principal" variant="landing" articles={data.featured} />
+	<Card.Article.Collection title="Política" variant="2-row-collection" articles={data.politics} />
 	<section class="grid gap-8">
 		<header class="px-4 sm:px-0">
 			<h2 class="heading heading--2">Economía</h2>

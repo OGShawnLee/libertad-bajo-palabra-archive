@@ -11,13 +11,13 @@
 	<section class="grid gap-12">
 		<h2 class="sr-only">{title}</h2>
 		<div>
-			<Card size="landing" />
+			<Card size="landing" article={articles[0]} />
 		</div>
 		<div class="card-row-collection">
-			<Card size="medium" />
-			<Card size="medium" />
-			<Card size="medium" />
-			<Card size="medium" />
+			<Card size="medium" article={articles[1]} />
+			<Card size="medium" article={articles[2]} />
+			<Card size="medium" article={articles[3]} />
+			<Card size="medium" article={articles[4]} />
 		</div>
 	</section>
 {/if}
