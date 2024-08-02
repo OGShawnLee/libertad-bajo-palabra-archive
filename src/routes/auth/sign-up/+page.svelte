@@ -1,6 +1,6 @@
 <script>
 	import { AuthLayout } from "@layout";
-	import { Icon, Button, Input } from "@components";
+	import { Icon, Button, Input, createToast } from "@components";
 	import { Control, Field } from "formsnap";
 	import { SignUpSchema } from "@schema/user";
 	import { valibotClient } from "sveltekit-superforms/adapters";
@@ -10,7 +10,13 @@
 	export let data;
 
 	const form = superForm(data.form, {
-		validators: valibotClient(SignUpSchema)
+		validators: valibotClient(SignUpSchema),
+		onError({ result: { error } }) {
+			createToast({
+				closeDelay: 5000,
+				data: { title: "Sin Cuenta", description: error.message, type: "ERROR" },
+			});
+		}
 	});
 	const { form: input, enhance } = form;
 </script>
@@ -18,6 +24,7 @@
 <svelte:head>
 	<title>Unase a LBP Noticias</title>
 </svelte:head>
+
 
 <AuthLayout variant="sign-up">
 	<form class="form-vertical" method="post" use:enhance>

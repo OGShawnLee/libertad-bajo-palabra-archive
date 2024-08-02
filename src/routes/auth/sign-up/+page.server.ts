@@ -1,9 +1,10 @@
 import auth from "@auth";
 import e, { getClient } from "@db";
 import { ACCESS_PIN } from "$env/static/private";
+import { ConstraintViolationError } from "edgedb";
 import { SignUpSchema } from "@schema/user";
-import { fail, redirect } from "@sveltejs/kit";
-import { superValidate } from "sveltekit-superforms";
+import { error, fail, redirect } from "@sveltejs/kit";
+import { setError, superValidate } from "sveltekit-superforms";
 import { valibot } from "sveltekit-superforms/adapters";
 import { useAwait } from "$lib";
 
@@ -39,7 +40,17 @@ export const actions = {
 		});
 
 		if (user.failed) {
-			return fail(500, { form });
+			if (user.error instanceof ConstraintViolationError) {
+				if (user.error.message.includes("display_name")) {
+					return setError(form, "display-name", "Ya existe un usuario con este nombre de usuario.");
+				}
+
+				if (user.error.message.includes("email")) {
+					return setError(form, "email", "Ya existe un usuario con este correo electrónico.");
+				}
+			} 
+
+			throw error(500, "No ha sido posible crear su cuenta, intente más tarde.");
 		}
 
 		throw redirect(303, auth.signInRoute);

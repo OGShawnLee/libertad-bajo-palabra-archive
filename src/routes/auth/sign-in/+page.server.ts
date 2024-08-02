@@ -1,8 +1,8 @@
 import auth from "@auth";
 import e, { getClient } from "@db";
 import { SignInSchema } from "@schema/user";
-import { fail, redirect } from "@sveltejs/kit";
-import { superValidate } from "sveltekit-superforms";
+import { error, fail, redirect } from "@sveltejs/kit";
+import { setError, superValidate } from "sveltekit-superforms";
 import { valibot } from "sveltekit-superforms/adapters";
 import { useAwait } from "$lib";
 
@@ -34,9 +34,8 @@ export const actions = {
 		});
 
 		if (user.failed) {
-			form.valid = false;
 			form.data.password = "";
-			return fail(500, { form, error: "Error al iniciar sesión." });
+			throw error(500, { message: "No ha sido posible iniciar sesión, intente de nuevo más tarde." });
 		}
 
 		if (user.data) {
@@ -49,12 +48,11 @@ export const actions = {
 				throw redirect(303, "/dashboard");
 			}
 
-			form.valid = false;
 			form.data.password = "";
-			form.errors.password = ["Contraseña incorrecta."];
-			return fail(400, { form });
+			throw error(400, { message: "Credenciales incorrectas, intente de nuevo." })
 		}
 
-		return fail(400, { form, message: "Usuario no encontrado." });
+		form.data.password = "";
+		throw error(400, { message: "Credenciales incorrectas, intente de nuevo." })
 	}
 };

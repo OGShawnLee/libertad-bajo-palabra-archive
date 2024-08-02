@@ -1,6 +1,6 @@
 <script>
 	import { AuthLayout } from "@layout";
-	import { Icon, Button, Input } from "@components";
+	import { Icon, Button, Input, createToast } from "@components";
 	import { Control, Field } from "formsnap";
 	import { SignInSchema } from "@schema/user";
 	import { valibotClient } from "sveltekit-superforms/adapters";
@@ -10,7 +10,17 @@
 	export let data;
 
 	const form = superForm(data.form, {
-		validators: valibotClient(SignInSchema)
+		validators: valibotClient(SignInSchema),
+		onError({ result: { error } }) {
+			createToast({
+				closeDelay: 5000,
+				data: {
+					title: "Sesión no iniciada",
+					description: error.message,
+					type: "ERROR",
+				}
+			})
+		}
 	});
 	const { form: input, enhance } = form;
 </script>

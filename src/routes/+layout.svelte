@@ -3,6 +3,7 @@
 	import "@unocss/reset/tailwind-compat.css";
 	import { ModeWatcher } from "mode-watcher";
 	import { UserState } from "@state";
+	import { Toaster } from "@components";
 
 	export let data;
 
@@ -11,6 +12,7 @@
 </script>
 
 <ModeWatcher defaultMode="dark" />
+<Toaster />
 
 <slot />
 

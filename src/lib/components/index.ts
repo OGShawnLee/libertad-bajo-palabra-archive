@@ -14,3 +14,4 @@ export { Select } from "./Select";
 export { default as Time } from "./Time.svelte";
 export { Tooltip } from "./Tooltip";
 export { default as Uploader } from "./Uploader.svelte";
+export { default as Toaster, createToast } from "./Toaster.svelte";
