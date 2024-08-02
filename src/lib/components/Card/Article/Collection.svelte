@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Card from "./Root.svelte";
 
+	export let articles: UIArticle[] | undefined = undefined;
 	export let title: string;
 	export let variant: "landing" | "2-row-collection" | "row-collection" | "column";
 	export let rows = 1;
@@ -47,12 +48,18 @@
 			<h2 class="heading heading--2">{title}</h2>
 		</header>
 		<div class="card-row-collection">
-			{#each { length: rows } as length}
-				<Card size="medium" />
-				<Card size="medium" />
-				<Card size="medium" />
-				<Card size="medium" />
-			{/each}
+			{#if articles}
+				{#each articles as article}
+					<Card size="medium" {article} />
+				{/each}
+			{:else}
+				{#each { length: rows } as length}
+					<Card size="medium" />
+					<Card size="medium" />
+					<Card size="medium" />
+					<Card size="medium" />
+				{/each}
+			{/if}
 		</div>
 	</section>
 {/if}

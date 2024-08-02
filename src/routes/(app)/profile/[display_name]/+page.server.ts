@@ -8,13 +8,27 @@ import { valibot } from "sveltekit-superforms/adapters";
 
 export async function load(event) {
   const author = await useAwait(() =>
-    e.select(e.User, () => ({
+    e.select(e.User, (author) => ({
       id: true,
       name: true,
       display_name: true,
       location: true,
       biography: true,
       created_at: true,
+      articles: e.select(e.News, (news) => ({
+        id: true,
+        title: true,
+        created_at: true,
+        geographic_reach: true,
+        topics: true,
+        picture: { id: true, image_label: true, image_src: true, image_url: true },
+        filter: e.op(news.author.id, "=", author.id),
+        limit: 8,
+        order_by: {
+          expression: news.created_at,
+          direction: e.DESC
+        },
+      })),
       filter_single: { display_name: event.params.display_name }
     })).run(getClient())
   );

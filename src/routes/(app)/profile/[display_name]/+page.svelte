@@ -140,5 +140,9 @@
 			{/if}
 		</div>
 	</main>
-	<Card.Article.Collection title="Artículos" variant="row-collection" />
+	<Card.Article.Collection 
+		title="Artículos" 
+		variant="row-collection"
+		articles={data.author.articles} 
+	/>
 </div>
