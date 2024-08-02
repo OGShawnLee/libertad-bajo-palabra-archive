@@ -1,10 +1,10 @@
+import auth from "@auth";
 import e, { getClient } from "@db";
 import { UserSchema } from "@schema/user";
 import { isNullish, useAwait } from '$lib';
 import { error } from "@sveltejs/kit";
 import { fail, superValidate } from "sveltekit-superforms";
 import { valibot } from "sveltekit-superforms/adapters";
-import auth from "@auth";
 
 export async function load(event) {
   const author = await useAwait(() =>

@@ -34,12 +34,12 @@
 </script>
 
 <div
-	class="fixed bottom-14 left-1/2 <sm:(transform -translate-x-1/2) flex flex-col gap-4 sm:left-14"
+	class="fixed z-90 bottom-14 left-1/2 <sm:(transform -translate-x-1/2) flex flex-col gap-4 sm:left-14"
 	use:portal
 >
 	{#each $toasts as { id, data } (id)}
 		<div
-			class="relative z-50 with-border w-xs px-4 pt-2 pb-4 bg-ground-light dark:bg-ground"
+			class="relative with-border w-xs px-4 pt-2 pb-4 bg-ground-light dark:bg-ground"
 			{...$content(id)}
 			use:content
 			animate:flip={{ duration: 300 }}
