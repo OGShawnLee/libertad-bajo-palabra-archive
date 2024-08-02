@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Card from "./Root.svelte";
 
-	export let articles: UIArticle[] | undefined = undefined;
-	export let title: string;
+	export let articles: UIArticle[] = [];
+	export let title = "";
 	export let variant: "landing" | "2-row-collection" | "row-collection" | "column";
 	export let rows = 1;
 </script>
@@ -24,19 +24,23 @@
 
 {#if variant === "2-row-collection"}
 	<section class="grid gap-8">
-		<header class="px-4 sm:px-0">
-			<h2 class="heading heading--2">{title}</h2>
+		<header class="px-4 sm:px-0">			
+			{#if $$slots.heading}
+				<slot name="heading" />
+			{:else}
+				<h2 class="heading heading--2">{title}</h2>
+			{/if}
 		</header>
 		<div class="grid gap-12">
-			<div class="card-collection-gap grid md:grid-cols-2">
-				<Card size="large" />
-				<Card size="large" />
+			<div class="card-collection-gap grid place-items-start md:grid-cols-2">
+				<Card article={articles[0]} size="large" />
+				<Card article={articles[1]} size="large" />
 			</div>
 			<div class="card-row-collection">
-				<Card size="medium" />
-				<Card size="medium" />
-				<Card size="medium" />
-				<Card size="medium" />
+				<Card article={articles[2]} size="medium" />
+				<Card article={articles[3]} size="medium" />
+				<Card article={articles[4]} size="medium" />
+				<Card article={articles[5]} size="medium" />
 			</div>
 		</div>
 	</section>
