@@ -115,6 +115,27 @@
 					{/each}
 				</div>
 			</Dashboard.Section>
+			<Dashboard.Section
+				title="Columnas"
+				subtitle="Su rincón personal donde puede expresar su opinión."
+			>
+				<div class="grid gap-8">
+					{#each data.columns as column (column.id)}
+						<article>
+							<h3 class="heading heading--4">
+								<a href="/column/{column.id}" class="link">
+									{column.title}
+								</a>
+							</h3>
+							<Time
+								variant="absolute"
+								created_at={column.created_at}
+								updated_at={column.last_updated_at}
+							/>
+						</article>
+					{/each}
+				</div>
+			</Dashboard.Section>
 			<Dashboard.Section title="Registros" subtitle="Mantenganse al tanto de sus acciones">
 				<div class="grid gap-4">
 					{#each data.logs as log (log.id)}

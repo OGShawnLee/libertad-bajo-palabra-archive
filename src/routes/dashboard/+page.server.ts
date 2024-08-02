@@ -26,7 +26,7 @@ export async function load(event) {
 					id: true,
 					title: true,
 					created_at: true,
-					last_issued_at: true,
+					last_updated_at: true,
 					order_by: {
 						expression: column.created_at,
 						direction: e.DESC
