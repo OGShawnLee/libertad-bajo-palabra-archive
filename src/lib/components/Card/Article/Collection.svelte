@@ -24,7 +24,7 @@
 
 {#if variant === "2-row-collection"}
 	<section class="grid gap-8">
-		<header class="px-4 sm:px-0">			
+		<header class="px-4 sm:px-0">
 			{#if $$slots.heading}
 				<slot name="heading" />
 			{:else}
@@ -49,10 +49,14 @@
 {#if variant === "row-collection"}
 	<section class="grid gap-8">
 		<header class="px-4 sm:px-0">
-			<h2 class="heading heading--2">{title}</h2>
+			{#if $$slots.heading}
+				<slot name="heading" />
+			{:else}
+				<h2 class="heading heading--2">{title}</h2>
+			{/if}
 		</header>
 		<div class="card-row-collection">
-			{#if articles}
+			{#if articles.length}
 				{#each articles as article}
 					<Card size="medium" {article} />
 				{/each}
