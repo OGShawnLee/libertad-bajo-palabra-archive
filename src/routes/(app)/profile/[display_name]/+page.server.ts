@@ -37,7 +37,7 @@ export const actions = {
   async default(event) {
     const currentUser = await auth.getcurrentUser(event.cookies);
     if (currentUser.display_name !== event.params.display_name) {
-      return fail(403, { message: 'No tienes permisos para realizar esta acción.' });
+      throw error(403, { message: 'No tienes permisos para realizar esta acción.' });
     }
 
     const form = await superValidate(event, valibot(UserSchema));
@@ -55,7 +55,7 @@ export const actions = {
     );
 
     if (result.failed) {
-      return fail(500, { form, message: 'No ha sido posible actualizar perfil.' });
+      throw error(500, { message: 'No ha sido posible actualizar perfil.' });
     }
   }
 };

@@ -1,25 +1,41 @@
 <script>
-	import Editor from "$lib/editor"
-  import { Button, Card, Dialog, Image, Input, Social, Text, Time } from "@components";
-  import { UserSchema } from "@schema/user";
-  import { MapPin } from "lucide-svelte";
+	import Editor from "$lib/editor";
+	import { Button, Card, Dialog, Image, Input, Social, Text, Time, createToast } from "@components";
+	import { UserSchema } from "@schema/user";
+	import { MapPin } from "lucide-svelte";
 	import { superForm } from "sveltekit-superforms";
 	import { valibotClient } from "sveltekit-superforms/adapters";
-  import { Field, Control } from "formsnap";
+	import { Field, Control } from "formsnap";
 
-  export let data;
+	export let data;
 
-  let open = false;
+	let open = false;
 
-  const form = superForm(data.form, {
-    validators: valibotClient(UserSchema),
-    onResult(event) {
-      if (event.result.type === "success") {
-        open = false;
-      }
-    },
-  });
-  const { form: input, enhance } = form;
+	const form = superForm(data.form, {
+		validators: valibotClient(UserSchema),
+		onError({ result: { error } }) {
+			createToast({
+				data: {
+					title: "Cambios no guardados",
+					description: error.message,
+					type: "ERROR"
+				}
+			});
+		},
+		onResult(event) {
+			if (event.result.type === "success") {
+				open = false;
+				createToast({
+					data: {
+						title: "Cambios guardados",
+						description: "Perfil actualizado exitosamente.",
+						type: "SUCCESS"
+					}
+				});
+			}
+		}
+	});
+	const { form: input, enhance } = form;
 </script>
 
 <svelte:head>
@@ -46,26 +62,26 @@
 					<Social.DisplayName display_name={data.author.display_name} link={false} />
 				</header>
 				<div class="grid gap-2">
-          <div class="icon-collection flex-wrap gap-y-1">
-            <Time joined_at={data.author.created_at} variant="absolute" />
-            {#if data.author.location}
-            <div class="icon-group text-lesser">
-              <MapPin size={16}/>
-              <p class="text-xs">{data.author.location}</p>
-            </div>
-            {/if}
-          </div>
+					<div class="icon-collection flex-wrap gap-y-1">
+						<Time joined_at={data.author.created_at} variant="absolute" />
+						{#if data.author.location}
+							<div class="icon-group text-lesser">
+								<MapPin size={16} />
+								<p class="text-xs">{data.author.location}</p>
+							</div>
+						{/if}
+					</div>
 					<div class="flex items-center flex-wrap gap-y-0 gap-x-2 md:hidden">
 						<Social.Link variant="twitter" smaller />
 						<Social.Link variant="github" smaller />
 						<Social.Link variant="linkedin" smaller />
 					</div>
 				</div>
-        {#if data.currentUser && data.currentUser.id === data.author.id}
-          <div class="button-collection mt-2">
-            <Dialog.Root bind:open>
-              <Dialog.Trigger asChild let:builder>
-                <Button.Rectangle height="h-10" text="Editar Perfil" builders={[builder]}/>
+				{#if data.currentUser && data.currentUser.id === data.author.id}
+					<div class="button-collection mt-2">
+						<Dialog.Root bind:open>
+							<Dialog.Trigger asChild let:builder>
+								<Button.Rectangle height="h-10" text="Editar Perfil" builders={[builder]} />
 							</Dialog.Trigger>
 							<Dialog.Content title="Editar Perfil">
 								<form class="form-vertical" method="post" use:enhance>
@@ -89,7 +105,7 @@
 													<Input.Label for={attrs.name} label="Ubicación" />
 													<Input.Input
 														id={attrs.name}
-														placeholder={data.author.location ?? 'Introduzca su ubicación'}
+														placeholder={data.author.location ?? "Introduzca su ubicación"}
 														bind:value={$input.location}
 													/>
 												</Control>
@@ -114,8 +130,8 @@
 								</form>
 							</Dialog.Content>
 						</Dialog.Root>
-          </div>
-        {/if}
+					</div>
+				{/if}
 			</div>
 			{#if data.author.biography}
 				<Text.Group>
