@@ -50,7 +50,7 @@
 									size="size-10"
 									icon={Settings}
 									label="Editar Artículo"
-									href="/dashboard/{data.article.draft?.id || data.article.id}/editor/start"
+									href="/dashboard/editor/{data.article.draft?.id || data.article.id}/article/start"
 								/>
 							{/if}
 						</div>
