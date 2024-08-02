@@ -12,11 +12,11 @@
 	<figure class="grid gap-2">
 		<img class="w-full aspect-ratio-3/2" src={picture.image_url} alt={picture.image_label} />
 		{#if picture.image_label}
-			<figcaption class="px-4 sm:px-8 text-xs" class:hidden={captionless}>
+			<figcaption class="px-4 sm:px-16 text-xs" class:hidden={captionless}>
 				<span class="text-lesser-light dark:text-lesser">
 					{picture.image_label}
 					{#if picture.image_src}
-						(Fuente: {picture.image_src})
+						(Fuente: {picture.image_src}).
 					{/if}
 				</span>
 			</figcaption>
