@@ -1,19 +1,41 @@
-<script>
+<script lang="ts">
+	import { page } from "$app/stores";
 	import { SiteHeader, SiteLogo } from "@layout";
+
+	$: pathname = $page.url.pathname;
+
+	type Link = { path: string; label: string };
+
+	const links: Link[] = [
+		{ path: "/articles", label: "Avenida Principal" },
+		{ path: "/", label: "Opinion" },
+		{ path: "/", label: "Politica" },
+		{ path: "/", label: "Crimen" },
+		{ path: "/", label: "Deportes" },
+		{ path: "/", label: "Cultura" },
+		{ path: "/", label: "Economia" },
+		{ path: "/", label: "Tecnología" }
+	];
+
+	function getActiveState(pathname: string, path: string) {
+		return pathname.endsWith(path);
+	}
 </script>
 
 <SiteHeader>
 	<div class="site-header-link-group">
-		<a class="site-header-link" href="/articles">Avenida Principal</a>
-		<a class="site-header-link" href="/articles"> Opinion </a>
-		<a class="site-header-link" href="/articles">Politica</a>
-		<a class="site-header-link" href="/articles">Crimen</a>
-		<a class="site-header-link" href="/articles">Deportes</a>
-		<a class="site-header-link" href="/articles">Cultura</a>
-		<a class="site-header-link" href="/articles">Economia</a>
-		<a class="site-header-link" href="/articles">Tecnología</a>
+		{#each links as { path, label }}
+			{@const isCurrent = getActiveState(pathname, path)}
+			<a
+				class="site-header-link"
+				class:text-accent-light={isCurrent}
+				class:dark:text-accent={isCurrent}
+				href={path}
+			>
+				{label}
+			</a>
+		{/each}
 	</div>
-	<!-- <Separator class="block lg:hidden" /> -->
 	<div class="site-header-link-group">
 		<a class="site-header-link" href="/articles">Local</a>
 		<a class="site-header-link" href="/articles">Estatal</a>
@@ -32,12 +54,13 @@
 			<SiteLogo variant="main" />
 			<div>
 				<span class="flex items-center gap-1 text-xs text-lesser">
+					<span> Developed with </span>
+					<i class="bx bxs-heart text-rose-600 dark:text-rose-400 text-lg animate-pulse"></i>
 					<span>
-						Developed with 
-					</span>
-					<i class="bx bxs-heart text-rose-600 dark:text-rose-400 text-lg animate-pulse"></i> 
-					<span>
-						by <a href="https://github.com/OGShawnLee" class="link text-common-light dark:text-common font-medium">OGShawnLee</a>
+						by <a
+							href="https://github.com/OGShawnLee"
+							class="link text-common-light dark:text-common font-medium">OGShawnLee</a
+						>
 					</span>
 				</span>
 			</div>

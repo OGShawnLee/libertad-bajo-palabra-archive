@@ -154,3 +154,27 @@ export const ArticleSchema = v.object({
 		image_url: ImageURLSchema
 	})
 });
+export const ArticleUpdateSchema = v.object({
+	id: UUIDSchema,
+	article: v.object({
+		id: UUIDSchema,
+		picture: v.object({
+			id: UUIDSchema,
+			image_id: UUIDSchema
+		})
+	}),
+	title: TitleSchema,
+	content: ContentSchema,
+	text: TextSchema,
+	geographic_reach: GEOReachSchema,
+	topics: TopicSchema,
+	picture: v.object({
+		id: UUIDSchema,
+		image_id: UUIDSchema,
+		image_label: ImageLabelSchema,
+		image_key: ImageKeySchema,
+		image_src: ImageSRCSchema,
+		image_url: ImageURLSchema
+	})
+
+});

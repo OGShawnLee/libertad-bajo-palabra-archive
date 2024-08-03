@@ -298,6 +298,24 @@ module default {
         select .has_basic_information and exists .column
       );
     }
+    is_picture_different := (
+      select exists .picture and exists .article 
+        and (
+          .picture.image != .article.picture.image
+          or .picture.image_label != .article.picture.image_label
+          or .picture.image_src != .article.picture.image_src
+        )
+    );
+    is_different := (
+      select exists .article
+      and (
+        .title != .article.title
+        or .content != .article.content
+        or .text != .article.text
+        or .geographic_reach != .article.geographic_reach
+        or .topics != .article.topics
+      )
+    );
     updated_at: datetime {
       rewrite update using (
         std::datetime_of_statement()
@@ -373,6 +391,14 @@ module default {
       );
     }
     metrics := (select Metrics::Article filter .article.id = __source__.id);
+
+    trigger delete_old_picture
+    after update
+    for each 
+    when (__old__.picture.id != __new__.picture.id)
+    do (
+      delete ArticlePicture filter .id = __old__.picture.id
+    );
 
     trigger create_article_metrics 
     after insert 

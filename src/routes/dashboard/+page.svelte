@@ -65,6 +65,12 @@
 						</div>
 						<div class="button-collection">
 							{#if draft.article}
+								{#if draft.is_different || draft.is_picture_different}
+									<form class="min-w-max" action="?/update" method="post" use:enhance>
+										<input type="hidden" name="id" value={draft.id} />
+										<Button.Rectangle height="h-10" text="Actualizar Noticia" type="submit" />
+									</form>
+								{/if}
 								<Button.Square
 									icon={Newspaper}
 									size="size-10"
