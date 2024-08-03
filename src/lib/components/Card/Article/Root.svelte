@@ -17,9 +17,9 @@
 	}
 	export let size: "landing" | "large" | "medium" | "small";
 	
-	const { created_at, geographic_reach, picture, title, topics} = article;
-	const isPlaceholder = article.id === "1";
-	const href = isPlaceholder ? "/article" : "/article/" + article.id;
+	$: ({ created_at, geographic_reach, picture, title, topics } = article);
+	$: isPlaceholder = article.id === "1";
+	$: href = isPlaceholder ? "/article" : "/article/" + article.id;
 </script>
 
 {#if size === "landing"}

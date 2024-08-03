@@ -1,4 +1,5 @@
 <script>
+	import { GEOReachEnumeration } from "@schema/article";
 	import { Button, Categories, Card, Image, Time, Text } from "@components";
 	import { Bookmark, Settings, Share } from "lucide-svelte";
 
@@ -65,19 +66,17 @@
 			</div>
 		</main>
 		<aside class="sm:px-16 lg:(px-0 col-span-4)">
-			<section class="grid gap-8">
-				<header class="px-4 sm:px-0">
-					<h2 class="heading heading--2">Recomendados</h2>
-				</header>
-				<Card.Article.Root size="medium" />
-				<div class="grid gap-8">
-					<Card.Article.Root size="small" />
-					<Card.Article.Root size="small" />
-					<Card.Article.Root size="small" />
-					<Card.Article.Root size="small" />
-				</div>
-			</section>
+			<Card.Article.Collection variant="column" title="Reciente" articles={data.featured} />
 		</aside>
 	</div>
-	<Card.Article.Collection variant="row-collection" title="Relacionados" rows={2} />
+	<Card.Article.Collection variant="row-collection" articles={data.related}>
+		<div slot="heading">
+			<h2 class="heading heading--2">
+				Más en <span class="font-black">{GEOReachEnumeration[data.article.geographic_reach]}</span>
+			</h2>
+			<Text.Paragraph>
+				Mostrando <strong>{data.related.length}</strong> artículos.
+			</Text.Paragraph>
+		</div>
+	</Card.Article.Collection>
 </div>

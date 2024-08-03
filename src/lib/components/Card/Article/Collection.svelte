@@ -3,9 +3,28 @@
 
 	export let articles: UIArticle[] = [];
 	export let title = "";
-	export let variant: "landing" | "2-row-collection" | "row-collection" | "column";
+	export let variant: "column" | "landing" | "2-row-collection" | "row-collection" | "column";
 	export let rows = 1;
 </script>
+
+{#if variant === "column"}
+	<section class="grid gap-8">
+		<header class="px-4 sm:px-0">
+			{#if $$slots.heading}
+				<slot name="heading" />
+			{:else}
+				<h2 class="heading heading--2">{title}</h2>
+			{/if}
+		</header>
+		<Card size="medium" article={articles[0]} />
+		<div class="grid gap-8">
+			<Card size="small" article={articles[1]} />
+			<Card size="small" article={articles[2]} />
+			<Card size="small" article={articles[3]} />
+			<Card size="small" article={articles[4]} />
+		</div>
+	</section>
+{/if}
 
 {#if variant === "landing"}
 	<section class="grid gap-12">
