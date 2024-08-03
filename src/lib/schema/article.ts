@@ -24,9 +24,17 @@ const ContentSchema = v.pipe(
 	v.minLength(512, "Contenido debe tener al menos 512 caracteres."),
 	v.maxLength(4096, "Contenido debe tener como máximo 4096 caracteres.")
 );
+const TextSchema = v.pipe(
+	v.string("Texto debe ser una cadena de texto."),
+	v.trim(),
+	v.transform(purify),
+	v.minLength(256, "Texto debe tener al menos 256 caracteres."),
+	v.maxLength(4096, "Texto debe tener como máximo 4096 caracteres.")
+);
 
 export const StepOneSchema = v.object({
 	title: TitleSchema,
+	text: TextSchema,
 	content: v.nullable(ContentSchema)
 });
 
@@ -134,6 +142,7 @@ export const ArticleSchema = v.object({
 	id: UUIDSchema,
 	title: TitleSchema,
 	content: ContentSchema,
+	text: TextSchema,
 	geographic_reach: GEOReachSchema,
 	topics: TopicSchema,
 	picture: v.object({

@@ -89,5 +89,5 @@
 			</div>
 		</form>
 	</div>
-	<Card.Article.Collection title="Resultados" variant="row-collection" />
+	<Card.Article.Collection title="Resultados" variant="row-collection" articles={data.articles} />
 </main>

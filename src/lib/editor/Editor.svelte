@@ -5,6 +5,7 @@
 	import { onMount } from 'svelte';
 
 	export let content: string | null;
+	export let text: string | null;
 	export let name: string;
 	export let variant: 'editor' | 'dialog-editor' = 'editor';
 
@@ -65,6 +66,7 @@
 			onTransaction() {
 				editor = editor;
 				content = editor.getHTML();
+				text = editor.getText();
 			}
 		});
 	});
@@ -153,6 +155,7 @@
 		bind:this={element}
 	/>
 	<input type="hidden" id={name} {name} value={content} />
+	<input type="hidden" id="text" name="text" value={text} />
 </div>
 
 <style>

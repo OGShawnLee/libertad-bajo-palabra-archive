@@ -41,6 +41,7 @@
           <Editor 
             name={attrs.name}
             bind:content={$input.content}
+            bind:text={$input.text}
             variant="editor"
           />
         </Control>

@@ -100,6 +100,7 @@ export const actions = {
 						id: true,
 						title: true,
 						content: true,
+						text: true,
 						picture: {
 							id: true,
 							image_id: true,
@@ -131,6 +132,7 @@ export const actions = {
 						})),
 						title: verified.title,
 						content: verified.content,
+						text: verified.text,
 						geographic_reach: verified.geographic_reach,
 						topics: verified.topics,
 						picture: e.insert(e.ArticlePicture, {
@@ -144,11 +146,11 @@ export const actions = {
 					.run(client);
 			});
 
-			
+
 			if (result.failed) {
 				throw error(500, { message: "No ha sido posible publicar noticia." });
 			}
-			
+
 			throw redirect(303, f("/article/{0}", result.data.id));
 		}
 	}

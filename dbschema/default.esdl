@@ -203,6 +203,7 @@ module default {
     required title: str;
     clean_title := str_trim(str_lower(.title));
     content: str;
+    text: str;
     required created_at: datetime {
       readonly := true;
       rewrite insert using (datetime_of_statement());
@@ -238,6 +239,19 @@ module default {
         action := Action.REMOVE
       }
     );
+
+    index fts::index on ((
+      fts::with_options(
+        .title,
+        language := fts::Language.spa,
+        weight_category := fts::Weight.A,
+      ),
+      fts::with_options(
+        .text,
+        language := fts::Language.spa,
+        weight_category := fts::Weight.B,
+      )
+    ));
   }
 
   type Draft extending Record {
@@ -249,6 +263,10 @@ module default {
     } 
     overloaded content: str {
       constraint min_len_value(512);
+      constraint max_len_value(4096);
+    }
+    overloaded text: str {
+      constraint min_len_value(256);
       constraint max_len_value(4096);
     }
     picture: DraftPicture {
@@ -332,6 +350,10 @@ module default {
     } 
     overloaded required content: str {
       constraint min_len_value(512);
+      constraint max_len_value(4096);
+    }
+    overloaded required text: str {
+      constraint min_len_value(256);
       constraint max_len_value(4096);
     }
     required picture: ArticlePicture {

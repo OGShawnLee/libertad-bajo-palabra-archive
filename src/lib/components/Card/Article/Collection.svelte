@@ -57,7 +57,7 @@
 		</header>
 		<div class="card-row-collection">
 			{#if articles.length}
-				{#each articles as article}
+				{#each articles as article (article.id)}
 					<Card size="medium" {article} />
 				{/each}
 			{:else}

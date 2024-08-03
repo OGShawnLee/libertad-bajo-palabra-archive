@@ -33,7 +33,8 @@ export const actions = {
         e.insert(e.Draft, {
           author: e.select(e.User, () => ({ filter_single: { id: currentUser.id } })),
           title: form.data.title,
-          content: form.data.content
+          content: form.data.content,
+          text: form.data.text
         }).run(getClient())
       );
 
@@ -47,7 +48,7 @@ export const actions = {
     const id = event.params.id;
     const updated = await useAwait(() =>
       e.update(e.Draft, (draft) => ({
-        set: { title: form.data.title, content: form.data.content },
+        set: { title: form.data.title, content: form.data.content, text: form.data.text },
         filter_single: e.op(
           e.op(draft.id, "=", e.uuid(id)),
           "and",
