@@ -19,6 +19,7 @@
 				<div class="px-4 sm:px-16 grid gap-4">
 					<div>
 						<Categories
+							asLink
 							geographic_reach={data.article.geographic_reach}
 							topics={data.article.topics}
 							bigger

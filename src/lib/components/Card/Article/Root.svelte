@@ -3,7 +3,7 @@
 	import Time from "@components/Time.svelte";
 	import { Image } from "@components/Image";
 
-	export let article: UIArticle = {
+	const placeholder = {
 		id: "1",
 		title: "El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso.",
 		geographic_reach: "NATIONAL",
@@ -15,8 +15,12 @@
 		topics: ["CRIME"],
 		created_at: new Date("2024-07-24"),
 	}
+
+	export let article: UIArticle = placeholder;
 	export let size: "landing" | "large" | "medium" | "small";
 	
+	
+	$: article ??= placeholder;
 	$: ({ created_at, geographic_reach, picture, title, topics } = article);
 	$: isPlaceholder = article.id === "1";
 	$: href = isPlaceholder ? "/article" : "/article/" + article.id;

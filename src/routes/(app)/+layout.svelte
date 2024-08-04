@@ -9,12 +9,12 @@
 	const links: Link[] = [
 		{ path: "/articles", label: "Avenida Principal" },
 		{ path: "/", label: "Opinion" },
-		{ path: "/", label: "Politica" },
-		{ path: "/", label: "Crimen" },
-		{ path: "/", label: "Deportes" },
-		{ path: "/", label: "Cultura" },
-		{ path: "/", label: "Economia" },
-		{ path: "/", label: "Tecnología" }
+		{ path: "/articles/politics", label: "Politica" },
+		{ path: "/articles/crime", label: "Crimen" },
+		{ path: "/articles/sports", label: "Deportes" },
+		{ path: "/articles/culture", label: "Cultura" },
+		{ path: "/articles/economy", label: "Economia" },
+		{ path: "/articles/tech", label: "Tecnología" }
 	];
 
 	function getActiveState(pathname: string, path: string) {

@@ -2,6 +2,7 @@
 	import type { GEOReach, Topic } from "@interfaces";
 	import { GEOReachEnumeration, TopicEnumeration } from "@schema/article";
 
+	export let asLink = false;
 	export let bigger = false;
 	export let geographic_reach: Nullish<GEOReach> = "NATIONAL";
 	export let topics: Nullish<Topic[]> = ["CRIME"];
@@ -15,11 +16,19 @@
 			</span>
 		{/if}
 		{#if topics}
-			{#each topics as topic}
-				<span class="category category--topic {bigger ? 'text-sm' : 'text-xs'}">
-					{TopicEnumeration[topic]}
-				</span>
-			{/each}
+			{#if asLink}
+				{#each topics as topic (topic)}
+					<a href="/articles/{topic.toLowerCase()}" class="category category--topic {bigger ? 'text-sm' : 'text-xs'}">
+						{TopicEnumeration[topic]}
+					</a>
+				{/each}
+			{:else}
+				{#each topics as topic (topic)}
+					<span class="category category--topic {bigger ? 'text-sm' : 'text-xs'}">
+						{TopicEnumeration[topic]}
+					</span>
+				{/each}
+			{/if}
 		{/if}
 	</div>
 {/if}

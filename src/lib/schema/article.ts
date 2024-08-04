@@ -107,11 +107,16 @@ export const TopicEnumeration: Record<Topic, string> = {
 	TECH: "Tecnología",
 	OTHER: "Otro"
 };
+
+export function isTopic(input: unknown): input is Topic {
+	return typeof input === "string" && input in TopicEnumeration;
+}
+
 const TopicUnion = getKeysOf(TopicEnumeration);
 const TopicSchema = v.pipe(
 	v.array(
 		v.custom<Topic>(
-			(input) => typeof input === "string" && input in TopicEnumeration,
+			isTopic,
 			"Categoría debe ser uno de los valores permitidos."
 		),
 		"Categorías deben ser una lista de categorias."
