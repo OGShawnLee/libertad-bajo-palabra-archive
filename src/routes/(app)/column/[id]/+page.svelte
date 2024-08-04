@@ -1,7 +1,7 @@
 <script>
 	import Editor from "$lib/editor";
 	import { Avatar } from "bits-ui";
-	import { Button, Card, Dialog, Input, Social, Text, Time, createToast } from "@components";
+	import { Button, Card, Dialog, Input, Social, Text, createToast } from "@components";
 	import { Bookmark, Share } from "lucide-svelte";
 	import { ColumnSchema } from "@schema/column";
 	import { superForm } from "sveltekit-superforms";
