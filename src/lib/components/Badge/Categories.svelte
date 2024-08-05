@@ -9,7 +9,7 @@
 </script>
 
 {#if geographic_reach || topics}
-	<div class="badge-categories">
+	<div class="badge-categories flex-wrap gap-y-1">
 		{#if geographic_reach}
 			<span class="badge badge--reach" data-size={size}>
 				{GEOReachEnumeration[geographic_reach]}

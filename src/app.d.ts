@@ -19,7 +19,7 @@ declare global {
 		picture: UIPicture;
 	}
 	
-	interface UIOpinion extends Pick<"id" | "title" | "column" | "created_at"> {
+	interface UIOpinion extends Pick<Opinion, "id" | "title" | "column" | "created_at"> {
 		picture: UIPicture,
 		author: Pick<User, "display_name" | "name">
 	}

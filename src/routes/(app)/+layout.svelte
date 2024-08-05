@@ -6,16 +6,24 @@
 
 	type Link = { path: string; label: string };
 
-	const links: Link[] = [
-		{ path: "/articles", label: "Avenida Principal" },
-		{ path: "/opinions", label: "Opinion" },
-		{ path: "/articles/politics", label: "Politica" },
-		{ path: "/articles/crime", label: "Crimen" },
-		{ path: "/articles/sports", label: "Deportes" },
-		{ path: "/articles/culture", label: "Cultura" },
-		{ path: "/articles/economy", label: "Economia" },
-		{ path: "/articles/tech", label: "Tecnología" }
-	];
+	const links = {
+		topics: [
+			{ path: "/articles", label: "Avenida Principal" },
+			{ path: "/opinions", label: "Opinion" },
+			{ path: "/articles/politics", label: "Politica" },
+			{ path: "/articles/crime", label: "Crimen" },
+			{ path: "/articles/sports", label: "Deportes" },
+			{ path: "/articles/culture", label: "Cultura" },
+			{ path: "/articles/economy", label: "Economia" },
+			{ path: "/articles/tech", label: "Tecnología" }
+		] as Link[],
+		regions: [
+			{ path: "/articles/region/local", label: "Local" },
+			{ path: "/articles/region/statal", label: "Estatal" },
+			{ path: "/articles/region/national", label: "Nacional" },
+			{ path: "/articles/region/international", label: "Internacional" }
+		] as Link[]
+	};
 
 	function getActiveState(pathname: string, path: string) {
 		return pathname.endsWith(path);
@@ -24,7 +32,7 @@
 
 <SiteHeader>
 	<div class="site-header-link-group">
-		{#each links as { path, label }}
+		{#each links.topics as { path, label }}
 			{@const isCurrent = getActiveState(pathname, path)}
 			<a
 				class="site-header-link"
@@ -37,10 +45,17 @@
 		{/each}
 	</div>
 	<div class="site-header-link-group">
-		<a class="site-header-link" href="/articles">Local</a>
-		<a class="site-header-link" href="/articles">Estatal</a>
-		<a class="site-header-link" href="/articles">Nacional</a>
-		<a class="site-header-link" href="/articles">Internacional</a>
+		{#each links.regions as { path, label }}
+			{@const isCurrent = getActiveState(pathname, path)}
+			<a
+				class="site-header-link"
+				class:text-accent-light={isCurrent}
+				class:dark:text-accent={isCurrent}
+				href={path}
+			>
+				{label}
+			</a>
+		{/each}
 	</div>
 </SiteHeader>
 

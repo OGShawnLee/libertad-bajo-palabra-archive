@@ -3,7 +3,7 @@
 
 	export let articles: UIArticle[] = [];
 	export let title = "";
-	export let variant: "column" | "landing" | "2-row-collection" | "row-collection" | "column";
+	export let variant: "column" | "landing" | "2-row-collection" | "row-collection" | "row-collection-small" | "column";
 	export let rows = 1;
 </script>
 
@@ -27,8 +27,14 @@
 {/if}
 
 {#if variant === "landing"}
-	<section class="grid gap-12">
-		<h2 class="sr-only">{title}</h2>
+	<section class="grid gap-8">
+		<header class="px-4 sm:px-0">
+			{#if $$slots.heading}
+				<slot name="heading" />
+			{:else}
+				<h2 class="heading heading--2">{title}</h2>
+			{/if}
+		</header>
 		<div>
 			<Article size="landing" article={articles[0]} />
 		</div>
@@ -87,6 +93,24 @@
 					<Article size="medium" />
 				{/each}
 			{/if}
+		</div>
+	</section>
+{/if}
+
+{#if variant === "row-collection-small"}
+	<section class="grid gap-8">
+		<header class="px-4 sm:px-0">
+			{#if $$slots.heading}
+				<slot name="heading" />
+			{:else}
+				<h2 class="heading heading--2">{title}</h2>
+			{/if}
+		</header>
+		<div class="card-row-collection">
+			<Article size="small" article={articles[0]} />
+			<Article size="small" article={articles[1]} />
+			<Article size="small" article={articles[2]} />
+			<Article size="small" article={articles[3]} />
 		</div>
 	</section>
 {/if}

@@ -10,7 +10,9 @@
 
 <main class="grid gap-24">
 	<h1 class="sr-only">LBP Noticias</h1>
-	<Card.Article.Collection title="Avenida Principal" variant="landing" articles={data.featured} />
+	<Card.Article.Collection variant="landing" articles={data.featured} >
+		<h2 class="sr-only" slot="heading">Avenida Principal</h2>
+	</Card.Article.Collection>
 	<Card.Article.Collection title="Política" variant="2-row-collection" articles={data.politics} />
 	<Card.Opinion.Collection title="Opinión" variant="landing"  />
 	<section class="grid gap-8">

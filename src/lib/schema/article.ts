@@ -85,6 +85,11 @@ export const GEOReachEnumeration: Record<GEOReach, string> = {
 	NATIONAL: "Nacional",
 	INTERNATIONAL: "Internacional"
 };
+
+export function isGEOReach(input: unknown): input is GEOReach {
+	return typeof input === "string" && input in GEOReachEnumeration;
+}
+
 const GEOReachUnion = getKeysOf(GEOReachEnumeration);
 const GEOReachSchema = v.picklist(
 	GEOReachUnion,
