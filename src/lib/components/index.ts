@@ -1,6 +1,6 @@
+export { Badge } from "./Badge";
 export { Button } from "./Button";
 export { Card } from "./Card";
-export { default as Categories } from "./Categories.svelte";
 export { Dashboard } from "./Dashboard";
 export { Dialog } from "./Dialog";
 export { Icon } from "./Icon";

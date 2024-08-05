@@ -62,4 +62,5 @@
 		</div>
 	</main>
 	<Card.Article.Collection title="Artículos" variant="row-collection" />
+	<Card.Opinion.Collection title="Opiniones" variant="row-collection" />
 </div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Categories from "@components/Categories.svelte";
+	import Categories from "@components/Badge/Categories.svelte";
 	import Time from "@components/Time.svelte";
 	import { Image } from "@components/Image";
 
@@ -19,7 +19,6 @@
 	export let article: UIArticle = placeholder;
 	export let size: "landing" | "large" | "medium" | "small";
 	
-	
 	$: article ??= placeholder;
 	$: ({ created_at, geographic_reach, picture, title, topics } = article);
 	$: isPlaceholder = article.id === "1";
@@ -31,7 +30,7 @@
 		<Image.Figure {picture} captionless />
 		<div class="px-4 grid gap-3">
 			<div class="grid gap-1.5">
-				<Categories bigger {geographic_reach} {topics} />
+				<Categories size="sm" {geographic_reach} {topics} />
 				<h3 class="heading heading--1 sm:text-2xl lg:text-3xl lg:text-4xl">
 					<a {href} class="link">
 						{title}
@@ -48,7 +47,7 @@
 		<Image.Figure {picture} captionless />
 		<div class="px-4 grid gap-3">
 			<div class="grid gap-1.5">
-				<Categories bigger {geographic_reach} {topics} />
+				<Categories size="xs" {geographic_reach} {topics} />
 				<h3 class="heading heading--2">
 					<a {href} class="link">
 						{title}

@@ -8,7 +8,7 @@
 
 	const links: Link[] = [
 		{ path: "/articles", label: "Avenida Principal" },
-		{ path: "/", label: "Opinion" },
+		{ path: "/opinions", label: "Opinion" },
 		{ path: "/articles/politics", label: "Politica" },
 		{ path: "/articles/crime", label: "Crimen" },
 		{ path: "/articles/sports", label: "Deportes" },

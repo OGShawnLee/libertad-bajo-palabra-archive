@@ -145,4 +145,5 @@
 		variant="row-collection"
 		articles={data.author.articles} 
 	/>
+	<Card.Opinion.Collection title="Opiniones" variant="row-collection" />
 </div>

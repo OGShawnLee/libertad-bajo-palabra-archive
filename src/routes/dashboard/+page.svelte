@@ -1,5 +1,5 @@
 <script>
-	import { Button, Categories, Dashboard, Separator, Social, Time } from "@components";
+	import { Badge, Button, Dashboard, Separator, Social, Time } from "@components";
 	import { Cog, Newspaper, Play, Trash } from "lucide-svelte";
 	import { enhance } from "$app/forms";
 
@@ -50,7 +50,7 @@
 						{/if}
 						<div class="grid gap-3 {draft.picture ? 'col-span-8' : 'col-span-12'}">
 							<div class="grid gap-1.5">
-								<Categories geographic_reach={draft.geographic_reach} topics={draft.topics} />
+								<Badge.Categories geographic_reach={draft.geographic_reach} topics={draft.topics} />
 								<h3 class="heading heading--4">
 									<a href="/dashboard/editor/{draft.id}/article/start" class="link">
 										{draft.title}

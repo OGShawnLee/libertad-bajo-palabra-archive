@@ -1,6 +1,7 @@
 <script>
-	import { Button, Categories, Card, Image, Time, Text } from "@components";
+	import { Badge, Button, Card, Image, Time, Text } from "@components";
 	import { Bookmark, Settings, Share } from "lucide-svelte";
+
 	export let data;
 </script>
 
@@ -16,10 +17,9 @@
 			<div class="grid gap-16">
 				<div class="px-4 sm:px-16 grid gap-4">
 					<div>
-						<Categories
+						<Badge.Categories
 							geographic_reach={data.draft.geographic_reach}
 							topics={data.draft.topics}
-							bigger
 						/>
 						<header>
 							<h1 class="heading heading--1">

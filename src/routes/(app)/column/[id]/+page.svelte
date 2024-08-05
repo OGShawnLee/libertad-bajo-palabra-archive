@@ -114,6 +114,7 @@
 															<Editor
 																name={attrs.name}
 																bind:content={$input.content}
+																text={null}
 																variant="dialog-editor"
 															/>
 														</Control>

@@ -12,6 +12,7 @@
 	<h1 class="sr-only">LBP Noticias</h1>
 	<Card.Article.Collection title="Avenida Principal" variant="landing" articles={data.featured} />
 	<Card.Article.Collection title="Política" variant="2-row-collection" articles={data.politics} />
+	<Card.Opinion.Collection title="Opinión" variant="landing"  />
 	<section class="grid gap-8">
 		<header class="px-4 sm:px-0">
 			<h2 class="heading heading--2">Economía</h2>
@@ -20,12 +21,12 @@
 			{#each ["LOCAL", "STATAL", "NATIONAL", "INTERNATIONAL"] as geographic_reach}
 				<section class="grid gap-12">
 					<h3 class="sr-only">{geographic_reach}</h3>
-					<Card.Article.Root size="medium" {geographic_reach} topics={["ECONOMY"]} />
+					<Card.Article.Root size="medium" />
 					<div class="grid gap-8">
-						<Card.Article.Root size="small" {geographic_reach} topics={["ECONOMY"]} />
-						<Card.Article.Root size="small" {geographic_reach} topics={["ECONOMY"]} />
-						<Card.Article.Root size="small" {geographic_reach} topics={["ECONOMY"]} />
-						<Card.Article.Root size="small" {geographic_reach} topics={["ECONOMY"]} />
+						<Card.Article.Root size="small" />
+						<Card.Article.Root size="small" />
+						<Card.Article.Root size="small" />
+						<Card.Article.Root size="small" />
 					</div>
 				</section>
 			{/each}

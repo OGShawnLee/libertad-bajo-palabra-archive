@@ -1,5 +1,5 @@
 <script>
-	import { Button, Categories, Card, Image, Time } from "@components";
+	import { Badge, Button, Card, Image, Time } from "@components";
 	import { Bookmark, Settings, Share } from "lucide-svelte";
 </script>
 
@@ -16,7 +16,7 @@
 			<div class="grid gap-16">
 				<div class="px-4 sm:px-16 grid gap-4">
 					<div>
-						<Categories bigger />
+						<Badge.Categories size="sm" />
 						<header>
 							<h1 class="heading heading--1">
 								El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el

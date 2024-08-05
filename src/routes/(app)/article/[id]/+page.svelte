@@ -1,6 +1,6 @@
 <script>
 	import { GEOReachEnumeration } from "@schema/article";
-	import { Button, Categories, Card, Image, Time, Text } from "@components";
+	import { Badge, Button, Card, Image, Time, Text } from "@components";
 	import { Bookmark, Settings, Share } from "lucide-svelte";
 
 	export let data;
@@ -18,11 +18,11 @@
 			<div class="grid gap-16">
 				<div class="px-4 sm:px-16 grid gap-4">
 					<div>
-						<Categories
+						<Badge.Categories
 							asLink
 							geographic_reach={data.article.geographic_reach}
 							topics={data.article.topics}
-							bigger
+							size="sm"
 						/>
 						<header>
 							<h1 class="heading heading--1">
@@ -33,7 +33,7 @@
 					<div class="flex items-center justify-between flex-wrap gap-y-4 gap-x-12">
 						<div>
 							<span class="text-sm">
-								Por
+								<span class="text-lesser">Por</span>
 								<a href="/profile/{data.article.author.display_name}" class="link font-medium">
 									{data.article.author.name}
 								</a>

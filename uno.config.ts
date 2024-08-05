@@ -34,9 +34,11 @@ export default defineConfig({
 		"heading--3": "font-medium text-2xl",
 		"heading--4": "font-medium text-lg",
 		"heading--1-profile": "font-bold text-2xl sm:text-4xl",
-		category: "uppercase font-medium",
-		"category--reach": "text-accent-light dark:text-accent",
-		"category--topic": "text-marque-light dark:text-marque",
+		badge: "uppercase tracking-tight font-medium data-[size=xs]:text-xs data-[size=sm]:text-sm",
+		"badge-categories": "flex gap-2",
+		"badge--column": "text-column-light dark:text-column",
+		"badge--reach": "text-accent-light dark:text-accent",
+		"badge--topic": "text-marque-light dark:text-marque",
 
 		// LAYOUT
 		wrapper: "max-w-7xl px-4 mx-auto",
@@ -73,6 +75,7 @@ export default defineConfig({
 			marque: "#38BDF8",
 			"marque-light": "#0284C7",
 			column: "#F87171",
+			"column-light": "#DC2626",
 			summit: "#FFFFFF",
 			"summit-light": "#000000",
 			milleu: "#0A0A0A",
