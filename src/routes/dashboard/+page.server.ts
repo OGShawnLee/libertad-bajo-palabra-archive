@@ -63,6 +63,7 @@ export async function load(event) {
 					action: true,
 					record: { id: true, title: true },
 					created_at: true,
+					filter: e.op(log.author.id, "=", e.uuid(currentUser.id)),
 					order_by: {
 						expression: log.created_at,
 						direction: e.DESC
