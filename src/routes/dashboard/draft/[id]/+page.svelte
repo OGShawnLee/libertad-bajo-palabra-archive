@@ -1,5 +1,5 @@
 <script>
-	import { Badge, Button, Card, Image, Time, Text } from "@components";
+	import { Badge, Button, Card, Collection, Image, Time, Text } from "@components";
 	import { Bookmark, Settings, Share } from "lucide-svelte";
 
 	export let data;
@@ -68,15 +68,15 @@
 				<header class="px-4 sm:px-0">
 					<h2 class="heading heading--2">Recomendados</h2>
 				</header>
-				<Card.Article.Root size="medium" />
+				<Card.Article size="medium" />
 				<div class="grid gap-8">
-					<Card.Article.Root size="small" />
-					<Card.Article.Root size="small" />
-					<Card.Article.Root size="small" />
-					<Card.Article.Root size="small" />
+					<Card.Article size="small" />
+					<Card.Article size="small" />
+					<Card.Article size="small" />
+					<Card.Article size="small" />
 				</div>
 			</section>
 		</aside>
 	</div>
-	<Card.Article.Collection variant="row-collection" title="Relacionados" rows={2} />
+	<Collection.Article variant="row-collection" title="Relacionados" rows={2} />
 </div>

@@ -1,6 +1,6 @@
 <script>
 	import Editor from "$lib/editor";
-	import { Button, Card, Dialog, Image, Input, Social, Text, Time, createToast } from "@components";
+	import { Button, Collection, Dialog, Image, Input, Social, Text, Time, createToast } from "@components";
 	import { UserSchema } from "@schema/user";
 	import { MapPin } from "lucide-svelte";
 	import { superForm } from "sveltekit-superforms";
@@ -119,6 +119,7 @@
 													<Editor
 														name={attrs.name}
 														bind:content={$input.biography}
+														text={null}
 														variant="dialog-editor"
 													/>
 												</Control>
@@ -140,10 +141,10 @@
 			{/if}
 		</div>
 	</main>
-	<Card.Article.Collection 
-		title="Artículos" 
+	<Collection.Article 
+		title="Artículos"	
 		variant="row-collection"
 		articles={data.author.articles} 
 	/>
-	<Card.Opinion.Collection title="Opiniones" variant="row-collection" />
+	<Collection.Opinion title="Opiniones" variant="row-collection" />
 </div>

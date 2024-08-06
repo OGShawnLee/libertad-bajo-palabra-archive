@@ -1,7 +1,7 @@
 <script>
 	import Editor from "$lib/editor";
 	import { Avatar } from "bits-ui";
-	import { Button, Card, Dialog, Input, Social, Text, createToast } from "@components";
+	import { Button, Collection, Dialog, Input, Social, Text, createToast } from "@components";
 	import { Bookmark, Share } from "lucide-svelte";
 	import { ColumnSchema } from "@schema/column";
 	import { superForm } from "sveltekit-superforms";
@@ -139,5 +139,5 @@
 		</main>
 		<aside class="sm:px-16 lg:(px-0 col-span-4)"></aside>
 	</div>
-	<Card.Article.Collection variant="row-collection" title="Entregas" rows={2} />
+	<Collection.Article variant="row-collection" title="Entregas" rows={2} />
 </div>

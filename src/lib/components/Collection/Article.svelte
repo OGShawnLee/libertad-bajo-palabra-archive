@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Article from "./Article.svelte";
+	import Article from "@components/Card/Article.svelte";
 
 	export let articles: UIArticle[] = [];
 	export let title = "";

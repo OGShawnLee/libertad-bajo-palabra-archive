@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Opinion from "./Opinion.svelte";
+	import Opinion from "@components/Card/Opinion.svelte";
 
 	export let opinions: UIOpinion[] = [];
 	export let title = "";

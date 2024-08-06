@@ -1,6 +1,7 @@
 export { Badge } from "./Badge";
 export { Button } from "./Button";
 export { Card } from "./Card";
+export { Collection } from "./Collection";
 export { Dashboard } from "./Dashboard";
 export { Dialog } from "./Dialog";
 export { Icon } from "./Icon";

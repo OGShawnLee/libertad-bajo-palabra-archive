@@ -1,6 +1,6 @@
 <script>
 	import { GEOReachEnumeration } from "@schema/article";
-	import { Badge, Button, Card, Image, Time, Text } from "@components";
+	import { Badge, Button, Collection, Image, Time, Text } from "@components";
 	import { Bookmark, Settings, Share } from "lucide-svelte";
 
 	export let data;
@@ -67,10 +67,10 @@
 			</div>
 		</main>
 		<aside class="sm:px-16 lg:(px-0 col-span-4)">
-			<Card.Article.Collection variant="column" title="Reciente" articles={data.featured} />
+			<Collection.Article variant="column" title="Reciente" articles={data.featured} />
 		</aside>
 	</div>
-	<Card.Article.Collection variant="row-collection" articles={data.related}>
+	<Collection.Article variant="row-collection" articles={data.related}>
 		<div slot="heading">
 			<h2 class="heading heading--2">
 				Más en <span class="font-black">{GEOReachEnumeration[data.article.geographic_reach]}</span>
@@ -79,5 +79,5 @@
 				Mostrando <strong>{data.related.length}</strong> artículos.
 			</Text.Paragraph>
 		</div>
-	</Card.Article.Collection>
+	</Collection.Article>
 </div>

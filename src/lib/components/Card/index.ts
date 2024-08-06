@@ -1,5 +1,5 @@
-import { Article as _Article } from "./Article";
-import { Opinion as _Opinion } from "./Opinion";
+import _Article from "./Article.svelte";
+import _Opinion from "./Opinion.svelte";
 
 export namespace Card {
 	export const Article = _Article;

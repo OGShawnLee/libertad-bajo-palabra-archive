@@ -1,6 +1,6 @@
 <script>
 	import { GEOReachSearchEnumeration, TopicSearchEnumeration } from "@schema/search";
-	import { Button, Card, Input, Select, Text } from "@components";
+	import { Button, Collection, Input, Select, Text } from "@components";
 	import { Control, Field } from "formsnap";
 	import { SearchSchema } from "@schema/search";
 	import { valibotClient } from "sveltekit-superforms/adapters";
@@ -89,5 +89,5 @@
 			</div>
 		</form>
 	</div>
-	<Card.Article.Collection title="Resultados" variant="row-collection" articles={data.articles} />
+	<Collection.Article title="Resultados" variant="row-collection" articles={data.articles} />
 </main>

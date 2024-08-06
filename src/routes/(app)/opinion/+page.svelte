@@ -1,5 +1,5 @@
 <script>
-	import { Badge, Button, Card, Image, Text, Time } from "@components";
+	import { Badge, Button, Card, Collection, Image, Text, Time } from "@components";
 	import { Bookmark, Settings, Share } from "lucide-svelte";
 </script>
 
@@ -141,15 +141,15 @@
 						<span class="font-black">Viernes Contemporáneo</span>
 					</h2>
 				</header>
-				<Card.Opinion.Root size="medium" />
+				<Card.Opinion size="medium" />
 				<div class="grid gap-8">
-					<Card.Opinion.Root size="small" />
-					<Card.Opinion.Root size="small" />
-					<Card.Opinion.Root size="small" />
-					<Card.Opinion.Root size="small" />
+					<Card.Opinion size="small" />
+					<Card.Opinion size="small" />
+					<Card.Opinion size="small" />
+					<Card.Opinion size="small" />
 				</div>
 			</section>
 		</aside>
 	</div>
-	<Card.Opinion.Collection variant="row-collection" title="Relacionados" rows={2} />
+	<Collection.Opinion variant="row-collection" title="Relacionados" rows={2} />
 </div>

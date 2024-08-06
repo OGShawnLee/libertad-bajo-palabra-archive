@@ -1,5 +1,5 @@
 <script>
-	import { Card, Image, Social, Text, Time } from "@components";
+	import { Collection, Image, Social, Text, Time } from "@components";
 </script>
 
 <svelte:head>
@@ -61,6 +61,6 @@
 			</Text.Group>
 		</div>
 	</main>
-	<Card.Article.Collection title="Artículos" variant="row-collection" />
-	<Card.Opinion.Collection title="Opiniones" variant="row-collection" />
+	<Collection.Article title="Artículos" variant="row-collection" />
+	<Collection.Opinion title="Opiniones" variant="row-collection" />
 </div>
