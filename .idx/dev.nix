@@ -9,20 +9,4 @@
     "svelte.svelte-vscode"
     "vue.volar"
   ];
-  idx.previews = {
-    previews = {
-      web = {
-        command = [
-          "pnpm"
-          "dev"
-          "--"
-          "--port"
-          "$PORT"
-          "--host"
-          "0.0.0.0"
-        ];
-        manager = "web";
-      };
-    };
-  };
 }
