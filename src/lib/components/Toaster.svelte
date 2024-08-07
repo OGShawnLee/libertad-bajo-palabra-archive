@@ -39,7 +39,7 @@
 >
 	{#each $toasts as { id, data } (id)}
 		<div
-			class="relative with-border w-xs px-4 pt-2 pb-4 bg-ground-light dark:bg-ground"
+			class="relative with-border w-xs px-4 pt-2 pb-4 bg-ground-light dark:bg-ground shadow-xl"
 			{...$content(id)}
 			use:content
 			animate:flip={{ duration: 300 }}
