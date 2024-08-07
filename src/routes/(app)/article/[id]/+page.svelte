@@ -2,6 +2,7 @@
 	import { GEOReachEnumeration } from "@schema/article";
 	import { Badge, Button, Collection, Image, Time, Text } from "@components";
 	import { Bookmark, Settings, Share } from "lucide-svelte";
+	import { f } from "$lib";
 
 	export let data;
 </script>
@@ -48,21 +49,19 @@
 							<Button.Square size="size-10" icon={Bookmark} label="Añadir a Marcadores" />
 							<Button.Square size="size-10" icon={Share} label="Compartir" />
 							{#if data.currentUser && data.currentUser.id === data.article.author.id}
-								<Button.Square
-									size="size-10"
-									icon={Settings}
-									label="Editar Artículo"
-									href="/dashboard/editor/{data.article.draft?.id || data.article.id}/article/start"
-								/>
+								{@const href = data.article.draft
+									? f("/dashboard/editor/{0}/article/start", data.article.draft.id)
+									: f("/dashboard/editor/{0}/article/start?need-draft", data.article.id)}
+								<Button.Square size="size-10" icon={Settings} label="Editar Artículo" {href} />
 							{/if}
 						</div>
 					</div>
 				</div>
 				<Image.Figure picture={data.article.picture} />
 				<div class="px-4 sm:px-16">
-          <Text.Group>
-            {@html data.article.content}
-          </Text.Group>
+					<Text.Group>
+						{@html data.article.content}
+					</Text.Group>
 				</div>
 			</div>
 		</main>
