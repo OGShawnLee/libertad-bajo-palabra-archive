@@ -12,7 +12,7 @@
 <svelte:element
 	this={asLink ? "a" : "span"}
 	class="badge badge--column"
-	href="/column/{column.title}"
+	href="/column/{column.id}"
 	data-size={size}
 >
 	{column.title}

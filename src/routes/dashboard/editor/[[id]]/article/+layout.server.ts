@@ -1,7 +1,7 @@
 import auth from "@auth";
 import e, { getClient } from "@db";
-import { isNullish, useAwait } from "$lib";
-import { error } from "@sveltejs/kit";
+import { f, isNullish, useAwait } from "$lib";
+import { error, redirect } from "@sveltejs/kit";
 
 export async function load(event) {
 	if (isNullish(event.params.id)) return;
@@ -14,6 +14,7 @@ export async function load(event) {
 				id: true,
 				title: true,
 				content: true,
+				column: { id: true },
 				picture: {
 					id: true,
 					image_key: true,
@@ -37,6 +38,10 @@ export async function load(event) {
 	}
 
 	if (draft.data) {
+		if (draft.data.column) {
+			throw redirect(303, f("/dashboard/editor/{0}/opinion/start"));
+		}
+		
 		return { draft: draft.data };
 	}
 

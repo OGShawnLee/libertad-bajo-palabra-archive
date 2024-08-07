@@ -50,9 +50,13 @@
 						{/if}
 						<div class="grid gap-3 {draft.picture ? 'col-span-8' : 'col-span-12'}">
 							<div class="grid gap-1.5">
-								<Badge.Categories geographic_reach={draft.geographic_reach} topics={draft.topics} />
+								{#if draft.column}
+									<Badge.Column column={draft.column} />
+								{:else}
+									<Badge.Categories geographic_reach={draft.geographic_reach} topics={draft.topics} />
+								{/if}
 								<h3 class="heading heading--4">
-									<a href="/dashboard/editor/{draft.id}/article/start" class="link">
+									<a href="/dashboard/editor/{draft.id}/{draft.column ? 'opinion' : 'article'}/start" class="link">
 										{draft.title}
 									</a>
 								</h3>
@@ -68,28 +72,35 @@
 								{#if draft.is_different || draft.is_picture_different}
 									<form class="min-w-max" action="?/update" method="post" use:enhance>
 										<input type="hidden" name="id" value={draft.id} />
-										<Button.Rectangle height="h-10" text="Actualizar Noticia" type="submit" />
+										<Button.Rectangle 
+											height="h-10" 
+											text="Actualizar {draft.column ? 'Opinión' : 'Artículo'}" 
+											type="submit" 
+										/>
 									</form>
 								{/if}
 								<Button.Square
 									icon={Newspaper}
 									size="size-10"
-									label="Ver Noticia"
-									href="/article/{draft.article.id}"
+									label="Ver {draft.column ? 'Opinión' : 'Artículo'}"
+									href="/{draft.column ? 'opinion' : 'article'}/{draft.article.id}"
 								/>
-							{:else if draft.can_be_published_as_notice}
+							{:else if draft.can_be_published_as_opinion || draft.can_be_published_as_notice}
 								<form class="min-w-max" action="?/publish" method="post" use:enhance>
 									<input type="hidden" name="id" value={draft.id} />
-									{#if draft.can_be_published_as_notice}
-										<Button.Rectangle main height="h-10" text="Publicar Noticia" type="submit" />
-									{/if}
+									<Button.Rectangle 
+										main 
+										height="h-10" 
+										text={draft.can_be_published_as_notice ? 'Publicar Noticia' : 'Publicar Opinión'} 
+										type="submit" 
+									/>
 								</form>
 							{/if}
 							<Button.Square
 								icon={Cog}
 								size="size-10"
 								label="Editar Borrador"
-								href="/dashboard/{draft.id}/editor/start"
+								href="/dashboard/editor/{draft.id}/{draft.column ? 'opinion' : 'article'}/start"
 							/>
 							<Button.Square
 								icon={Play}

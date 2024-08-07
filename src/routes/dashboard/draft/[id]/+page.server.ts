@@ -16,6 +16,7 @@ export async function load(event) {
 				},
 				title: true,
 				content: true,
+				column: { id: true, title: true },
 				picture: {
 					id: true,
 					image_key: true,

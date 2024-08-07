@@ -5,7 +5,8 @@ import { error, redirect } from "@sveltejs/kit";
 import { superValidate } from "sveltekit-superforms";
 import { AuthTokenSchema } from "@schema/user.js";
 import { valibot } from "sveltekit-superforms/adapters";
-import { ArticleSchema, ArticleUpdateSchema } from "@schema/article.js";
+import { ArticleSchema, ArticleUpdateSchema } from "@schema/article";
+import { OpinionSchema } from "@schema/opinion";
 import { parse } from "valibot";
 
 export async function load(event) {
@@ -37,6 +38,7 @@ export async function load(event) {
 					id: true,
 					title: true,
 					article: { id: true },
+					column: { id: true, title: true },
 					picture: {
 						id: true,
 						image_key: true,
@@ -112,6 +114,7 @@ export const actions = {
 							image_label: true,
 							image_src: true
 						},
+						column: { id: true },
 						geographic_reach: true,
 						topics: true,
 						can_be_published_as_notice: true,
@@ -123,9 +126,35 @@ export const actions = {
 					}))
 					.run(client);
 
-				const verified = parse(ArticleSchema, draft);
+				if (draft?.column) {
+					const verified = parse(OpinionSchema, draft);
+					const insert = await e.insert(e.Opinion, {
+						column: e.select(e.Column, () => ({
+							filter_single: { id: verified.column.id }
+						})),
+						draft: e.select(e.Draft, () => ({
+							filter_single: { id: verified.id }
+						})),
+						author: e.select(e.User, () => ({
+							filter_single: { id: currentUser.id }
+						})),
+						title: verified.title,
+						content: verified.content,
+						text: verified.text,
+						picture: e.insert(e.ArticlePicture, {
+							image: e.select(e.Image, () => ({
+								filter_single: { id: verified.picture.image_id }
+							})),
+							image_label: verified.picture.image_label,
+							image_src: verified.picture.image_src
+						})
+					})
+					.run(client);
+					return { id: insert.id, type: "OPINION" };
+				}
 
-				return e
+				const verified = parse(ArticleSchema, draft);
+				const insert = await e
 					.insert(e.News, {
 						draft: e.select(e.Draft, () => ({
 							filter_single: { id: verified.id }
@@ -147,14 +176,18 @@ export const actions = {
 						})
 					})
 					.run(client);
+				return { id: insert.id, type: "ARTICLE" };
 			});
 
-
 			if (result.failed) {
-				throw error(500, { message: "No ha sido posible publicar noticia." });
+				throw error(500, { message: "No ha sido posible publicar artículo." });
 			}
 
-			throw redirect(303, f("/article/{0}", result.data.id));
+			if (result.data.type === "ARTICLE") {
+				throw redirect(303, f("/article/{0}", result.data.id));
+			}
+			
+			throw redirect(303, f("/opinion/{0}", result.data.id));
 		}
 	},
 	async update(event) {
@@ -176,6 +209,7 @@ export const actions = {
 					title: true,
 					content: true,
 					text: true,
+					column: { id: true, title: true },
 					picture: {
 						id: true,
 						image_id: true,

@@ -11,25 +11,25 @@ export const FormStepEnumeration: Record<FormStep, string> = {
 	categories: "Categorias"
 };
 
-const TitleSchema = v.pipe(
+export const TitleSchema = v.pipe(
 	v.string("Título debe ser una cadena de texto."),
 	v.trim(),
 	v.minLength(32, "Título debe tener al menos 32 caracteres."),
 	v.maxLength(256, "Título debe tener como máximo 256 caracteres.")
 );
-const ContentSchema = v.pipe(
+export const ContentSchema = v.pipe(
 	v.string("Contenido debe ser una cadena de texto."),
 	v.trim(),
 	v.transform(purify),
 	v.minLength(512, "Contenido debe tener al menos 512 caracteres."),
-	v.maxLength(4096, "Contenido debe tener como máximo 4096 caracteres.")
+	v.maxLength(8192, "Contenido debe tener como máximo 8192 caracteres.")
 );
-const TextSchema = v.pipe(
+export const TextSchema = v.pipe(
 	v.string("Texto debe ser una cadena de texto."),
 	v.trim(),
 	v.transform(purify),
 	v.minLength(256, "Texto debe tener al menos 256 caracteres."),
-	v.maxLength(4096, "Texto debe tener como máximo 4096 caracteres.")
+	v.maxLength(8192, "Texto debe tener como máximo 8192 caracteres.")
 );
 
 export const StepOneSchema = v.object({
@@ -38,7 +38,7 @@ export const StepOneSchema = v.object({
 	content: v.nullable(ContentSchema)
 });
 
-const ImageSchema = v.pipe(
+export const ImageSchema = v.pipe(
 	v.instance(File, "Imagen debe ser un archivo."),
 	v.mimeType(
 		["image/jpeg", "image/jpg", "image/png", "image/webp"],
@@ -46,25 +46,25 @@ const ImageSchema = v.pipe(
 	),
 	v.maxSize(4 * 1024 * 1024, "Imagen debe pesar como máximo 4MB.")
 );
-const ImageLabelSchema = v.pipe(
+export const ImageLabelSchema = v.pipe(
 	v.string("Descripción de imagen debe ser una cadena de texto."),
 	v.trim(),
 	v.minLength(6, "Descripción de imagen debe tener al menos 6 caracteres."),
 	v.maxLength(256, "Descripción de imagen debe tener como máximo 256 caracteres.")
 );
-const ImageSRCSchema = v.pipe(
+export const ImageSRCSchema = v.pipe(
 	v.string("Fuente de imagen debe ser una cadena de texto."),
 	v.trim(),
 	v.minLength(3, "Fuente de imagen debe tener al menos 3 caracteres."),
 	v.maxLength(64, "Fuente de imagen debe tener como máximo 64 caracteres.")
 );
-const ImageURLSchema = v.pipe(
+export const ImageURLSchema = v.pipe(
 	v.string("URL de imagen debe ser una cadena de texto."),
 	v.trim(),
 	v.minLength(6, "URL de imagen debe tener al menos 6 caracteres."),
 	v.maxLength(256, "URL de imagen debe tener como máximo 256 caracteres.")
 );
-const ImageKeySchema = v.pipe(
+export const ImageKeySchema = v.pipe(
 	v.string("Clave de imagen debe ser una cadena de texto."),
 	v.trim(),
 	v.minLength(6, "Clave de imagen debe tener al menos 6 caracteres."),
@@ -91,7 +91,7 @@ export function isGEOReach(input: unknown): input is GEOReach {
 }
 
 const GEOReachUnion = getKeysOf(GEOReachEnumeration);
-const GEOReachSchema = v.picklist(
+export const GEOReachSchema = v.picklist(
 	GEOReachUnion,
 	"Alcance Geográfico debe ser uno de los valores determinados."
 );
@@ -118,7 +118,7 @@ export function isTopic(input: unknown): input is Topic {
 }
 
 const TopicUnion = getKeysOf(TopicEnumeration);
-const TopicSchema = v.pipe(
+export const TopicSchema = v.pipe(
 	v.array(
 		v.custom<Topic>(
 			isTopic,
@@ -186,5 +186,4 @@ export const ArticleUpdateSchema = v.object({
 		image_src: ImageSRCSchema,
 		image_url: ImageURLSchema
 	})
-
 });

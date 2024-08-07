@@ -263,11 +263,11 @@ module default {
     } 
     overloaded content: str {
       constraint min_len_value(512);
-      constraint max_len_value(4096);
+      constraint max_len_value(8192);
     }
     overloaded text: str {
       constraint min_len_value(256);
-      constraint max_len_value(4096);
+      constraint max_len_value(8192);
     }
     picture: DraftPicture {
       constraint exclusive;
@@ -293,11 +293,9 @@ module default {
           and exists .topics
       );
     }
-    can_be_published_as_opinion: bool {
-      rewrite insert, update using (
-        select .has_basic_information and exists .column
-      );
-    }
+    can_be_published_as_opinion := (
+      select __source__.has_basic_information and exists __source__.column
+    );
     is_picture_different := (
       select exists .picture and exists .article 
         and (
@@ -368,17 +366,17 @@ module default {
     } 
     overloaded required content: str {
       constraint min_len_value(512);
-      constraint max_len_value(4096);
+      constraint max_len_value(8192);
     }
     overloaded required text: str {
       constraint min_len_value(256);
-      constraint max_len_value(4096);
+      constraint max_len_value(8192);
     }
     required picture: ArticlePicture {
       constraint exclusive;
     }
-    required geographic_reach: GEOReach;
-    required topics: array<Topic> {
+    geographic_reach: GEOReach;
+    topics: array<Topic> {
       constraint expression on (
         len(__subject__) > 0 and len(__subject__) < 4
       );
@@ -421,6 +419,9 @@ module default {
   } 
 
   type News extending Article {
+    overloaded required geographic_reach;
+    overloaded required topics;
+
     trigger increment_user_metrics_notice_count
     after insert 
     for each do (
@@ -433,8 +434,6 @@ module default {
 
   type Opinion extending Article {
     required column: Column;
-    overloaded topics;
-    overloaded geographic_reach;
 
     trigger update_column_last_issued_at
     after insert 

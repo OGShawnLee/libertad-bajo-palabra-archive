@@ -58,6 +58,7 @@ export default defineConfig({
 		"fixed-center": "fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2",
 
 		// CONTENT
+		"tip-tap-heading": "heading heading--3",
 		"tip-tap-paragraph": "font-light leading-8",
 		"tip-tap-strong": "font-semibold text-summit-light dark:text-summit",
 		"tip-tap-blockquote":

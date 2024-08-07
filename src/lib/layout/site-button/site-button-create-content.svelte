@@ -1,8 +1,7 @@
 <script>
 	import { Popover } from "bits-ui";
-	import { ColumnSchema } from "@schema/column";
-	import { Dialog, Button, Separator } from "@components";
-	import { File, Folder, NotebookPen } from "lucide-svelte";
+	import { Button } from "@components";
+	import { File, Folder, NotebookPen, ScrollText } from "lucide-svelte";
 	import { UserState } from "@state";
 	import { fade } from "svelte/transition";
 
@@ -37,6 +36,17 @@
 					<h3 class="popover-card-option-heading">Columna</h3>
 					<p class="popover-card-option-description">
 						Cree una nueva página de columna y añada articulos de opinión.
+					</p>
+				</div>
+			</a>
+			<a class="popover-card-option" href="/dashboard/editor/opinion/start">
+				<div class="popover-card-option-icon-container">
+					<ScrollText />
+				</div>
+				<div>
+					<h3 class="popover-card-option-heading">Artículo de Opinión</h3>
+					<p class="popover-card-option-description">
+						Cree un nuevo artículo de opinión para alguna de sus columnas.
 					</p>
 				</div>
 			</a>
