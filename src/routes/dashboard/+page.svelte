@@ -49,6 +49,7 @@
 	function handleLogsDelete() {
 		const previous = data.logs;
 		data.logs = [];
+		if (data.metrics) data.metrics.log_count = 0;
 		return function (event: { result: ActionResult }) {
 			if (event.result.type === "success") {
 				createToast({
@@ -67,6 +68,7 @@
 					}
 				});
 				data.logs = previous;
+				if (data.metrics) data.metrics.log_count = previous.length;
 			}
 		};
 	}
