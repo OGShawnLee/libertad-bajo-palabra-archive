@@ -1,6 +1,16 @@
 <script>
 	import Editor from "$lib/editor";
-	import { Button, Collection, Dialog, Image, Input, Social, Text, Time, createToast } from "@components";
+	import {
+		Button,
+		Collection,
+		Dialog,
+		Image,
+		Input,
+		Social,
+		Text,
+		Time,
+		createToast
+	} from "@components";
 	import { UserSchema } from "@schema/user";
 	import { MapPin } from "lucide-svelte";
 	import { superForm } from "sveltekit-superforms";
@@ -141,10 +151,6 @@
 			{/if}
 		</div>
 	</main>
-	<Collection.Article 
-		title="Artículos"	
-		variant="row-collection"
-		articles={data.author.articles} 
-	/>
-	<Collection.Opinion title="Opiniones" variant="row-collection" />
+	<Collection.Article title="Artículos" variant="row-collection" articles={data.author.articles} />
+	<Collection.Opinion title="Opiniones" variant="row-collection" opinions={data.author.opinions} />
 </div>

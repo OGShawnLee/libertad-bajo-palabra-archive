@@ -1,5 +1,5 @@
 import auth from "@auth";
-import e, { getClient } from "@db";
+import e, { PictureShape, getClient } from "@db";
 import { UserSchema } from "@schema/user";
 import { isNullish, useAwait } from '$lib';
 import { error } from "@sveltejs/kit";
@@ -21,13 +21,27 @@ export async function load(event) {
         created_at: true,
         geographic_reach: true,
         topics: true,
-        picture: { id: true, image_label: true, image_src: true, image_url: true },
+        picture: PictureShape,
         filter: e.op(news.author.id, "=", author.id),
         limit: 8,
         order_by: {
           expression: news.created_at,
           direction: e.DESC
         },
+      })),
+      opinions: e.select(e.Opinion, (opinion) => ({
+        id: true,
+        title: true,
+        created_at: true,
+        author: { id: true, name: true, display_name: true },
+        column: { id: true, title: true },
+        picture: PictureShape,
+        filter: e.op(opinion.author.id, "=", author.id),
+        limit: 8,
+        order_by: {
+          expression: opinion.created_at,
+          direction: e.DESC
+        }
       })),
       filter_single: { display_name: event.params.display_name }
     })).run(getClient())

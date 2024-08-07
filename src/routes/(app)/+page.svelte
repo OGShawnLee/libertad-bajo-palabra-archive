@@ -14,7 +14,7 @@
 		<h2 class="sr-only" slot="heading">Avenida Principal</h2>
 	</Collection.Article>
 	<Collection.Article title="Política" variant="2-row-collection" articles={data.politics} />
-	<Collection.Opinion title="Opinión" variant="landing"  />
+	<Collection.Opinion title="Opinión" variant="landing" opinions={data.opinions} />
 	<section class="grid gap-8">
 		<header class="px-4 sm:px-0">
 			<h2 class="heading heading--2">Economía</h2>

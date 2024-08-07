@@ -12,6 +12,10 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 	}
+
+	type NonNullableValues<T extends object> = {
+		[K in keyof T]: NonNullable<T[K]>
+	}
 	
 	type UIPicture = Pick<Picture, "image_label" | "image_src" | "image_url">
 

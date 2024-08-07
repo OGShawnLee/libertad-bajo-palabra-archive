@@ -1,4 +1,4 @@
-import e, { ArticleShape, getClient } from "@db";
+import e, { ArticleShape, OpinionShape, getClient } from "@db";
 import { useAwait } from "$lib";
 import { error } from "@sveltejs/kit";
 
@@ -23,10 +23,17 @@ export async function load() {
       },
       limit: 6,
     }));
-
+    const opinions = e.select(e.Opinion, (opinion) => ({
+      order_by: {
+        expression: opinion.created_at,
+        direction: e.DESC
+      },
+      limit: 5
+    }));
     return e.with([featured, politics], e.select({
       featured: e.select(featured, ArticleShape),
       politics: e.select(politics, ArticleShape),
+      opinions: e.select(opinions, OpinionShape)
     })).run(getClient());
   });
 

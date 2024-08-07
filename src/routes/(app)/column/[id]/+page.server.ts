@@ -1,10 +1,11 @@
 import auth from "@auth";
-import e, { getClient } from "@db";
+import e, { OpinionShape, getClient } from "@db";
 import { ColumnSchema } from "@schema/column";
 import { isNullish, useAwait } from '$lib';
 import { error } from "@sveltejs/kit";
 import { fail, superValidate } from "sveltekit-superforms";
 import { valibot } from "sveltekit-superforms/adapters";
+import { OpinionSchema } from "@schema/opinion.js";
 
 export async function load(event) {
   const column = await useAwait(() =>
@@ -20,6 +21,15 @@ export async function load(event) {
         content: true,
         created_at: true,
         last_issued_at: true,
+        opinions: e.select(e.Opinion, (opinion) => ({
+          ...OpinionShape(opinion),
+          filter: e.op(opinion.column.id, "=", e.uuid(event.params.id)),
+          order_by: {
+            expression: opinion.created_at,
+            direction: e.DESC,
+          },
+          limit: 8
+        })),
         filter_single: { id: event.params.id }
       }))
       .run(getClient())

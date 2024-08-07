@@ -13,6 +13,7 @@
 				"Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno el 25 de julio y otro el 25 de octubre",
 			image_src: "WEB"
 		},
+		author: { id: "1", name: "Luis Donaldo Ortiz García", display_name: "SnakeGuitar" },
     column: { id: "1", title: "Viernes Contemporáneo" },
 		created_at: new Date("2024-07-24")
 	};
@@ -42,7 +43,7 @@
 			</div>
 			<span class="mb-3 text-sm">
 				<span class="text-lesser">Por</span>
-				<a href="/profile" class="link font-medium"> Luis Donaldo Ortiz García </a>
+				<a href="/profile/{opinion.author.display_name}" class="link font-medium"> {opinion.author.name} </a>
 			</span>
 			<Time variant="relative" {created_at} reading={9} />
 		</div>
@@ -80,7 +81,7 @@
 			</div>
 			<span class="mb-3 text-sm">
 				<span class="text-lesser">Por</span>
-				<a href="/profile" class="link font-medium"> Luis Donaldo Ortiz García </a>
+				<a href="/profile/{opinion.author.display_name}" class="link font-medium"> {opinion.author.name} </a>
 			</span>
 			<Time variant="relative" {created_at} reading={9} />
 		</div>
@@ -100,7 +101,7 @@
 			</div>
 			<span class="mb-3 text-sm">
 				<span class="text-lesser">Por</span>
-				<a href="/profile" class="link font-medium"> Luis Donaldo Ortiz García </a>
+				<a href="/profile/{opinion.author.display_name}" class="link font-medium"> {opinion.author.name} </a>
 			</span>
 			<Time variant="relative" {created_at} reading={9} />
 		</div>

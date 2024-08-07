@@ -8,11 +8,32 @@ export function getClient() {
 
 export default e;
 
+export const PictureShape = e.shape(e.Picture, () => ({
+	id: true,
+	image_url: true,
+	image_label: true,
+	image_src: true,
+}));
+export const OpinionShape = e.shape(e.Opinion, () => ({
+	id: true,
+	title: true,
+	created_at: true,
+	author: {
+		id: true,
+		name: true,
+		display_name: true,
+	},
+	column: {
+		id: true,
+		title: true,
+	},
+	picture: PictureShape,
+}));
 export const ArticleShape = e.shape(e.News, () => ({
 	id: true,
 	title: true,
 	created_at: true,
 	geographic_reach: true,
 	topics: true,
-	picture: { id: true, image_label: true, image_src: true, image_url: true },
+	picture: PictureShape,
 }));

@@ -3,7 +3,6 @@
   packages = [
     pkgs.nodejs_20
     pkgs.corepack
-    pkgs.edgedb
   ];
   idx.extensions = [
     "svelte.svelte-vscode"

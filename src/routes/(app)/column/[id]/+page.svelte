@@ -139,5 +139,5 @@
 		</main>
 		<aside class="sm:px-16 lg:(px-0 col-span-4)"></aside>
 	</div>
-	<Collection.Article variant="row-collection" title="Entregas" rows={2} />
+	<Collection.Opinion variant="row-collection" title="Entregas" opinions={data.column.opinions} />
 </div>
