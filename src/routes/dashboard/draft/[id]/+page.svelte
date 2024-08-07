@@ -16,14 +16,14 @@
 		<main class="lg:col-span-8">
 			<div class="grid gap-16">
 				<div class="px-4 sm:px-16 grid gap-4">
-					<div>
+					<div class="grid gap-1.5">
 						{#if data.draft.column}
 							<Badge.Column asLink size="sm" column={data.draft.column} />
 						{:else}
-						<Badge.Categories
-						geographic_reach={data.draft.geographic_reach}
-						topics={data.draft.topics}
-						/>
+							<Badge.Categories
+								geographic_reach={data.draft.geographic_reach}
+								topics={data.draft.topics}
+							/>
 						{/if}
 						<header>
 							<h1 class="heading heading--1">

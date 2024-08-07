@@ -18,7 +18,7 @@
 		<main class="lg:col-span-8">
 			<div class="grid gap-16">
 				<div class="px-4 sm:px-16 grid gap-4">
-					<div>
+					<div class="grid gap-1.5">
 						<Badge.Categories
 							asLink
 							geographic_reach={data.article.geographic_reach}
