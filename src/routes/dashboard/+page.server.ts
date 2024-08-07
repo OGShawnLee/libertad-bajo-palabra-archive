@@ -1,7 +1,7 @@
 import auth from "@auth";
 import e, { getClient } from "@db";
 import { f, isNullish, useAwait } from "$lib";
-import { error, redirect } from "@sveltejs/kit";
+import { error, fail, redirect } from "@sveltejs/kit";
 import { superValidate } from "sveltekit-superforms";
 import { AuthTokenSchema } from "@schema/user.js";
 import { valibot } from "sveltekit-superforms/adapters";
@@ -336,5 +336,36 @@ export const actions = {
 
 			throw error(400, { message: "No ha sido posible actualizar noticia." });
 		}
-	}
+	},
+	"delete-logs": async function (event) {
+		const currentUser = auth.getAuthToken(event.cookies);
+		const deleted = await useAwait(() => 
+			e.delete(e.Log, (log) => ({
+				filter: e.op(log.author.id, "=", e.uuid(currentUser.id))
+			})).run(getClient())
+		);
+
+		if (deleted.failed) {
+			throw error(500, { message: "No ha sido posible eliminar registros." });
+		}
+	},
+	async delete(event) {
+		const form = await superValidate(event, valibot(AuthTokenSchema));
+		if (form.valid) {
+			const currentUser = auth.getAuthToken(event.cookies);
+			const deleted = await useAwait(() => 
+				e.delete(e.Draft, (draft) => ({
+					filter: e.op(
+						e.op(draft.id, "=", e.uuid(form.data.id)),
+						"and",
+						e.op(draft.author.id, "=", e.uuid(currentUser.id)),
+					)
+				})).run(getClient())
+			);
+
+			if (deleted.failed) {
+				throw error(500, { message: "No ha sido posible eliminar borrador." });
+			}
+		}
+	}	
 };

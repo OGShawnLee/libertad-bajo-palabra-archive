@@ -1,9 +1,75 @@
-<script>
-	import { Badge, Button, Dashboard, Separator, Social, Time } from "@components";
-	import { Cog, Newspaper, Play, Trash } from "lucide-svelte";
+<script lang="ts">
+	import type { ActionResult } from "@sveltejs/kit";
+	import { Badge, Button, Dashboard, Separator, Social, Time, createToast } from "@components";
+	import { Bird, Cog, Newspaper, Play, Trash } from "lucide-svelte";
 	import { enhance } from "$app/forms";
+	import { slide } from "svelte/transition";
 
 	export let data;
+
+	function handleDraftDelete(draft: (typeof data.drafts)[0], i: number) {
+		data.drafts.splice(i, 1);
+		if (data.metrics) {
+			data.metrics.draft_count--;
+			data.metrics.log_count++;
+		}
+		data.logs = data.logs.concat({
+			id: draft.id,
+			action: "REMOVE",
+			record: null,
+			created_at: new Date()
+		});
+		return function (event: { result: ActionResult }) {
+			if (event.result.type === "success") {
+				createToast({
+					data: {
+						title: "Borrador eliminado",
+						description: "Borrador ha sido eliminado satisfactoriamente.",
+						type: "SUCCESS"
+					}
+				});
+			} else {
+				createToast({
+					data: {
+						title: "Borrador no eliminado",
+						description: "Borrador no ha sido eliminado, intente de nuevo más tarde.",
+						type: "ERROR"
+					}
+				});
+				data.drafts.splice(i, 0, draft);
+				if (data.metrics) {
+					data.metrics.draft_count++;
+					data.metrics.log_count--;
+				}
+				data.logs = data.logs.filter((it) => it.id !== draft.id);
+			}
+		};
+	}
+
+	function handleLogsDelete() {
+		const previous = data.logs;
+		data.logs = [];
+		return function (event: { result: ActionResult }) {
+			if (event.result.type === "success") {
+				createToast({
+					data: {
+						title: "Registros eliminados",
+						description: "Registros han sido eliminados satisfactoriamente.",
+						type: "SUCCESS"
+					}
+				});
+			} else {
+				createToast({
+					data: {
+						title: "Registros no eliminados",
+						description: "Registros no han sido eliminados, intente de nuevo más tarde.",
+						type: "ERROR"
+					}
+				});
+				data.logs = previous;
+			}
+		};
+	}
 </script>
 
 <svelte:head>
@@ -35,9 +101,10 @@
 			subtitle="Administre y visualice sus borradores de noticia rápidamente."
 		>
 			<div class="grid gap-8">
-				{#each data.drafts as draft (draft.id)}
+				{#each data.drafts as draft, i (draft.id)}
 					<article
 						class="flex flex-col gap-6 {draft.picture ? 'sm:(grid items-center grid-cols-12)' : ''}"
+						transition:slide={{ duration: 150 }}
 					>
 						{#if draft.picture}
 							<div class="w-full h-full sm:col-span-4">
@@ -53,10 +120,16 @@
 								{#if draft.column}
 									<Badge.Column column={draft.column} />
 								{:else}
-									<Badge.Categories geographic_reach={draft.geographic_reach} topics={draft.topics} />
+									<Badge.Categories
+										geographic_reach={draft.geographic_reach}
+										topics={draft.topics}
+									/>
 								{/if}
 								<h3 class="heading heading--4">
-									<a href="/dashboard/editor/{draft.id}/{draft.column ? 'opinion' : 'article'}/start" class="link">
+									<a
+										href="/dashboard/editor/{draft.id}/{draft.column ? 'opinion' : 'article'}/start"
+										class="link"
+									>
 										{draft.title}
 									</a>
 								</h3>
@@ -72,10 +145,10 @@
 								{#if draft.is_different || draft.is_picture_different}
 									<form class="min-w-max" action="?/update" method="post" use:enhance>
 										<input type="hidden" name="id" value={draft.id} />
-										<Button.Rectangle 
-											height="h-10" 
-											text="Actualizar {draft.column ? 'Opinión' : 'Artículo'}" 
-											type="submit" 
+										<Button.Rectangle
+											height="h-10"
+											text="Actualizar {draft.column ? 'Opinión' : 'Artículo'}"
+											type="submit"
 										/>
 									</form>
 								{/if}
@@ -88,11 +161,13 @@
 							{:else if draft.can_be_published_as_opinion || draft.can_be_published_as_notice}
 								<form class="min-w-max" action="?/publish" method="post" use:enhance>
 									<input type="hidden" name="id" value={draft.id} />
-									<Button.Rectangle 
-										main 
-										height="h-10" 
-										text={draft.can_be_published_as_notice ? 'Publicar Noticia' : 'Publicar Opinión'} 
-										type="submit" 
+									<Button.Rectangle
+										main
+										height="h-10"
+										text={draft.can_be_published_as_notice
+											? "Publicar Noticia"
+											: "Publicar Opinión"}
+										type="submit"
 									/>
 								</form>
 							{/if}
@@ -108,7 +183,15 @@
 								label="Previsualizar Borrador"
 								href="/dashboard/draft/{draft.id}"
 							/>
-							<Button.Square icon={Trash} size="size-10" label="Eliminar Borrador" />
+							<form action="?/delete" method="post" use:enhance={() => handleDraftDelete(draft, i)}>
+								<input type="hidden" name="id" value={draft.id} />
+								<Button.Square
+									icon={Trash}
+									size="size-10"
+									label="Eliminar Borrador"
+									type="submit"
+								/>
+							</form>
 						</div>
 					</article>
 				{/each}
@@ -153,21 +236,32 @@
 					{/each}
 				</div>
 			</Dashboard.Section>
-			<Dashboard.Section title="Registros" subtitle="Mantenganse al tanto de sus acciones">
+			<Dashboard.Section title="Registros" subtitle="Mantenganse al tanto de sus acciones.">
 				<div class="grid gap-4">
 					{#each data.logs as log (log.id)}
-						<Dashboard.Log {log} record={log.record} />
+						<div transition:slide={{ duration: 150 }}>
+							<Dashboard.Log {log} record={log.record} />
+						</div>
+					{:else}
+						<div class="icon-group text-lesser">
+							<Bird size={16} />
+							<span class="text-xs">No hay nada que mostrar aquí.</span>
+						</div>
 					{/each}
 				</div>
-				<Separator class="-mx-8 my-4" />
-				<footer class="flex items-center justify-end">
-					<a
-						href="/dashboard/logs"
-						class="ml-auto link font-medium text-sm text-lesser-light dark:text-lesser"
-					>
-						Ver más registros
-					</a>
-				</footer>
+				{#if data.logs.length > 0}
+					<Separator class="-mx-8 my-4" />
+					<footer class="flex items-center justify-between">
+						<form action="?/delete-logs" method="post" use:enhance={handleLogsDelete}>
+							<button class="bg-transparent text-sm" type="submit">Limpiar registros</button>
+						</form>
+						{#if data.logs.length > 15}
+							<a href="/dashboard/logs" class="link font-medium text-sm text-lesser">
+								Ver más registros
+							</a>
+						{/if}
+					</footer>
+				{/if}
 			</Dashboard.Section>
 		</div>
 	</div>

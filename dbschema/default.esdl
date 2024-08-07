@@ -271,7 +271,7 @@ module default {
     }
     picture: DraftPicture {
       constraint exclusive;
-      on source delete allow;
+      on source delete delete target;
     }
     geographic_reach: GEOReach;
     topics: array<Topic> {
