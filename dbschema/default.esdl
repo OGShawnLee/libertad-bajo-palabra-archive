@@ -102,18 +102,6 @@ module default {
     overloaded required image: Image {
       constraint exclusive;
     }
-
-    trigger update_draft_updated_at
-    after update 
-    for each 
-    when (<json>__new__ {*} != <json>__old__ {*})
-    do (
-      update Draft 
-      filter .picture.id = __new__.id
-      set {
-        updated_at := datetime_of_statement()
-      }
-    );
   }
 
   type ArticlePicture extending Picture {
@@ -122,18 +110,6 @@ module default {
     }
     overloaded required image_label: str;
     overloaded required image_src: str;
-
-    trigger update_article_updated_at
-    after update 
-    for each 
-    when (<json>__new__ {*} != <json>__old__ {*})
-    do (
-      update Article
-      filter .picture.id = __new__.id
-      set {
-        updated_at := datetime_of_statement()
-      }
-    );
   }
 
   type User {
@@ -296,7 +272,7 @@ module default {
     can_be_published_as_opinion := (
       select __source__.has_basic_information and exists __source__.column
     );
-    is_picture_different := (
+    is_different_picture := (
       select exists .picture and exists .article 
         and (
           .picture.image != .article.picture.image
@@ -304,7 +280,7 @@ module default {
           or .picture.image_src != .article.picture.image_src
         )
     );
-    is_different := (
+    is_different_article := (
       select exists .article
       and (
         .title != .article.title
@@ -314,12 +290,21 @@ module default {
         or .topics != .article.topics
       )
     );
+    is_different_opinion := (
+      select exists .article
+      and (
+        .title != .article.title
+        or .content != .article.content
+        or .text != .article.text
+        or .column != .article[is Opinion].column
+      )
+    );
     updated_at: datetime {
       rewrite update using (
         std::datetime_of_statement()
-        if __specified__.updated_at or <json>__subject__ {**} != <json>__old__ {**}
+        if <json>__subject__ {**} != <json>__old__ {**}
         else __old__.updated_at
-      );
+      )
     }
 
     trigger delete_old_picture
@@ -384,7 +369,7 @@ module default {
     updated_at: datetime {
       rewrite update using (
         std::datetime_of_statement()
-        if __specified__.updated_at or <json>__subject__ {**} != <json>__old__ {**}
+        if <json>__subject__ {**} != <json>__old__ {**}
         else __old__.updated_at
       );
     }

@@ -144,8 +144,13 @@
 						</div>
 						<div class="button-collection">
 							{#if draft.article}
-								{#if draft.is_different || draft.is_picture_different}
-									<form class="min-w-max" action="?/update" method="post" use:enhance>
+								{#if draft.is_different_article || draft.is_different_opinion  || draft.is_different_picture}
+									<form
+										class="min-w-max"
+										action="?/{draft.column ? 'update-opinion' : 'update'}"
+										method="post"
+										use:enhance
+									>
 										<input type="hidden" name="id" value={draft.id} />
 										<Button.Rectangle
 											height="h-10"

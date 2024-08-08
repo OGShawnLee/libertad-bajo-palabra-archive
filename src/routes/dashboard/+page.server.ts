@@ -6,8 +6,40 @@ import { superValidate } from "sveltekit-superforms";
 import { AuthTokenSchema } from "@schema/user.js";
 import { valibot } from "sveltekit-superforms/adapters";
 import { ArticleSchema, ArticleUpdateSchema } from "@schema/article";
-import { OpinionSchema } from "@schema/opinion";
+import { OpinionSchema, OpinionUpdateSchema } from "@schema/opinion";
 import { parse } from "valibot";
+
+const findDraftToUpdateFrom = e.params({ id: e.uuid, author_id: e.uuid }, ({ id, author_id }) =>
+	e.select(e.Draft, (draft) => ({
+		id: true,
+		title: true,
+		content: true,
+		text: true,
+		article: {
+			id: true,
+			picture: { id: true, image_id: true }
+		},
+		column: { id: true, title: true },
+		picture: {
+			id: true,
+			image_id: true,
+			image_key: true,
+			image_url: true,
+			image_label: true,
+			image_src: true
+		},
+		is_different_article: true,
+		is_different_opinion: true,
+		is_different_picture: true,
+		geographic_reach: true,
+		topics: true,
+		filter_single: e.op(
+			e.op(draft.id, "=", id),
+			"and",
+			e.op(draft.author.id, "=", author_id)
+		)
+	}))
+);
 
 export async function load(event) {
 	const currentUser = auth.getAuthToken(event.cookies);
@@ -52,8 +84,9 @@ export async function load(event) {
 					updated_at: true,
 					can_be_published_as_notice: true,
 					can_be_published_as_opinion: true,
-					is_different: true,
-					is_picture_different: true,
+					is_different_article: true,
+					is_different_opinion: true,
+					is_different_picture: true,
 					filter: e.op(draft.author.id, "=", e.uuid(currentUser.id)),
 					order_by: {
 						expression: draft.created_at,
@@ -85,7 +118,9 @@ export async function load(event) {
 			.run(getClient())
 	);
 
+
 	if (res.failed) {
+		console.log(res.error);
 		throw error(500, { message: "No ha sido posible cargar dashboard." });
 	}
 
@@ -149,7 +184,7 @@ export const actions = {
 							image_src: verified.picture.image_src
 						})
 					})
-					.run(client);
+						.run(client);
 					return { id: insert.id, type: "OPINION" };
 				}
 
@@ -186,9 +221,77 @@ export const actions = {
 			if (result.data.type === "ARTICLE") {
 				throw redirect(303, f("/article/{0}", result.data.id));
 			}
-			
+
 			throw redirect(303, f("/opinion/{0}", result.data.id));
 		}
+	},
+	"update-opinion": async function (event) {
+		const form = await superValidate(event, valibot(AuthTokenSchema));
+		if (form.valid === false) return fail(400, { form });
+
+
+		const currentUser = auth.getAuthToken(event.cookies);
+		const result = await useAwait(async () => {
+			const client = getClient();
+			const draft = await findDraftToUpdateFrom.run(client, {
+				id: form.data.id,
+				author_id: currentUser.id
+			});
+
+			if (
+				isNullish(draft) ||
+				isNullish(draft.article) ||
+				!draft.is_different_opinion && !draft.is_different_picture
+			) return null;
+
+			const { article: opinion, ...verified } = parse(OpinionUpdateSchema, draft);
+
+			if (draft.is_different_picture) {
+				return e.update(e.Opinion, () => ({
+					set: {
+						title: verified.title,
+						content: verified.content,
+						text: verified.text,
+						updated_at: e.update(e.ArticlePicture, () => ({
+							set: {
+								image: e.select(e.Image, () => ({
+									filter_single: { id: verified.picture.image_id }
+								})),
+								image_label: verified.picture.image_label,
+								image_src: verified.picture.image_src
+							},
+							filter_single: { id: opinion.picture.id }
+						})).updated_at,
+						column: e.select(e.Column, () => ({
+							filter_single: { id: verified.column.id }
+						})),
+					},
+					filter_single: { id: opinion.id },
+				})).run(client);
+			}
+
+			return e.update(e.Opinion, () => ({
+				set: {
+					title: verified.title,
+					content: verified.content,
+					text: verified.text,
+					column: e.select(e.Column, () => ({
+						filter_single: { id: verified.column.id }
+					})),
+				},
+				filter_single: { id: opinion.id },
+			})).run(client);
+		});
+		
+		if (result.failed) {
+			throw error(500, { message: "No ha sido posible actualizar opinión." });
+		}
+
+		if (result.data) {
+			throw redirect(303, f("/opinion/{0}", result.data.id));
+		}
+
+		throw error(400, { message: "No ha sido posible actualizar opinión." });
 	},
 	async update(event) {
 		const form = await superValidate(event, valibot(AuthTokenSchema));
@@ -197,37 +300,10 @@ export const actions = {
 			const currentUser = auth.getAuthToken(event.cookies);
 			const result = await useAwait(async () => {
 				const client = getClient();
-				const draft = await e.select(e.Draft, (draft) => ({
-					article: {
-						id: true,
-						picture: {
-							id: true,
-							image_id: true
-						}
-					},
-					id: true,
-					title: true,
-					content: true,
-					text: true,
-					column: { id: true, title: true },
-					picture: {
-						id: true,
-						image_id: true,
-						image_key: true,
-						image_url: true,
-						image_label: true,
-						image_src: true
-					},
-					is_different: true,
-					is_picture_different: true,
-					geographic_reach: true,
-					topics: true,
-					filter_single: e.op(
-						e.op(draft.id, "=", e.uuid(form.data.id)),
-						"and",
-						e.op(draft.author.id, "=", e.uuid(currentUser.id))
-					)
-				})).run(client);
+				const draft = await findDraftToUpdateFrom.run(client, {
+					id: form.data.id,
+					author_id: currentUser.id
+				});
 
 				if (isNullish(draft) || isNullish(draft.article)) return null;
 
@@ -241,8 +317,8 @@ export const actions = {
 					"UPDATE-ALL";
 
 				return client.transaction<{ action: Action, id: string } | void>(async (tx) => {
-					if (draft.is_different) {
-						if (!draft.is_picture_different) {
+					if (draft.is_different_article) {
+						if (!draft.is_different_picture) {
 							await e.update(e.News, () => ({
 								set: {
 									title: verified.title,
@@ -297,7 +373,7 @@ export const actions = {
 						return { action: "UPDATE-ALL", id: article.id };
 					}
 
-					if (draft.is_picture_different) {
+					if (draft.is_different_picture) {
 						if (isSamePicture) {
 							await e.update(e.ArticlePicture, () => ({
 								set: {
@@ -339,7 +415,7 @@ export const actions = {
 	},
 	"delete-logs": async function (event) {
 		const currentUser = auth.getAuthToken(event.cookies);
-		const deleted = await useAwait(() => 
+		const deleted = await useAwait(() =>
 			e.delete(e.Log, (log) => ({
 				filter: e.op(log.author.id, "=", e.uuid(currentUser.id))
 			})).run(getClient())
@@ -353,7 +429,7 @@ export const actions = {
 		const form = await superValidate(event, valibot(AuthTokenSchema));
 		if (form.valid) {
 			const currentUser = auth.getAuthToken(event.cookies);
-			const deleted = await useAwait(() => 
+			const deleted = await useAwait(() =>
 				e.delete(e.Draft, (draft) => ({
 					filter: e.op(
 						e.op(draft.id, "=", e.uuid(form.data.id)),
@@ -367,5 +443,5 @@ export const actions = {
 				throw error(500, { message: "No ha sido posible eliminar borrador." });
 			}
 		}
-	}	
+	}
 };

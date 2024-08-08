@@ -91,17 +91,24 @@ export const actions = {
 		}
 
 		if (form.data["image-key"]) {
+			const image_key = form.data["image-key"];
 			const updated = await useAwait(() => {
-				const draft = e.select(e.Draft, () => ({ filter_single: { id } }));
-				return e
-					.update(e.DraftPicture, (picture) => ({
-						set: {
-							image_label: form.data["image-label"],
-							image_src: form.data["image-src"]
-						},
-						filter_single: e.op(picture.id, "=", draft.picture.id)
-					}))
-					.run(client);
+				return e.update(e.Draft, (draft) => ({
+					set: {
+						updated_at: e.update(e.DraftPicture, (picture) => ({
+							set: {
+								image_label: form.data["image-label"],
+								image_src: form.data["image-src"]
+							},
+							filter_single: e.op(picture.image_key, "=", image_key)
+						})).updated_at
+					},
+					filter_single: e.op(
+						e.op(draft.id, "=", e.uuid(id)),
+						"and",
+						e.op(draft.author.id, "=", e.uuid(currentUser.id))
+					)
+				})).run(client);
 			});
 
 			if (updated.failed) {
