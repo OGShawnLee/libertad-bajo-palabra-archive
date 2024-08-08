@@ -10,7 +10,7 @@
 	const form = superForm(data.form, {
 		validators: valibotClient(StepTwoSchema),
 		onResult({ result }) {
-			if (result.type === "success") {
+			if (result.type === "success" || result.type === "redirect") {
 				createToast({
 					data: {
 						title: "Imagen guardada",
