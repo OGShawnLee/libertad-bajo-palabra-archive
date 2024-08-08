@@ -1,6 +1,6 @@
 <script>
-	import { Button, Input, Uploader } from "@components";
-	import { StepTwoSchema } from "@schema/opinion";
+	import { Button, createToast, Input, Uploader } from "@components";
+	import { StepTwoSchema } from "@schema/article";
 	import { fileProxy, superForm } from "sveltekit-superforms";
 	import { valibotClient } from "sveltekit-superforms/adapters";
 	import { Field, Control } from "formsnap";
@@ -8,10 +8,44 @@
 	export let data;
 
 	const form = superForm(data.form, {
-		validators: valibotClient(StepTwoSchema)
+		validators: valibotClient(StepTwoSchema),
+		onResult({ result }) {
+			if (result.type === "success") {
+				createToast({
+					data: {
+						title: "Imagen guardada",
+						description: "Imagen ha sido guardada satisfactoriamente.",
+						type: "SUCCESS"
+					}
+				});
+			} else {
+				createToast({
+					data: {
+						title: "Imagen no guardada",
+						description: "Imagen no ha sido guardada, intente de nuevo más tarde.",
+						type: "ERROR"
+					}
+				});
+			}
+		}
 	});
 	const { form: input, enhance } = form;
 	const files = fileProxy(input, "image");
+
+	let is_same_picture = false;
+	$: {
+		if (data.draft?.picture) {
+			if ($input.image) {
+				is_same_picture = false;
+			} else if (data.draft.picture.image_label != $input["image-label"]) {
+				is_same_picture = false;
+			} else if (data.draft.picture.image_src != $input["image-src"]) {
+				is_same_picture = false;
+			} else { 
+				is_same_picture = true;
+			}
+		}
+	}
 </script>
 
 <svelte:head>
@@ -62,6 +96,6 @@
 		</Input.Group>
 	</Input.Root>
 	<div class="button-collection">
-		<Button.Rectangle height="h-12" main text="Guardar" type="submit" />
+		<Button.Rectangle height="h-12" main text="Guardar" type="submit" disabled={is_same_picture} />
 	</div>
 </form>
