@@ -27,38 +27,50 @@ export async function load(event) {
 				picture: e.insert(e.DraftPicture, {
 					image: article.picture.image,
 					image_label: article.picture.image_label,
-					image_src: article.picture.image_src
+					image_src: article.picture.image_src,
 				}),
 				geographic_reach: article.geographic_reach,
 				topics: article.topics,
 			});
-			return e.select(draft, () => ({
-				id: true,
-				title: true,
-				content: true,
-				column: { id: true },
-				picture: {
+			const updated = e.update(e.Article, () => ({
+				set: { draft },
+				filter_single: { id: article.id }
+			}));
+			return e.select(updated, () => ({
+				draft: {
 					id: true,
-					image_key: true,
-					image_url: true,
-					image_label: true,
-					image_src: true
-				},
-				geographic_reach: true,
-				topics: true
-			})).run(getClient());
+					title: true,
+					content: true,
+					column: { id: true },
+					picture: {
+						id: true,
+						image_key: true,
+						image_url: true,
+						image_label: true,
+						image_src: true
+					},
+					geographic_reach: true,
+					topics: true
+				}
+			}))
+			.run(getClient())
+			.then((article) => article?.draft);
 		});
 
 		if (draft.failed) {
 			throw error(500, "No ha sido posible crear borrador a partir de artículo.");
 		}
 
-		if (draft.data.column) {
-			throw redirect(303, f("/dashboard/editor/{0}/opinion/start", draft.data.column.id));
+		if (draft.data) {
+			if (draft.data.column) {
+				throw redirect(303, f("/dashboard/editor/{0}/opinion/start", draft.data.column.id));
+			}
+
+			return { draft: draft.data };
 		}
 
-		return { draft: draft.data };
-	} 
+		throw error(404, "No ha sido posible crear borrador a partir de artículo porque no existe.");
+	}
 
 	const draft = await useAwait(() =>
 		e
@@ -93,7 +105,7 @@ export async function load(event) {
 		if (draft.data.column) {
 			throw redirect(303, f("/dashboard/editor/{0}/opinion/start", draft.data.column.id));
 		}
-		
+
 		return { draft: draft.data };
 	}
 
