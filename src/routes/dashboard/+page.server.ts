@@ -293,7 +293,7 @@ export const actions = {
 
 		throw error(400, { message: "No ha sido posible actualizar opinión." });
 	},
-	async update(event) {
+	"update-article": async function (event) {
 		const form = await superValidate(event, valibot(AuthTokenSchema));
 
 		if (form.valid) {
@@ -305,102 +305,49 @@ export const actions = {
 					author_id: currentUser.id
 				});
 
-				if (isNullish(draft) || isNullish(draft.article)) return null;
+				if (
+					isNullish(draft) || isNullish(draft.article)
+					|| !draft.is_different_article && !draft.is_different_picture
+				) return null;
 
 				const { article, ...verified } = parse(ArticleUpdateSchema, draft);
-				const isSamePicture = article.picture.image_id === verified.picture.image_id;
-
-				type Action =
-					"ONLY-UPDATE-ARTICLE" |
-					"ONLY-UPDATE-PICTURE" |
-					"CREATE-PICTURE->UPDATE-ARTICLE" |
-					"UPDATE-ALL";
-
-				return client.transaction<{ action: Action, id: string } | void>(async (tx) => {
-					if (draft.is_different_article) {
-						if (!draft.is_different_picture) {
-							await e.update(e.News, () => ({
+				
+				if (draft.is_different_picture) {
+					return e.update(e.News, () => ({
+						set: {
+							title: verified.title,
+							content: verified.content,
+							text: verified.text,
+							geographic_reach: verified.geographic_reach,
+							topics: verified.topics,
+							updated_at: e.update(e.ArticlePicture, () => ({
 								set: {
-									title: verified.title,
-									content: verified.content,
-									text: verified.text,
-									geographic_reach: verified.geographic_reach,
-									topics: verified.topics,
-								},
-								filter_single: { id: article.id }
-							})).run(tx);
-							return { action: "ONLY-UPDATE-ARTICLE", id: article.id };
-						}
-
-						if (isSamePicture) {
-							await e.update(e.ArticlePicture, () => ({
-								set: {
-									image_label: verified.picture.image_label,
-									image_src: verified.picture.image_src
-								},
-								filter_single: { id: article.picture.id }
-							})).run(tx);
-							e.update(e.News, () => ({
-								set: {
-									title: verified.title,
-									content: verified.content,
-									text: verified.text,
-									geographic_reach: verified.geographic_reach,
-									topics: verified.topics
-								},
-								filter_single: { id: article.id }
-							})).run(tx);
-							return { action: "UPDATE-ALL", id: article.id };
-						}
-
-						await e.update(e.News, () => ({
-							set: {
-								title: verified.title,
-								content: verified.content,
-								text: verified.text,
-								geographic_reach: verified.geographic_reach,
-								topics: verified.topics,
-								picture: e.insert(e.ArticlePicture, {
 									image: e.select(e.Image, () => ({
 										filter_single: { id: verified.picture.image_id }
 									})),
 									image_label: verified.picture.image_label,
 									image_src: verified.picture.image_src
-								})
-							},
-							filter_single: { id: article.id },
-						})).run(tx);
-						return { action: "UPDATE-ALL", id: article.id };
-					}
-
-					if (draft.is_different_picture) {
-						if (isSamePicture) {
-							await e.update(e.ArticlePicture, () => ({
-								set: {
-									image_label: verified.picture.image_label,
-									image_src: verified.picture.image_src
 								},
 								filter_single: { id: article.picture.id }
-							})).run(tx);
-							return { action: "ONLY-UPDATE-PICTURE", id: article.id };
-						}
+							})).updated_at
+						},
+						filter_single: { id: article.id },
+					})).run(client);
+				}
 
-						await e.update(e.News, () => ({
-							set: {
-								picture: e.insert(e.ArticlePicture, {
-									image: e.select(e.Image, () => ({
-										filter_single: { id: verified.picture.image_id }
-									})),
-									image_label: verified.picture.image_label,
-									image_src: verified.picture.image_src
-								})
-							},
-							filter_single: { id: article.id }
-						})).run(tx);
-						return { action: "CREATE-PICTURE->UPDATE-ARTICLE", id: article.id };
-					}
-				})
+				return e.update(e.News, () => ({
+					set: {
+						title: verified.title,
+						content: verified.content,
+						text: verified.text,
+						geographic_reach: verified.geographic_reach,
+						topics: verified.topics
+					},
+					filter_single: { id: article.id },
+				})).run(client);
 			});
+
+			console.log(result);
 
 			if (result.failed) {
 				throw error(500, { message: "No ha sido posible actualizar noticia." });

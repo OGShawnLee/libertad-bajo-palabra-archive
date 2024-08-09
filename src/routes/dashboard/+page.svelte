@@ -147,7 +147,7 @@
 								{#if draft.is_different_article || draft.is_different_opinion  || draft.is_different_picture}
 									<form
 										class="min-w-max"
-										action="?/{draft.column ? 'update-opinion' : 'update'}"
+										action="?/{draft.column ? 'update-opinion' : 'update-article'}"
 										method="post"
 										use:enhance
 									>
