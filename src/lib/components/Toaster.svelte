@@ -18,11 +18,10 @@
 </script>
 
 <script lang="ts">
-	import Separator from "@components/Separator.svelte";
-	import { Button } from "@components/Button";
+	import { Tooltip } from "@components/Tooltip";
 	import { X } from "lucide-svelte";
 	import { flip } from "svelte/animate";
-	import { fade } from "svelte/transition";
+	import { fly } from "svelte/transition";
 	import { createToaster } from "@melt-ui/svelte";
 
 	const enumeration: Record<ToastType, string> = {
@@ -34,33 +33,42 @@
 </script>
 
 <div
-	class="fixed z-90 bottom-14 left-1/2 <sm:(transform -translate-x-1/2) flex flex-col gap-4 sm:left-14"
+	class="fixed z-90 bottom-4 left-1/2 <sm:(transform -translate-x-1/2) flex flex-col gap-2 sm:left-4"
 	use:portal
 >
 	{#each $toasts as { id, data } (id)}
 		<div
-			class="relative with-border w-xs px-4 pt-2 pb-4 bg-ground-light dark:bg-ground shadow-xl"
+			class="with-border relative w-sm p-4 flex items-center justify-between bg-milleu-light dark:bg-milleu shadow-xl"
 			{...$content(id)}
 			use:content
 			animate:flip={{ duration: 300 }}
-			transition:fade={{ duration: 150 }}
+			transition:fly={{ y: 150, duration: 300 }}
 		>
 			<div class="absolute top-0 left-0 -mt-2 -ml-2">
-				<div class="size-4 {enumeration[data.type]} rounded-full animate-pulse" />
+				<div class="size-4 {enumeration[data.type]} rounded-md animate-pulse" />
 			</div>
-			<div class="grid">
-				<div class="flex items-center justify-between">
-					<h3 class="heading heading--4" {...$title(id)} use:title>{data.title}</h3>
-					<div class="size-10" aria-hidden />
-				</div>
-				<Separator class="-mx-4 mt-2 mb-4" />
+			<div>
+				<h3 class="sr-only" {...$title(id)} use:title>
+					{data.title}
+				</h3>
 				<div {...$description(id)} use:description>
-					<p>{data.description}</p>
+					<p class="font-light text-sm text-ground dark:text-summit">{data.description}</p>
 				</div>
 			</div>
-			<div class="absolute top-2 right-2">
-				<Button.Square size="size-10" icon={X} label="Cerrar" builders={[$close(id)]} />
-			</div>
+			<Tooltip.Root>
+				<Tooltip.Trigger asChild let:builder>
+					<button
+						class="bg-transparent p-2 bg-button-light hover:(bg-button-light dark:bg-button) text-summit-light dark:text-summit"
+						{...$close(id)}
+						{...builder}
+						use:close
+						use:builder.action
+					>
+						<X size={16} />
+					</button>
+				</Tooltip.Trigger>
+				<Tooltip.Content label="Cerrar" />
+			</Tooltip.Root>
 		</div>
 	{/each}
 </div>
