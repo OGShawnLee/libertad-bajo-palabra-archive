@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { ActionResult } from "@sveltejs/kit";
 	import { Badge, Button, Dashboard, Separator, Social, Time, createToast } from "@components";
-	import { Bird, Cog, Newspaper, Play, Trash } from "lucide-svelte";
+	import { Bird, Cog, Newspaper, Play, Rabbit, Trash } from "lucide-svelte";
 	import { enhance } from "$app/forms";
 	import { slide } from "svelte/transition";
 
@@ -144,7 +144,7 @@
 						</div>
 						<div class="button-collection">
 							{#if draft.article}
-								{#if draft.is_different_article || draft.is_different_opinion  || draft.is_different_picture}
+								{#if draft.is_different_article || draft.is_different_opinion || draft.is_different_picture}
 									<form
 										class="min-w-max"
 										action="?/{draft.column ? 'update-opinion' : 'update-article'}"
@@ -201,6 +201,11 @@
 							</form>
 						</div>
 					</article>
+				{:else}
+					<div class="icon-collection text-lesser">
+						<Rabbit size={24} />
+						<span class="text-sm">No hay nada que mostrar aquí.</span>
+					</div>
 				{/each}
 			</div>
 		</Dashboard.Section>
