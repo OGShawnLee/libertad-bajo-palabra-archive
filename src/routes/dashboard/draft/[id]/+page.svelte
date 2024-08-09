@@ -51,8 +51,8 @@
 							<Button.Square
 								size="size-10"
 								icon={Settings}
-								label="Editar Artículo"
-								href="/dashboard/editor/{data.draft.id}/article/start"
+								label="Editar {data.draft.column ? "Opinión" : "Artículo"}"
+								href="/dashboard/editor/{data.draft.id}/{data.draft.column ? "opinion" : "article"}/start"
 							/>
 						</div>
 					</div>
