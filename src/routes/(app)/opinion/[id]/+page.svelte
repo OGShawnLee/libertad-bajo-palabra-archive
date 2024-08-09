@@ -1,8 +1,9 @@
 <script>
 	import { Badge, Button, Collection, Image, Text, Time } from "@components";
 	import { Bookmark, Settings, Share } from "lucide-svelte";
+	import { f } from "$lib";
 
-  export let data;
+	export let data;
 </script>
 
 <svelte:head>
@@ -28,7 +29,9 @@
 						<div>
 							<span class="text-sm">
 								Por
-								<a href="/profile/{data.opinion.author.display_name}" class="link font-medium">{data.opinion.author.name}</a>
+								<a href="/profile/{data.opinion.author.display_name}" class="link font-medium"
+									>{data.opinion.author.name}</a
+								>
 							</span>
 							<Time
 								variant="absolute"
@@ -40,12 +43,10 @@
 							<Button.Square size="size-10" icon={Bookmark} label="Añadir a Marcadores" />
 							<Button.Square size="size-10" icon={Share} label="Compartir" />
 							{#if data.currentUser && data.currentUser.id === data.opinion.author.id}
-								<Button.Square
-									size="size-10"
-									icon={Settings}
-									label="Editar Opinión"
-									href="/dashboard/editor/{data.opinion.draft?.id || data.opinion.id}/opinion/start"
-							/>
+								{@const href = data.opinion.draft
+									? f("/dashboard/editor/{0}/opinion/start", data.opinion.draft.id)
+									: f("/dashboard/editor/{0}/opinion/start?need-draft", data.opinion.id)}
+								<Button.Square size="size-10" icon={Settings} label="Editar Opinión" {href} />
 							{/if}
 						</div>
 					</div>
@@ -53,8 +54,8 @@
 				<Image.Figure picture={data.opinion.picture} />
 				<div class="px-4 sm:px-16">
 					<Text.Group>
-            {@html data.opinion.content}
-          </Text.Group>
+						{@html data.opinion.content}
+					</Text.Group>
 				</div>
 			</div>
 		</main>
