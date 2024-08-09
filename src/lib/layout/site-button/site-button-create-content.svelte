@@ -1,5 +1,5 @@
 <script>
-	import { Popover } from "bits-ui";
+	import { DropdownMenu } from "bits-ui";
 	import { Button } from "@components";
 	import { File, Folder, NotebookPen, ScrollText } from "lucide-svelte";
 	import { UserState } from "@state";
@@ -9,26 +9,26 @@
 </script>
 
 {#if $user}
-	<Popover.Root>
-		<Popover.Trigger asChild let:builder>
+	<DropdownMenu.Root>
+		<DropdownMenu.Trigger asChild let:builder>
 			<Button.Square size="size-10" icon={File} label="Crear Contenido" builders={[builder]} />
-		</Popover.Trigger>
-		<Popover.Content
-			class="popover-content"
+		</DropdownMenu.Trigger>
+		<DropdownMenu.Content
+			class="popover-content shadow-lg"
 			sideOffset={16}
 			transition={fade}
 			transitionConfig={{ duration: 150 }}
 		>
-			<a class="popover-card-option" href="/dashboard/editor/article/start">
+			<DropdownMenu.Item class="popover-card-option group" href="/dashboard/editor/article/start">
 				<div class="popover-card-option-icon-container">
 					<NotebookPen />
 				</div>
 				<div>
-					<h3 class="popover-card-option-heading">Borrador</h3>
-					<p class="popover-card-option-description">Cree un nuevo borrador de noticia.</p>
+					<div class="popover-card-option-heading">Borrador</div>
+					<div class="popover-card-option-description">Cree un nuevo borrador de noticia.</div>
 				</div>
-			</a>
-			<a class="popover-card-option" href="/dashboard/editor/column">
+			</DropdownMenu.Item>
+			<DropdownMenu.Item class="popover-card-option group" href="/dashboard/editor/column">
 				<div class="popover-card-option-icon-container">
 					<Folder />
 				</div>
@@ -38,8 +38,12 @@
 						Cree una nueva página de columna y añada articulos de opinión.
 					</p>
 				</div>
-			</a>
-			<a class="popover-card-option" href="/dashboard/editor/opinion/start">
+			</DropdownMenu.Item>
+			<DropdownMenu.Item
+				class="popover-card-option group"
+				href="/dashboard/editor/opinion/start"
+				let:builder
+			>
 				<div class="popover-card-option-icon-container">
 					<ScrollText />
 				</div>
@@ -49,22 +53,22 @@
 						Cree un nuevo artículo de opinión para alguna de sus columnas.
 					</p>
 				</div>
-			</a>
-		</Popover.Content>
-	</Popover.Root>
+			</DropdownMenu.Item>
+		</DropdownMenu.Content>
+	</DropdownMenu.Root>
 {/if}
 
 <style>
 	:global(.popover-content) {
-		--uno: "with-border z-50 p-4 grid gap-4 bg-ground-light dark:bg-ground";
+		--uno: "with-border z-50 p-4 grid bg-milleu-light dark:bg-milleu";
 	}
 
 	:global(.popover-card-option) {
-		--uno: "group p-4 flex items-center gap-4 with-border hover:(bg-milleu-light dark:bg-milleu)";
+		--uno: "p-4 flex items-center gap-4 outline-none data-[highlighted]:(bg-button-light dark:bg-button)";
 	}
 
 	:global(.popover-card-option-icon-container) {
-		--uno: "with-border button-square-12 group-focus:text-summit-light dark:group-focus:text-summit group-hover:text-summit-light dark:group-hover:text-summit";
+		--uno: "with-border button-square-12 group-data-[highlighted]:text-ground dark:group-data-[highlighted]:text-summit";
 	}
 
 	:global(.popover-card-option-heading) {
