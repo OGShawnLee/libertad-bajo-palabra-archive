@@ -1,6 +1,7 @@
 <script>
 	import { Badge, Button, Collection, Image, Text, Time } from "@components";
-	import { Bookmark, Settings, Share } from "lucide-svelte";
+	import { ButtonBookmark } from "@layout/site-button";
+	import { Settings, Share } from "lucide-svelte";
 	import { f } from "$lib";
 
 	export let data;
@@ -40,7 +41,7 @@
 							/>
 						</div>
 						<div class="button-collection">
-							<Button.Square size="size-10" icon={Bookmark} label="Añadir a Marcadores" />
+							<ButtonBookmark article_id={data.opinion.id} bind:is_bookmarked={data.opinion.is_bookmarked} />
 							<Button.Square size="size-10" icon={Share} label="Compartir" />
 							{#if data.currentUser && data.currentUser.id === data.opinion.author.id}
 								{@const href = data.opinion.draft

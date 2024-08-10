@@ -4,6 +4,9 @@ module Metrics {
       constraint exclusive;
     }
     article_count := .news_count + .opinion_count; 
+    bookmark_count := (
+      select count((select default::Bookmark filter .author.id = __source__.author.id))
+    );
     required draft_count: int32 {
       constraint min_value(0);
       default := 0;
@@ -56,6 +59,8 @@ module default {
   scalar type Topic extending enum<
     CRIME, CULTURE, ECONOMY, EDUCATION, ENTERNTAINMENT, ENVIRONMENT, HEALTH, OTHER, POLITICS, PRESS_RELEASE, SOCIETY, SCIENCE, SPORTS, TECH
   >;
+
+  global current_user_id: uuid;
 
   type Image {
     annotation description := "An image can be owned by an user, draft or article."; 
@@ -375,6 +380,12 @@ module default {
     }
     metrics := (select Metrics::Article filter .article.id = __source__.id);
 
+    is_bookmarked := (
+      select exists (
+        select Bookmark filter .article.id = __source__.id and .author.id = global current_user_id
+      )
+    );
+
     trigger delete_old_picture
     after update
     for each 
@@ -487,5 +498,19 @@ module default {
         column_count := .column_count + 1
       }
     );
+  }
+
+  type Bookmark {
+    required author: User;
+    required article: Article {
+      on target delete delete source;
+    }
+    required created_at: datetime {
+      readonly := true;
+      rewrite insert using (datetime_of_statement());
+      default := datetime_of_statement();
+    }
+
+    constraint exclusive on ((.author, .article));
   }
 }

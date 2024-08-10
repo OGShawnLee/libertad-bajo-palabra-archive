@@ -8,9 +8,7 @@ export async function load(event) {
 			filter_single: { id: event.params.id }
 		}));
 		const featured = e.select(e.News, (element) => ({
-			filter: e.op(
-				element.id, "!=", article.id
-			),
+			filter: e.op(element.id, "!=", article.id),
 			limit: 5,
 			order_by: {
 				expression: element.created_at,
@@ -28,7 +26,7 @@ export async function load(event) {
 						e.op(
 							e.op(element.id, "!=", article.id),
 							"and",
-							e.op(element.geographic_reach, "=", article.geographic_reach),
+							e.op(element.geographic_reach, "=", article.geographic_reach)
 						),
 						"and",
 						e.op(element.created_at, "<", article.created_at)
@@ -41,33 +39,37 @@ export async function load(event) {
 				direction: e.DESC
 			}
 		}));
-		return e.select({
-			article: e.select(article, () => ({
-				id: true,
-				author: {
+		const client = getClient({ current_user_id: event.locals.auth?.id });
+		return e
+			.select({
+				article: e.select(article, () => ({
 					id: true,
-					name: true,
-					display_name: true
-				},
-				draft: { id: true },
-				title: true,
-				content: true,
-				picture: {
-					id: true,
-					image_key: true,
-					image_url: true,
-					image_label: true,
-					image_src: true
-				},
-				geographic_reach: true,
-				topics: true,
-				created_at: true,
-				updated_at: true,
-			})),
-			featured: e.select(featured, ArticleShape),
-			related: e.select(related, ArticleShape)
-		}).run(getClient());
-	})
+					author: {
+						id: true,
+						name: true,
+						display_name: true
+					},
+					draft: { id: true },
+					title: true,
+					content: true,
+					picture: {
+						id: true,
+						image_key: true,
+						image_url: true,
+						image_label: true,
+						image_src: true
+					},
+					geographic_reach: true,
+					topics: true,
+					is_bookmarked: true,
+					created_at: true,
+					updated_at: true
+				})),
+				featured: e.select(featured, ArticleShape),
+				related: e.select(related, ArticleShape)
+			})
+			.run(client);
+	});
 
 	if (feed.failed) {
 		throw error(500, { message: "No ha sido posible cargar noticia." });

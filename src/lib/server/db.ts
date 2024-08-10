@@ -2,7 +2,8 @@ import e, { createClient } from "$lib/edgeql-js";
 
 let client: ReturnType<typeof createClient>;
 
-export function getClient() {
+export function getClient(globals?: { current_user_id?: string }) {
+	if (globals?.current_user_id) return createClient().withGlobals(globals); 
 	return client ? client : (client = createClient());
 }
 
