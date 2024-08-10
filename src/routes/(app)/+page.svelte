@@ -19,7 +19,7 @@
 		<header class="px-4 sm:px-0">
 			<h2 class="heading heading--2">Crimen</h2>
 		</header>
-		<div class="card-collection-gap grid sm:grid-cols-2 lg:grid-cols-4">
+		<div class="card-collection-gap grid items-start sm:grid-cols-2 lg:grid-cols-4">
 			<section class="grid gap-12">
 				<h3 class="sr-only">Internacional</h3>
 				<Card.Article size="medium" article={data.crime.international[0]} />

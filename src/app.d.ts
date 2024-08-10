@@ -2,7 +2,7 @@
 // for information about these interfaces
 import type { Icon } from "lucide-svelte";
 import type { ComponentType } from "svelte";
-import type { Article, Picture, Opinion, User } from "@interfaces";
+import type { Article, ArticlePicture, Op, ArticlePictureinion, User } from "@interfaces";
 
 declare global {
 	namespace App {
@@ -17,7 +17,7 @@ declare global {
 		[K in keyof T]: NonNullable<T[K]>
 	}
 	
-	type UIPicture = Pick<Picture, "image_label" | "image_src" | "image_url">
+	type UIPicture = Pick<ArticlePicture, "image_label" | "image_src" | "image_url">
 
 	interface UIArticle extends Pick<News, "id" | "title" | "geographic_reach" | "topics" | "created_at"> {
 		picture: UIPicture;
@@ -30,6 +30,11 @@ declare global {
 		
 	type IconProp = ComponentType<Icon>;
 	type Nullish<T> = T | null | undefined;
+
+	interface Paginated<T> {
+		data: T[];
+		complete: boolean;
+	}
 }
 
 export { };

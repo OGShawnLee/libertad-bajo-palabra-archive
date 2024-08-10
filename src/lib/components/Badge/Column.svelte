@@ -2,18 +2,23 @@
 	import type { Column } from "@interfaces";
 
 	export let asLink = false;
+	export let asSkeleton = false;
 	export let column: Pick<Column, "id" | "title"> = {
 		id: "1",
-		title: "Viernes Contemporáneo",
+		title: "Viernes Contemporáneo"
 	};
 	export let size: "xs" | "sm" = "xs";
 </script>
 
-<svelte:element
-	this={asLink ? "a" : "span"}
-	class="badge badge--column"
-	href="/column/{column.id}"
-	data-size={size}
->
-	{column.title}
-</svelte:element>
+{#if asSkeleton}
+	<div class="h-3 w-36 bg-column-light/35 dark:bg-column/35"></div>
+{:else}
+	<svelte:element
+		this={asLink ? "a" : "span"}
+		class="badge badge--column"
+		href="/column/{column.id}"
+		data-size={size}
+	>
+		{column.title}
+	</svelte:element>
+{/if}

@@ -35,7 +35,7 @@ export async function load(event) {
 					)
 				)
 			),
-			limit: 10,
+			limit: 8,
 			order_by: {
 				expression: element.created_at,
 				direction: e.DESC

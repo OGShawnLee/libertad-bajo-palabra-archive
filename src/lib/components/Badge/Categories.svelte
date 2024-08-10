@@ -3,12 +3,19 @@
 	import { GEOReachEnumeration, TopicEnumeration } from "@schema/article";
 
 	export let asLink = false;
+	export let asSkeleton = false;
 	export let size: "xs" | "sm" = "xs";
 	export let geographic_reach: Nullish<GEOReach> = "NATIONAL";
 	export let topics: Nullish<Topic[]> = ["CRIME"];
 </script>
 
-{#if geographic_reach || topics}
+{#if asSkeleton}
+	<div class="badge-categories flex-wrap gap-y-1">
+		<div class="h-3 w-10 bg-accent-light/35 dark:bg-accent/35"></div>
+		<div class="h-3 w-10 bg-marque-light/35 dark:bg-marque/35"></div>
+		<div class="h-3 w-10 bg-marque-light/35 dark:bg-marque/35"></div>
+	</div>
+{:else if geographic_reach || topics}
 	<div class="badge-categories flex-wrap gap-y-1">
 		{#if geographic_reach}
 			<span class="badge badge--reach" data-size={size}>

@@ -6,6 +6,7 @@ export { Dashboard } from "./Dashboard";
 export { Dialog } from "./Dialog";
 export { Icon } from "./Icon";
 export { Image } from "./Image";
+export { default as InfiniteScroll } from "./InfiniteScroll.svelte";
 export { Input } from "./Input";
 export { Table } from "./Table";
 export { Text } from "./Text";

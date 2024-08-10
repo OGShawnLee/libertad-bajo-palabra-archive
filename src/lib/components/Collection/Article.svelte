@@ -3,7 +3,13 @@
 
 	export let articles: UIArticle[] = [];
 	export let title = "";
-	export let variant: "column" | "landing" | "2-row-collection" | "row-collection" | "row-collection-small" | "column";
+	export let variant:
+		| "column"
+		| "landing"
+		| "2-row-collection"
+		| "row-collection"
+		| "row-collection-small"
+		| "column";
 	export let rows = 1;
 </script>
 
@@ -80,7 +86,7 @@
 				<h2 class="heading heading--2">{title}</h2>
 			{/if}
 		</header>
-		<div class="card-row-collection">
+		<div class="card-row-collection" data-infinite-wrapper>
 			{#if articles.length}
 				{#each articles as article (article.id)}
 					<Article size="medium" {article} />
@@ -94,6 +100,9 @@
 				{/each}
 			{/if}
 		</div>
+		{#if $$slots["infinite-scroll"]}
+			<slot name="infinite-scroll" />
+		{/if}
 	</section>
 {/if}
 
