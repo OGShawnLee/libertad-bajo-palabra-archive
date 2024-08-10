@@ -5,7 +5,7 @@ import { text } from "@sveltejs/kit";
 interface Endpoints {
   "/api/articles": {
     params: { offset: number },
-    data: Paginated<UIArticle>
+    data: Paginated<CardArticle>
   }
 };
 

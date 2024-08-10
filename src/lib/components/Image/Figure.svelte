@@ -1,11 +1,13 @@
 <script lang="ts">
-	export let captionless = false;
-	export let picture: Nullish<UIPicture> = {
+	const placeholder: CardPicture = {
 		image_url: "https://utfs.io/f/12fbf779-8b0f-419b-a71f-6ec6249cd7a5-5aibtm.jpeg",
 		image_label:
 			"El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso.",
 		image_src: "WEB"
-	};
+	}; 
+
+	export let captionless = false;
+	export let picture = placeholder;
 </script>
 
 {#if picture}

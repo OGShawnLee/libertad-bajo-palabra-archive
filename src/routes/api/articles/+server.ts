@@ -1,7 +1,7 @@
 import e, { ArticleShape, getClient } from "@db"
 import { useAwait } from '$lib';
 import { error } from '@sveltejs/kit'
-import { sendAPIData } from '$lib/hooks.js';
+import { sendAPIData } from '$lib/hooks';
 
 export async function GET(event) {
   const offset = event.url.searchParams.get("offset");

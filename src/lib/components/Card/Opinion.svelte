@@ -3,7 +3,7 @@
   import { Badge } from "@components/Badge";
   import { Image } from "@components/Image";
 
-	const placeholder: UIOpinion = {
+	const placeholder: CardOpinion = {
 		id: "1",
 		title:
 			"Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno el 25 de julio y otro el 25 de octubre",
@@ -13,12 +13,12 @@
 				"Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno el 25 de julio y otro el 25 de octubre",
 			image_src: "WEB"
 		},
-		author: { id: "1", name: "Luis Donaldo Ortiz García", display_name: "SnakeGuitar" },
+		author: { name: "Luis Donaldo Ortiz García", display_name: "SnakeGuitar" },
     column: { id: "1", title: "Viernes Contemporáneo" },
 		created_at: new Date("2024-07-24")
 	};
 
-	export let opinion: UIOpinion = placeholder;
+	export let opinion = placeholder;
 	export let size: "landing" | "large" | "medium" | "small";
 
 	$: opinion ??= placeholder;

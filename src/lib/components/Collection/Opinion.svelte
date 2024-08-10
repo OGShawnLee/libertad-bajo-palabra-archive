@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Opinion from "@components/Card/Opinion.svelte";
 
-	export let opinions: UIOpinion[] = [];
+	export let opinions: CardOpinion[] = [];
 	export let title = "";
 	export let variant: "column" | "landing" | "2-row-collection" | "row-collection" | "column";
 	export let rows = 1;

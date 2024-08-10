@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Article from "@components/Card/Article.svelte";
 
-	export let articles: UIArticle[] = [];
+	export let articles: CardArticle[] = [];
 	export let title = "";
 	export let variant:
 		| "column"

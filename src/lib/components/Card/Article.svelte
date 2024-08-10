@@ -3,7 +3,7 @@
 	import Time from "@components/Time.svelte";
 	import { Image } from "@components/Image";
 
-	const placeholder = {
+	const placeholder: CardArticle = {
 		id: "1",
 		title: "El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso.",
 		geographic_reach: "NATIONAL",
@@ -16,7 +16,7 @@
 		created_at: new Date("2024-07-24"),
 	}
 
-	export let article: UIArticle = placeholder;
+	export let article = placeholder;
 	export let size: "landing" | "large" | "medium" | "small";
 	
 	$: article ??= placeholder;
