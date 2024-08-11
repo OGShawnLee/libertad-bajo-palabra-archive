@@ -6,7 +6,7 @@
 	import { enhance } from "$app/forms";
 	import { f } from "$lib";
 
-  export let article_id: string;
+	export let article_id: string;
 	export let is_bookmarked: boolean;
 
 	const currentUser = UserState.getContext();
@@ -43,13 +43,12 @@
 </script>
 
 {#if $currentUser}
+	{@const BookmarkIcon = is_bookmarked ? BookmarkMinus : BookmarkPlus}
+	{@const label = is_bookmarked ? "Eliminar Marcador" : "Añadir a Marcadores"}
 	<form action="/article?/toggle-bookmark" method="post" use:enhance={handleBookmark}>
-    <input type="hidden" name="id" value={article_id}>
-		<Button.Square
-			size="size-10"
-			icon={is_bookmarked ? BookmarkMinus : BookmarkPlus}
-			label={is_bookmarked ? "Eliminar Marcador" : "Añadir a Marcadores"}
-			type="submit"
-		/>
+		<input type="hidden" name="id" value={article_id} />
+		<slot {BookmarkIcon} {label}>
+			<Button.Square size="size-10" icon={BookmarkIcon} {label} type="submit" />
+		</slot>
 	</form>
 {/if}

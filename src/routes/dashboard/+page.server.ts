@@ -93,6 +93,35 @@ export async function load(event) {
 						direction: e.DESC
 					}
 				})),
+				bookmarks: e.select(e.Bookmark, (bookmark) => ({
+					id: true,
+					article: {
+						id: true,
+						title: true,
+						topics: true,
+						geographic_reach: true,
+						created_at: true,
+						updated_at: true,
+						draft: { id: true },
+						author: { id: true, name: true, display_name: true },
+						picture: {
+							id: true,
+							image_key: true,
+							image_url: true,
+							image_label: true,
+							image_src: true
+						},
+						...e.is(e.Opinion, { 
+							column: { id: true, title: true } 
+						}),
+					},
+					created_at: true,
+					filter: e.op(bookmark.author.id, "=", e.uuid(currentUser.id)),
+					order_by: {
+						expression: bookmark.created_at,
+						direction: e.DESC
+					}
+				})),
 				logs: e.select(e.Log, (log) => ({
 					id: true,
 					action: true,
@@ -118,9 +147,7 @@ export async function load(event) {
 			.run(getClient())
 	);
 
-
 	if (res.failed) {
-		console.log(res.error);
 		throw error(500, { message: "No ha sido posible cargar dashboard." });
 	}
 
@@ -227,8 +254,8 @@ export const actions = {
 	},
 	"update-opinion": async function (event) {
 		const form = await superValidate(event, valibot(AuthTokenSchema));
-		if (form.valid === false) return fail(400, { form });
 
+		if (form.valid === false) return fail(400, { form });
 
 		const currentUser = auth.getAuthToken(event.cookies);
 		const result = await useAwait(async () => {

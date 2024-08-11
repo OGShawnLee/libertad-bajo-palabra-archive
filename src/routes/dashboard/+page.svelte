@@ -97,118 +97,146 @@
 				<Dashboard.Stat title="Opiniones" count={data.metrics.opinion_count} />
 			</section>
 		{/if}
-		<Dashboard.Section
-			width="lg:col-span-8"
-			title="Borradores"
-			subtitle="Administre y visualice sus borradores de noticia rápidamente."
-		>
-			<div class="grid gap-8">
-				{#each data.drafts as draft, i (draft.id)}
-					<article
-						class="flex flex-col gap-6 {draft.picture ? 'sm:(grid items-center grid-cols-12)' : ''}"
-						transition:slide={{ duration: 150 }}
-					>
-						{#if draft.picture}
-							<div class="w-full h-full sm:col-span-4">
-								<img
-									class="w-full h-full object-center object-cover"
-									src={draft.picture.image_url}
-									alt={draft.picture.image_label}
+		<div class="grid gap-y-8 lg:(col-span-8 gap-y-4)">
+			<Dashboard.Section
+				title="Borradores"
+				subtitle="Administre y visualice sus borradores de noticia rápidamente."
+			>
+				<div class="grid gap-8">
+					{#each data.drafts as draft, i (draft.id)}
+						<article
+							class="flex flex-col gap-6 {draft.picture
+								? 'sm:(grid items-center grid-cols-12)'
+								: ''}"
+							transition:slide={{ duration: 150 }}
+						>
+							{#if draft.picture}
+								<div class="w-full h-full sm:col-span-4">
+									<img
+										class="w-full h-full object-center object-cover"
+										src={draft.picture.image_url}
+										alt={draft.picture.image_label}
+									/>
+								</div>
+							{/if}
+							<div class="grid gap-3 {draft.picture ? 'col-span-8' : 'col-span-12'}">
+								<div class="grid gap-1.5">
+									{#if draft.column}
+										<Badge.Column column={draft.column} />
+									{:else}
+										<Badge.Categories
+											geographic_reach={draft.geographic_reach}
+											topics={draft.topics}
+										/>
+									{/if}
+									<h3 class="heading heading--4">
+										<a
+											href="/dashboard/editor/{draft.id}/{draft.column
+												? 'opinion'
+												: 'article'}/start"
+											class="link"
+										>
+											{draft.title}
+										</a>
+									</h3>
+								</div>
+								<Time
+									variant="absolute"
+									created_at={draft.created_at}
+									updated_at={draft.updated_at}
 								/>
 							</div>
-						{/if}
-						<div class="grid gap-3 {draft.picture ? 'col-span-8' : 'col-span-12'}">
-							<div class="grid gap-1.5">
-								{#if draft.column}
-									<Badge.Column column={draft.column} />
-								{:else}
-									<Badge.Categories
-										geographic_reach={draft.geographic_reach}
-										topics={draft.topics}
+							<div class="button-collection">
+								{#if draft.article}
+									{#if draft.is_different_article || draft.is_different_opinion || draft.is_different_picture}
+										<form
+											class="min-w-max"
+											action="?/{draft.column ? 'update-opinion' : 'update-article'}"
+											method="post"
+											use:enhance
+										>
+											<input type="hidden" name="id" value={draft.id} />
+											<Button.Rectangle
+												height="h-10"
+												text="Actualizar {draft.column ? 'Opinión' : 'Artículo'}"
+												type="submit"
+											/>
+										</form>
+									{/if}
+									<Button.Square
+										icon={Newspaper}
+										size="size-10"
+										label="Ver {draft.column ? 'Opinión' : 'Artículo'}"
+										href="/{draft.column ? 'opinion' : 'article'}/{draft.article.id}"
 									/>
-								{/if}
-								<h3 class="heading heading--4">
-									<a
-										href="/dashboard/editor/{draft.id}/{draft.column ? 'opinion' : 'article'}/start"
-										class="link"
-									>
-										{draft.title}
-									</a>
-								</h3>
-							</div>
-							<Time
-								variant="absolute"
-								created_at={draft.created_at}
-								updated_at={draft.updated_at}
-							/>
-						</div>
-						<div class="button-collection">
-							{#if draft.article}
-								{#if draft.is_different_article || draft.is_different_opinion || draft.is_different_picture}
-									<form
-										class="min-w-max"
-										action="?/{draft.column ? 'update-opinion' : 'update-article'}"
-										method="post"
-										use:enhance
-									>
+								{:else if draft.can_be_published_as_opinion || draft.can_be_published_as_notice}
+									<form class="min-w-max" action="?/publish" method="post" use:enhance>
 										<input type="hidden" name="id" value={draft.id} />
 										<Button.Rectangle
+											main
 											height="h-10"
-											text="Actualizar {draft.column ? 'Opinión' : 'Artículo'}"
+											text={draft.can_be_published_as_notice
+												? "Publicar Noticia"
+												: "Publicar Opinión"}
 											type="submit"
 										/>
 									</form>
 								{/if}
 								<Button.Square
-									icon={Newspaper}
+									icon={Cog}
 									size="size-10"
-									label="Ver {draft.column ? 'Opinión' : 'Artículo'}"
-									href="/{draft.column ? 'opinion' : 'article'}/{draft.article.id}"
+									label="Editar Borrador"
+									href="/dashboard/editor/{draft.id}/{draft.column ? 'opinion' : 'article'}/start"
 								/>
-							{:else if draft.can_be_published_as_opinion || draft.can_be_published_as_notice}
-								<form class="min-w-max" action="?/publish" method="post" use:enhance>
+								<Button.Square
+									icon={Play}
+									size="size-10"
+									label="Previsualizar Borrador"
+									href="/dashboard/draft/{draft.id}"
+								/>
+								<form
+									action="?/delete"
+									method="post"
+									use:enhance={() => handleDraftDelete(draft, i)}
+								>
 									<input type="hidden" name="id" value={draft.id} />
-									<Button.Rectangle
-										main
-										height="h-10"
-										text={draft.can_be_published_as_notice
-											? "Publicar Noticia"
-											: "Publicar Opinión"}
+									<Button.Square
+										icon={Trash}
+										size="size-10"
+										label="Eliminar Borrador"
 										type="submit"
 									/>
 								</form>
-							{/if}
-							<Button.Square
-								icon={Cog}
-								size="size-10"
-								label="Editar Borrador"
-								href="/dashboard/editor/{draft.id}/{draft.column ? 'opinion' : 'article'}/start"
-							/>
-							<Button.Square
-								icon={Play}
-								size="size-10"
-								label="Previsualizar Borrador"
-								href="/dashboard/draft/{draft.id}"
-							/>
-							<form action="?/delete" method="post" use:enhance={() => handleDraftDelete(draft, i)}>
-								<input type="hidden" name="id" value={draft.id} />
-								<Button.Square
-									icon={Trash}
-									size="size-10"
-									label="Eliminar Borrador"
-									type="submit"
-								/>
-							</form>
+							</div>
+						</article>
+					{:else}
+						<div class="icon-collection text-lesser">
+							<Rabbit size={24} />
+							<span class="text-sm">No hay nada que mostrar aquí.</span>
 						</div>
-					</article>
-				{:else}
-					<div class="icon-collection text-lesser">
-						<Rabbit size={24} />
-						<span class="text-sm">No hay nada que mostrar aquí.</span>
-					</div>
-				{/each}
-			</div>
-		</Dashboard.Section>
+					{/each}
+				</div>
+			</Dashboard.Section>
+			<Dashboard.Section title="Marcadores" subtitle="Mantenganse al tanto de ciertos artículos.">
+				<div class="grid gap-8">
+					{#each data.bookmarks as bookmark, i (bookmark.id)}
+						<div transition:slide={{ duration: 150 }}>
+							<Dashboard.Bookmark
+								{bookmark}
+								on:remove={() => {
+									data.bookmarks = data.bookmarks.filter((it) => it.id !== bookmark.id);
+								}}
+							/>
+						</div>
+					{:else}
+						<div class="icon-collection text-lesser">
+							<Rabbit size={24} />
+							<span class="text-sm">No hay nada que mostrar aquí.</span>
+						</div>
+					{/each}
+				</div>
+			</Dashboard.Section>
+		</div>
 		<div class="grid gap-y-8 lg:(col-span-4 gap-y-4)">
 			<Dashboard.Section title="Equipo" subtitle="Visualice los miembros de la plataforma.">
 				<div class="grid gap-8">

@@ -2,7 +2,7 @@
 // for information about these interfaces
 import type { Icon } from "lucide-svelte";
 import type { ComponentType } from "svelte";
-import type { Article, ArticlePicture, Column, Opinion } from "@interfaces";
+import type { Article, ArticlePicture, Bookmark, Column, Opinion } from "@interfaces";
 import type { AuthToken } from "@schema/user";
 
 declare global {
@@ -18,6 +18,10 @@ declare global {
 
 	interface CardArticle extends Pick<Opinion, "id" | "created_at" | "geographic_reach" | "picture" | "title" | "topics"> {
 		picture: CardPicture;
+	}
+
+	interface CardBookmark extends Pick<Bookmark, "id" | "created_at" | "article"> {
+		article: CardArticle & CardOpinion;
 	}
 
 	interface CardOpinion extends Pick<Opinion, "id" | "author" | "created_at" | "picture" | "title"> {

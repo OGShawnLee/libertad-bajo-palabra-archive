@@ -56,6 +56,10 @@ export function join(base: string, ...additional: string[]) {
 	return [base, ...additional].join(" ").trim();
 }
 
+export function isDefined<T>(data: T | null | undefined): data is T {
+	return data !== null && data !== undefined;
+}
+
 export function isNullish(data: unknown): data is null | undefined {
 	return data === null || data === undefined;
 }
