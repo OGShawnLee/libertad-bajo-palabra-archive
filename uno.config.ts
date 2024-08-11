@@ -49,7 +49,7 @@ export default defineConfig({
 		"input-group": "group grid gap-2",
 		"icon-collection": "flex items-center gap-3",
 		"icon-group": "flex items-center gap-1",
-		"card-collection-gap": "gap-y-8 gap-x-4",
+		"card-collection-gap": "gap-y-12 gap-x-4",
 		"card-row-collection":
 			"card-collection-gap grid place-items-start sm:grid-cols-2 lg:grid-cols-4",
 

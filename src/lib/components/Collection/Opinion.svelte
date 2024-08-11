@@ -8,7 +8,7 @@
 </script>
 
 {#if variant === "column"}
-	<section class="grid gap-8">
+	<section class="grid gap-9">
 		<header class="px-4 sm:px-0">
 			{#if $$slots.heading}
 				<slot name="heading" />
@@ -17,7 +17,7 @@
 			{/if}
 		</header>
 		<Opinion size="medium" opinion={opinions[0]} />
-		<div class="grid gap-8">
+		<div class="grid gap-12">
 			<Opinion size="small" opinion={opinions[1]} />
 			<Opinion size="small" opinion={opinions[2]} />
 			<Opinion size="small" opinion={opinions[3]} />

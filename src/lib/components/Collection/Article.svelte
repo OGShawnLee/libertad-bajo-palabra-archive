@@ -14,7 +14,7 @@
 </script>
 
 {#if variant === "column"}
-	<section class="grid gap-8">
+	<section class="grid gap-9">
 		<header class="px-4 sm:px-0">
 			{#if $$slots.heading}
 				<slot name="heading" />
@@ -23,7 +23,7 @@
 			{/if}
 		</header>
 		<Article size="medium" article={articles[0]} />
-		<div class="grid gap-8">
+		<div class="grid gap-12">
 			<Article size="small" article={articles[1]} />
 			<Article size="small" article={articles[2]} />
 			<Article size="small" article={articles[3]} />
