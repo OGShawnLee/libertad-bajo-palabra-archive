@@ -15,7 +15,7 @@
 	</Collection.Article>
 	<Collection.Article title="Política" variant="2-row-collection" articles={data.politics} />
 	<Collection.Opinion title="Opinión" variant="landing" opinions={data.opinions} />
-	<section class="grid gap-8">
+	<section class="grid gap-9">
 		<header class="px-4 sm:px-0">
 			<h2 class="heading heading--2">Crimen</h2>
 		</header>

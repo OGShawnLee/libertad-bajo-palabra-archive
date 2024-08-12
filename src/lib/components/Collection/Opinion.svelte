@@ -16,35 +16,39 @@
 				<h2 class="heading heading--2">{title}</h2>
 			{/if}
 		</header>
-		<Opinion size="medium" opinion={opinions[0]} />
-		<div class="grid gap-12">
-			<Opinion size="small" opinion={opinions[1]} />
-			<Opinion size="small" opinion={opinions[2]} />
-			<Opinion size="small" opinion={opinions[3]} />
-			<Opinion size="small" opinion={opinions[4]} />
+		<div class="grid gap-16">
+			<Opinion size="medium" opinion={opinions[0]} />
+			<div class="grid gap-12">
+				<Opinion size="small" opinion={opinions[1]} />
+				<Opinion size="small" opinion={opinions[2]} />
+				<Opinion size="small" opinion={opinions[3]} />
+				<Opinion size="small" opinion={opinions[4]} />
+			</div>
 		</div>
 	</section>
 {/if}
 
 {#if variant === "landing"}
-	<section class="grid gap-8">
-    <header class="px-4">
-      <h2 class="heading heading--2">{title}</h2>
-    </header>
-		<div>
-			<Opinion size="landing" opinion={opinions[0]} />
-		</div>
-		<div class="card-row-collection">
-			<Opinion size="medium" opinion={opinions[1]} />
-			<Opinion size="medium" opinion={opinions[2]} />
-			<Opinion size="medium" opinion={opinions[3]} />
-			<Opinion size="medium" opinion={opinions[4]} />
-		</div>
+	<section class="grid gap-9">
+		<header class="px-4">
+			<h2 class="heading heading--2">{title}</h2>
+		</header>
+		<grid class="grid gap-16">
+			<div>
+				<Opinion size="landing" opinion={opinions[0]} />
+			</div>
+			<div class="card-row-collection">
+				<Opinion size="medium" opinion={opinions[1]} />
+				<Opinion size="medium" opinion={opinions[2]} />
+				<Opinion size="medium" opinion={opinions[3]} />
+				<Opinion size="medium" opinion={opinions[4]} />
+			</div>
+		</grid>
 	</section>
 {/if}
 
 {#if variant === "2-row-collection"}
-	<section class="grid gap-8">
+	<section class="grid gap-9">
 		<header class="px-4 sm:px-0">
 			{#if $$slots.heading}
 				<slot name="heading" />
@@ -52,7 +56,7 @@
 				<h2 class="heading heading--2">{title}</h2>
 			{/if}
 		</header>
-		<div class="grid gap-12">
+		<div class="grid gap-16">
 			<div class="card-collection-gap grid place-items-start md:grid-cols-2">
 				<Opinion opinion={opinions[0]} size="large" />
 				<Opinion opinion={opinions[1]} size="large" />
@@ -68,7 +72,7 @@
 {/if}
 
 {#if variant === "row-collection"}
-	<section class="grid gap-8">
+	<section class="grid gap-9">
 		<header class="px-4 sm:px-0">
 			{#if $$slots.heading}
 				<slot name="heading" />

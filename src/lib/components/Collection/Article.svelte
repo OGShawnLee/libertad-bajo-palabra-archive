@@ -22,18 +22,20 @@
 				<h2 class="heading heading--2">{title}</h2>
 			{/if}
 		</header>
-		<Article size="medium" article={articles[0]} />
-		<div class="grid gap-12">
-			<Article size="small" article={articles[1]} />
-			<Article size="small" article={articles[2]} />
-			<Article size="small" article={articles[3]} />
-			<Article size="small" article={articles[4]} />
+		<div class="grid gap-18">
+			<Article size="medium" article={articles[0]} />
+			<div class="grid gap-12">
+				<Article size="small" article={articles[1]} />
+				<Article size="small" article={articles[2]} />
+				<Article size="small" article={articles[3]} />
+				<Article size="small" article={articles[4]} />
+			</div>
 		</div>
 	</section>
 {/if}
 
 {#if variant === "landing"}
-	<section class="grid gap-8">
+	<section class="grid gap-9">
 		<header class="px-4 sm:px-0">
 			{#if $$slots.heading}
 				<slot name="heading" />
@@ -41,20 +43,22 @@
 				<h2 class="heading heading--2">{title}</h2>
 			{/if}
 		</header>
-		<div>
-			<Article size="landing" article={articles[0]} />
-		</div>
-		<div class="card-row-collection">
-			<Article size="medium" article={articles[1]} />
-			<Article size="medium" article={articles[2]} />
-			<Article size="medium" article={articles[3]} />
-			<Article size="medium" article={articles[4]} />
+		<div class="grid gap-18">
+			<div>
+				<Article size="landing" article={articles[0]} />
+			</div>
+			<div class="card-row-collection">
+				<Article size="medium" article={articles[1]} />
+				<Article size="medium" article={articles[2]} />
+				<Article size="medium" article={articles[3]} />
+				<Article size="medium" article={articles[4]} />
+			</div>
 		</div>
 	</section>
 {/if}
 
 {#if variant === "2-row-collection"}
-	<section class="grid gap-8">
+	<section class="grid gap-9">
 		<header class="px-4 sm:px-0">
 			{#if $$slots.heading}
 				<slot name="heading" />
@@ -62,7 +66,7 @@
 				<h2 class="heading heading--2">{title}</h2>
 			{/if}
 		</header>
-		<div class="grid gap-12">
+		<div class="grid gap-18">
 			<div class="card-collection-gap grid place-items-start md:grid-cols-2">
 				<Article article={articles[0]} size="large" />
 				<Article article={articles[1]} size="large" />
@@ -78,7 +82,7 @@
 {/if}
 
 {#if variant === "row-collection"}
-	<section class="grid gap-8">
+	<section class="grid gap-9">
 		<header class="px-4 sm:px-0">
 			{#if $$slots.heading}
 				<slot name="heading" />
@@ -107,7 +111,7 @@
 {/if}
 
 {#if variant === "row-collection-small"}
-	<section class="grid gap-8">
+	<section class="grid gap-9">
 		<header class="px-4 sm:px-0">
 			{#if $$slots.heading}
 				<slot name="heading" />
