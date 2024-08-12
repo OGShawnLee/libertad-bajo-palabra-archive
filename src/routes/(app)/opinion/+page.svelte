@@ -133,22 +133,15 @@
 			</div>
 		</main>
 		<aside class="sm:px-16 lg:(px-0 col-span-4)">
-			<section class="grid gap-8">
-				<header class="px-4 sm:px-0">
+		<Collection.Opinion variant="column" title="Reciente">
+				<div slot="heading">
 					<h2 class="heading heading--2">
 						Más en
 						<br />
 						<span class="font-black">Viernes Contemporáneo</span>
 					</h2>
-				</header>
-				<Card.Opinion size="medium" />
-				<div class="grid gap-8">
-					<Card.Opinion size="small" />
-					<Card.Opinion size="small" />
-					<Card.Opinion size="small" />
-					<Card.Opinion size="small" />
 				</div>
-			</section>
+			</Collection.Opinion>
 		</aside>
 	</div>
 	<Collection.Opinion variant="row-collection" title="Relacionados" rows={2} />

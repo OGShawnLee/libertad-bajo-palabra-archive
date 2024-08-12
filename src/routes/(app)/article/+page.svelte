@@ -92,18 +92,7 @@
 			</div>
 		</main>
 		<aside class="sm:px-16 lg:(px-0 col-span-4)">
-			<section class="grid gap-8">
-				<header class="px-4 sm:px-0">
-					<h2 class="heading heading--2">Recomendados</h2>
-				</header>
-				<Card.Article size="medium" />
-				<div class="grid gap-8">
-					<Card.Article size="small" />
-					<Card.Article size="small" />
-					<Card.Article size="small" />
-					<Card.Article size="small" />
-				</div>
-			</section>
+			<Collection.Article title="Recientes" variant="column" />
 		</aside>
 	</div>
 	<Collection.Article variant="row-collection" title="Relacionados" rows={2} />
