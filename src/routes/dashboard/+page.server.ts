@@ -59,7 +59,7 @@ export async function load(event) {
 					id: true,
 					title: true,
 					created_at: true,
-					last_updated_at: true,
+					updated_at: true,
 					order_by: {
 						expression: column.created_at,
 						direction: e.DESC
@@ -89,7 +89,7 @@ export async function load(event) {
 					is_different_picture: true,
 					filter: e.op(draft.author.id, "=", e.uuid(currentUser.id)),
 					order_by: {
-						expression: draft.created_at,
+						expression: draft.updated_at,
 						direction: e.DESC
 					}
 				})),

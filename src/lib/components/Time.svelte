@@ -70,7 +70,7 @@
 				</time>
 			</div>
 		{/if}
-		{#if updated_at}
+		{#if updated_at && updated_at.getTime() !== created_at?.getTime()}
 			<div class="icon-group">
 				{#if !iconless}
 					<CalendarCog size="16" />

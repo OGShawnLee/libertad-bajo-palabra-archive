@@ -304,12 +304,14 @@ module default {
         or .column != .article[is Opinion].column
       )
     );
-    updated_at: datetime {
+    required updated_at: datetime {
+      rewrite insert using (datetime_of_statement());
       rewrite update using (
         std::datetime_of_statement()
         if <json>__subject__ {**} != <json>__old__ {**}
         else __old__.updated_at
-      )
+      );
+      default := datetime_of_statement();
     }
 
     trigger delete_old_picture
@@ -371,12 +373,14 @@ module default {
         len(__subject__) > 0 and len(__subject__) < 4
       );
     }
-    updated_at: datetime {
+    required updated_at: datetime {
+      rewrite insert using (datetime_of_statement());
       rewrite update using (
         std::datetime_of_statement()
         if <json>__subject__ {**} != <json>__old__ {**}
         else __old__.updated_at
       );
+      default := datetime_of_statement();
     }
     metrics := (select Metrics::Article filter .article.id = __source__.id);
 
@@ -470,15 +474,17 @@ module default {
     }
 
     last_issued_at: datetime;
-    last_updated_at: datetime {
+    required updated_at: datetime {
+      rewrite insert using (datetime_of_statement());
       rewrite update using (
         std::datetime_of_statement()
         if 
           not __specified__.last_issued_at
           or (__subject__.title != __old__.title) 
           or (__subject__.content != __old__.content)
-        else __old__.last_updated_at
+        else __old__.updated_at
       );
+      default := datetime_of_statement();
     }
     metrics := (select Metrics::Column filter .column.id = __source__.id);
 
