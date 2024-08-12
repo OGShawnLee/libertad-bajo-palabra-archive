@@ -28,7 +28,7 @@
 {#if size === "landing"}
 	<article class="grid md:grid-cols-2 items-center gap-9">
 		<Image.Figure {picture} captionless />
-		<div class="px-4 grid gap-7.5">
+		<div class="px-4 grid gap-6">
 			<div class="grid gap-3">
 				<Categories size="sm" {geographic_reach} {topics} />
 				<h3 class="heading heading--1 sm:text-2xl lg:text-3xl lg:text-4xl">
@@ -45,7 +45,7 @@
 {#if size === "large"}
 	<article class="grid gap-9">
 		<Image.Figure {picture} captionless />
-		<div class="px-4 grid gap-7.5">
+		<div class="px-4 grid gap-6">
 			<div class="grid gap-3">
 				<Categories size="xs" {geographic_reach} {topics} />
 				<h3 class="heading heading--2">
@@ -62,7 +62,7 @@
 {#if size === "medium"}
 	<article class="grid gap-9">
 		<Image.Figure {picture} captionless />
-		<div class="px-4 grid gap-7.5">
+		<div class="px-4 grid gap-6">
 			<div class="grid gap-3">
 				<Categories {geographic_reach} {topics} />
 				<h3 class="heading heading--4">
@@ -78,7 +78,7 @@
 
 {#if size === "small"}
 	<article class="grid gap-9">
-		<div class="px-4 grid gap-7.5">
+		<div class="px-4 grid gap-6">
 			<div class="grid gap-3">
 				<Categories {geographic_reach} {topics} />
 				<h3 class="heading">

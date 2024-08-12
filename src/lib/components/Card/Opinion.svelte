@@ -32,7 +32,7 @@
 		<div class="md:order-2">
 			<Image.Figure {picture} captionless />
 		</div>
-		<div class="px-4 grid gap-7.5 md:order-1">
+		<div class="px-4 grid gap-6 md:order-1">
 			<div class="grid gap-3">
 				<Badge.Column size="sm" />
 				<h3 class="heading heading--1 sm:text-2xl lg:text-3xl lg:text-4xl">
@@ -57,7 +57,7 @@
 {#if size === "large"}
 	<article class="grid gap-9">
 		<Image.Figure {picture} captionless />
-		<div class="px-4 grid gap-7.5">
+		<div class="px-4 grid gap-6">
 			<div class="grid gap-3">
 				<Badge.Column size="sm" />
 				<h3 class="heading heading--2">
@@ -74,7 +74,7 @@
 {#if size === "medium"}
 	<article class="grid gap-9">
 		<Image.Figure {picture} captionless />
-		<div class="px-4 grid gap-7.5">
+		<div class="px-4 grid gap-6">
 			<div class="grid gap-3">
 				<Badge.Column />
 				<h3 class="heading heading--4">
@@ -98,7 +98,7 @@
 
 {#if size === "small"}
 	<article class="grid gap-9">
-		<div class="px-4 grid gap-7.5">
+		<div class="px-4 grid gap-6">
 			<div class="grid gap-3">
 				<Badge.Column />
 				<h3 class="heading heading--4">
