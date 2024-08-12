@@ -38,7 +38,7 @@
 >
 	{#each $toasts as { id, data } (id)}
 		<div
-			class="with-border relative w-md p-4 flex items-center justify-between bg-milleu-light dark:bg-milleu shadow-xl"
+			class="with-border relative w-sm p-4 flex items-center justify-between bg-milleu-light dark:bg-milleu shadow-xl sm:w-md"
 			{...$content(id)}
 			use:content
 			animate:flip={{ duration: 300 }}
