@@ -14,10 +14,10 @@ export async function load(event) {
 		return {
 			form: await superValidate(
 				{
-					"image-label": data.draft.picture?.image_label,
+					"image-label": data.draft.picture?.image_label ?? data.draft.title + ".",
 					"image-url": data.draft.picture?.image_url,
 					"image-key": data.draft.picture?.image_key,
-					"image-src": data.draft.picture?.image_src
+					"image-src": data.draft.picture?.image_src ?? "WEB"
 				},
 				valibot(StepTwoSchema)
 			)
