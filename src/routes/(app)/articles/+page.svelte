@@ -6,8 +6,9 @@
 	export let data;
 
 	async function handleInfinite(event: InfiniteEvent) {
+		const last = data.rest[data.rest.length - 1];
 		const response = await useAPI("/api/articles", {
-			offset: data.rest.length + data.featured.length
+			index: last.number,
 		});
 
 		if (response.failed) return event.detail.error();

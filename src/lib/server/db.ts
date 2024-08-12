@@ -32,6 +32,7 @@ export const OpinionShape = e.shape(e.Opinion, () => ({
 }));
 export const ArticleShape = e.shape(e.News, () => ({
 	id: true,
+	number: true,
 	title: true,
 	created_at: true,
 	geographic_reach: true,

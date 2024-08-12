@@ -5,6 +5,7 @@
 
 	const placeholder: CardArticle = {
 		id: "1",
+		number: 1,
 		title: "El PRD pierde su registro a nivel nacional. 2012, el año que López Obrador dejó el PRD. 2017 el año en que AMLO los llamó, pero ellos no le hicieron caso.",
 		geographic_reach: "NATIONAL",
 		picture: {

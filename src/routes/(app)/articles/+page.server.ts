@@ -14,6 +14,7 @@ export async function load() {
       created_at: true,
       geographic_reach: true,
       topics: true,
+      number: true,
       picture: { image_label: true, image_src: true, image_url: true },
       order_by: {
         expression: news.created_at,

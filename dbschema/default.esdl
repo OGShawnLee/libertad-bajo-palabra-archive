@@ -59,6 +59,7 @@ module default {
   scalar type Topic extending enum<
     CRIME, CULTURE, ECONOMY, EDUCATION, ENTERNTAINMENT, ENVIRONMENT, HEALTH, OTHER, POLITICS, PRESS_RELEASE, SOCIETY, SCIENCE, SPORTS, TECH
   >;
+  scalar type Counter extending sequence;
 
   global current_user_id: uuid;
 
@@ -348,6 +349,9 @@ module default {
   }
 
   type Article extending Record {
+    required number: Counter {
+      constraint exclusive;
+    }
     draft: Draft {
       on target delete allow;
       constraint exclusive;

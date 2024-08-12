@@ -16,7 +16,11 @@ declare global {
 		// interface Platform {}
 	}
 
-	interface CardArticle extends Pick<Opinion, "id" | "created_at" | "geographic_reach" | "picture" | "title" | "topics"> {
+	interface CardArticle
+		extends Pick<
+			News,
+			"id" | "created_at" | "geographic_reach" | "number" | "picture" | "title" | "topics"
+		> {
 		picture: CardPicture;
 	}
 

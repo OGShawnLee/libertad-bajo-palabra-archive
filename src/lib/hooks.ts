@@ -4,7 +4,7 @@ import { text } from "@sveltejs/kit";
 
 interface Endpoints {
   "/api/articles": {
-    params: { offset: number },
+    params: { offset: number } | { index: number },
     data: Paginated<CardArticle>
   }
 };
@@ -15,11 +15,20 @@ export function useAPI<Endpoint extends keyof Endpoints>(
 ) {
   switch (endpoint) {
     case "/api/articles":
-      const { offset } = params;
       return useAwait(async () => {
-        const response = await fetch("/api/articles?offset=" + offset);
-        const text = await response.text();
-        return parse(text) as Endpoints["/api/articles"]["data"];
+        if ("index" in params) {
+          const response = await fetch("/api/articles?index=" + params.index);
+          const text = await response.text();
+          return parse(text) as Endpoints["/api/articles"]["data"];
+        }
+
+        if ("offset" in params) {
+          const response = await fetch("/api/articles?offset=" + params.offset);
+          const text = await response.text();
+          return parse(text) as Endpoints["/api/articles"]["data"];
+        }
+
+        throw new Error("Invalid params: " + JSON.stringify(params));
       })
     default:
       throw new Error("Invalid endpoint: " + endpoint);
