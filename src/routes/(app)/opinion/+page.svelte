@@ -48,7 +48,7 @@
 						image_label:
 							"Dorheny García Cayetano, qué mañosa. Tiene dos actas de nacimiento y dos cumpleaños, uno el 25 de julio y otro el 25 de octubre.",
 						image_src: "WEB",
-						image_url: "https://utfs.io/f/7ec16c2d-24b5-4d54-bea9-8049cc56011a-utk47a.jpeg"
+						image_url: "https://utfs.io/f/ce101a09-506c-483c-9b9d-fa3e2afe6b9b-v1n2p.jpeg"
 					}}
 				/>
 				<div class="px-4 sm:px-16">
