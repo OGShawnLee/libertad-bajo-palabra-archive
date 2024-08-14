@@ -17,7 +17,7 @@
 
 <article class="grid items-center gap-6 sm:grid-cols-12">
 	<img
-		class="w-full h-full object-center object-fill sm:col-span-4"
+		class="w-full h-full object-center object-fill rounded-md sm:col-span-4"
 		src={bookmark.article.picture.image_url}
 		alt={bookmark.article.picture.image_label}
 	/>

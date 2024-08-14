@@ -6,7 +6,7 @@
 
 <div class="w-full grid gap-6 animate-pulse">
   <!-- Image Skeleton -->
-  <div class="bg-button-light dark:bg-button aspect-ratio-3/2" />
+  <div class="bg-button-light dark:bg-button aspect-ratio-3/2 sm:rounded-md" />
   <div class="px-4 grid gap-6">
     <div class="grid gap-3">
       {#if variant === "Opinion"}
