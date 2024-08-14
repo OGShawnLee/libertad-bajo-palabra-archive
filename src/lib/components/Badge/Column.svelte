@@ -13,12 +13,14 @@
 {#if asSkeleton}
 	<div class="h-3 w-36 bg-column-light/35 dark:bg-column/35"></div>
 {:else}
-	<svelte:element
-		this={asLink ? "a" : "span"}
-		class="badge badge--column"
-		href="/column/{column.id}"
-		data-size={size}
-	>
-		{column.title}
-	</svelte:element>
+	<div>
+		<svelte:element
+			this={asLink ? "a" : "span"}
+			class="badge badge--column"
+			href={asLink ? (column.id === "1" ? "/column" : "/column/" + column.id) : undefined}
+			data-size={size}
+		>
+			{column.title}
+		</svelte:element>
+	</div>
 {/if}

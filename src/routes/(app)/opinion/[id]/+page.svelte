@@ -19,7 +19,7 @@
 			<div class="grid gap-16">
 				<div class="px-4 sm:px-16 grid gap-4">
 					<div class="grid gap-3">
-						<Badge.Column size="sm" column={data.opinion.column} asLink />
+						<Badge.Column asLink size="sm" column={data.opinion.column} />
 						<header>
 							<h1 class="heading heading--1">
 								{data.opinion.title}
