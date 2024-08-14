@@ -36,11 +36,11 @@ export default defineConfig({
 			"heading--3": "font-medium text-2xl",
 			"heading--4": "font-medium text-lg",
 			"heading--1-profile": "font-bold text-2xl sm:text-4xl",
-			badge: "uppercase tracking-tight font-medium data-[size=xs]:text-xs data-[size=sm]:text-sm",
+			badge: "w-fit px-2 py-1 tracking-tight font-medium data-[size=xs]:text-xs data-[size=sm]:text-sm",
 			"badge-categories": "flex gap-2",
-			"badge--column": "text-column-light dark:text-column",
-			"badge--reach": "text-accent-light dark:text-accent",
-			"badge--topic": "text-marque-light dark:text-marque",
+			"badge--column": "bg-column-light/10 dark:bg-column/10 text-column-light dark:text-column",
+			"badge--reach": "bg-accent-light/10 dark:bg-accent/10 text-accent-light dark:text-accent",
+			"badge--topic": "bg-marque-light/10 dark:bg-marque/10 text-marque-light dark:text-marque",
 
 			// LAYOUT
 			wrapper: "max-w-7xl px-4 mx-auto",
