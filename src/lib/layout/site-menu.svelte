@@ -47,7 +47,7 @@
 								on:click={() => (open = false)}
 							/>
 							<SiteMenuLink
-								href="/dashboard/editor/start"
+								href="/dashboard/editor/article/start"
 								icon={File}
 								label="Editor"
 								on:click={() => (open = false)}
