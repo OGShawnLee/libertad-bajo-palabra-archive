@@ -125,7 +125,12 @@ export async function load(event) {
 				logs: e.select(e.Log, (log) => ({
 					id: true,
 					action: true,
-					record: { id: true, title: true },
+					record: { 
+						id: true, 
+						title: true, 
+						__type__: { name: true },
+						...e.is(e.Draft, { column: { id: true } }) 
+					},
 					created_at: true,
 					filter: e.op(log.author.id, "=", e.uuid(currentUser.id)),
 					order_by: {
@@ -373,8 +378,6 @@ export const actions = {
 					filter_single: { id: article.id },
 				})).run(client);
 			});
-
-			console.log(result);
 
 			if (result.failed) {
 				throw error(500, { message: "No ha sido posible actualizar noticia." });

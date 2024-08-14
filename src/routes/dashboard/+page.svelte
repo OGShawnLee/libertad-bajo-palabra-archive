@@ -120,7 +120,7 @@
 								</div>
 							{/if}
 							<div class="grid gap-3 {draft.picture ? 'col-span-8' : 'col-span-12'}">
-								<div class="grid gap-1.5">
+								<div class="grid gap-2">
 									{#if draft.column}
 										<Badge.Column column={draft.column} />
 									{:else}
@@ -280,7 +280,7 @@
 				<div class="grid gap-4">
 					{#each data.logs as log (log.id)}
 						<div transition:slide={{ duration: 150 }}>
-							<Dashboard.Log {log} record={log.record} />
+							<Dashboard.Log {log} />
 						</div>
 					{:else}
 						<div class="icon-group text-lesser">
