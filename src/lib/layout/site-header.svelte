@@ -90,7 +90,7 @@
 </script>
 
 <header
-	class="fixed inset-x-0 z-10 bg-milleu-light dark:bg-milleu border-b border-button-light dark:border-button"
+	class="fixed inset-x-0 z-10 bg-milleu-light/95 dark:bg-milleu/95 border-b border-button-light dark:border-button backdrop-filter backdrop-blur-sm"
 	use:moveOnScrollDown={{
 		position: "top",
 		offset: 36,
