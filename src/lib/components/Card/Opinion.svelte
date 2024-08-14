@@ -28,20 +28,20 @@
 </script>
 
 {#if size === "landing"}
-	<article class="grid md:grid-cols-2 items-center gap-9">
-		<div class="md:order-2">
+<article class="grid items-center gap-8 md:(gap-4 grid-cols-2)">
+	<div class="md:order-2">
 			<Image.Figure {picture} captionless />
 		</div>
-		<div class="px-4 grid gap-6 md:order-1">
-			<div class="grid gap-3">
+		<div class="px-4 grid gap-4 md:(order-1 pr-6)">
+			<div class="card-header">
 				<Badge.Column size="sm" />
-				<h3 class="heading heading--1 sm:text-2xl lg:text-3xl lg:text-4xl">
+				<h3 class="heading heading--4 sm:(font-bold text-2xl) lg:text-3xl xl:text-4xl">
 					<a {href} class="link">
 						{title}
 					</a>
 				</h3>
 			</div>
-			<div class="grid gap-3">
+			<div class="grid gap-2">
 				<span class="text-sm">
 					<span class="text-lesser">Por</span>
 					<a href="/profile/{opinion.author.display_name}" class="link font-medium">
@@ -55,12 +55,12 @@
 {/if}
 
 {#if size === "large"}
-	<article class="grid gap-9">
+	<article class="grid gap-8">
 		<Image.Figure {picture} captionless />
-		<div class="px-4 grid gap-6">
-			<div class="grid gap-3">
+		<div class="px-4 grid gap-4">
+			<div class="card-header">
 				<Badge.Column size="sm" />
-				<h3 class="heading heading--2">
+				<h3 class="heading heading--4 sm:(font-bold text-2xl)">
 					<a {href} class="link">
 						{title}
 					</a>
@@ -72,10 +72,10 @@
 {/if}
 
 {#if size === "medium"}
-	<article class="grid gap-9">
+	<article class="grid gap-8">
 		<Image.Figure {picture} captionless />
-		<div class="px-4 grid gap-6">
-			<div class="grid gap-3">
+		<div class="px-4 grid gap-4">
+			<div class="card-header">
 				<Badge.Column />
 				<h3 class="heading heading--4">
 					<a {href} class="link">
@@ -83,7 +83,7 @@
 					</a>
 				</h3>
 			</div>
-			<div class="grid gap-3">
+			<div class="grid gap-2">
 				<span class="text-sm">
 					<span class="text-lesser">Por</span>
 					<a href="/profile/{opinion.author.display_name}" class="link font-medium">
@@ -97,9 +97,9 @@
 {/if}
 
 {#if size === "small"}
-	<article class="grid gap-9">
-		<div class="px-4 grid gap-6">
-			<div class="grid gap-3">
+	<article class="grid gap-8">
+		<div class="px-4 grid gap-4">
+			<div class="card-header">
 				<Badge.Column />
 				<h3 class="heading heading--4">
 					<a {href} class="link">
@@ -107,7 +107,7 @@
 					</a>
 				</h3>
 			</div>
-			<div class="grid gap-3">
+			<div class="grid gap-2">
 				<span class="text-sm">
 					<span class="text-lesser">Por</span>
 					<a href="/profile/{opinion.author.display_name}" class="link font-medium">
@@ -119,3 +119,9 @@
 		</div>
 	</article>
 {/if}
+
+<style>
+	.card-header {
+		--uno: "grid gap-2"
+	}
+</style>

@@ -1,5 +1,5 @@
 <script>
-	import { Badge, Button, Card, Collection, Image, Text, Time } from "@components";
+	import { Badge, Button, Collection, Image, Separator, Text, Time } from "@components";
 	import { Bookmark, Settings, Share } from "lucide-svelte";
 </script>
 
@@ -10,7 +10,7 @@
 	</title>
 </svelte:head>
 
-<div class="grid gap-24">
+<div class="grid gap-12">
 	<div class="grid gap-12 lg:grid-cols-12">
 		<main class="lg:col-span-8">
 			<div class="grid gap-16">
@@ -144,5 +144,6 @@
 			</Collection.Opinion>
 		</aside>
 	</div>
+	<Separator />
 	<Collection.Opinion variant="row-collection" title="Relacionados" rows={2} />
 </div>

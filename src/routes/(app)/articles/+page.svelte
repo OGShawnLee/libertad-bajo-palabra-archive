@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { InfiniteEvent } from "svelte-infinite-loading";
-	import { Collection, InfiniteScroll, Text } from "@components";
+	import { Collection, InfiniteScroll, Separator, Text } from "@components";
 	import { useAPI } from "$lib/hooks";
 
 	export let data;
@@ -23,10 +23,11 @@
 	<title>Avenida Principal - LBP Noticias</title>
 </svelte:head>
 
-<main class="grid gap-24">
+<main class="grid gap-12">
 	<Collection.Article variant="2-row-collection" articles={data.featured}>
 		<h1 class="heading heading--1" slot="heading">Avenida Principal</h1>
 	</Collection.Article>
+	<Separator />
 	<Collection.Article variant="row-collection" articles={data.rest}>
 		<div slot="heading">
 			<h2 class="heading heading--2">

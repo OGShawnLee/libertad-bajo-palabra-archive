@@ -1,12 +1,12 @@
 <script>
-	import { Collection, Image, Social, Text, Time } from "@components";
+	import { Collection, Image, Social, Separator, Text, Time } from "@components";
 </script>
 
 <svelte:head>
 	<title>Luis Donaldo (@SnakeGuitar) - LBP Noticias</title>
 </svelte:head>
 
-<div class="grid gap-20">
+<div class="grid gap-12">
 	<main class="px-4 sm:px-0 grid items-start gap-12 md:grid-cols-12">
 		<div class="hidden md:(grid gap-4 col-span-4) lg:col-span-3">
 			<Image.Profile />
@@ -61,6 +61,8 @@
 			</Text.Group>
 		</div>
 	</main>
+	<Separator />
 	<Collection.Article title="Artículos" variant="row-collection" />
+	<Separator />
 	<Collection.Opinion title="Opiniones" variant="row-collection" />
 </div>

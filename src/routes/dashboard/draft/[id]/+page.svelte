@@ -1,5 +1,5 @@
 <script>
-	import { Badge, Button, Card, Collection, Image, Time, Text } from "@components";
+	import { Badge, Button, Card, Collection, Image, Time, Separator, Text } from "@components";
 	import { Bookmark, Settings, Share } from "lucide-svelte";
 
 	export let data;
@@ -11,7 +11,7 @@
 	</title>
 </svelte:head>
 
-<div class="grid gap-24">
+<div class="grid gap-12">
 	<div class="grid gap-12 lg:grid-cols-12">
 		<main class="lg:col-span-8">
 			<div class="grid gap-16">
@@ -82,5 +82,6 @@
 			</section>
 		</aside>
 	</div>
+	<Separator />
 	<Collection.Article variant="row-collection" title="Relacionados" rows={2} />
 </div>

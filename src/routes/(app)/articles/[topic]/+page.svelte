@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Collection, Text } from "@components";
+  import { Collection, Separator, Text } from "@components";
 
   export let data;
 
@@ -14,10 +14,11 @@
   <title>{data.topic} - LBP Noticias</title>
 </svelte:head>
 
-<main class="grid gap-24">
+<main class="grid gap-12">
   <Collection.Article variant="2-row-collection" articles={firstRow}>
     <h1 class="heading heading--1" slot="heading">{data.topic}</h1>
   </Collection.Article>
+  <Separator />
   <Collection.Article variant="row-collection" articles={secondRow}>
     <div slot="heading">
       <h2 class="heading heading--2">

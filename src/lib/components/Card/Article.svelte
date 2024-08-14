@@ -27,12 +27,12 @@
 </script>
 
 {#if size === "landing"}
-	<article class="grid md:grid-cols-2 items-center gap-9">
+	<article class="grid items-center gap-8 md:(gap-4 grid-cols-2)">
 		<Image.Figure {picture} captionless />
-		<div class="px-4 grid gap-6">
-			<div class="grid gap-3">
+		<div class="px-4 grid gap-4 md:px-6">
+			<div class="card-header">
 				<Categories size="sm" {geographic_reach} {topics} />
-				<h3 class="heading heading--1 sm:text-2xl lg:text-3xl lg:text-4xl">
+				<h3 class="heading heading--4 sm:(font-bold text-2xl) lg:text-3xl xl:text-4xl">
 					<a {href} class="link">
 						{title}
 					</a>
@@ -44,12 +44,12 @@
 {/if}
 
 {#if size === "large"}
-	<article class="grid gap-9">
+	<article class="grid gap-8">
 		<Image.Figure {picture} captionless />
-		<div class="px-4 grid gap-6">
-			<div class="grid gap-3">
+		<div class="px-4 grid gap-4">
+			<div class="card-header">
 				<Categories size="xs" {geographic_reach} {topics} />
-				<h3 class="heading heading--2">
+				<h3 class="heading heading--4 sm:(font-bold text-2xl)">
 					<a {href} class="link">
 						{title}
 					</a>
@@ -61,10 +61,10 @@
 {/if}
 
 {#if size === "medium"}
-	<article class="grid gap-9">
+	<article class="grid gap-8">
 		<Image.Figure {picture} captionless />
-		<div class="px-4 grid gap-6">
-			<div class="grid gap-3">
+		<div class="px-4 grid gap-4">
+			<div class="card-header">
 				<Categories {geographic_reach} {topics} />
 				<h3 class="heading heading--4">
 					<a {href} class="link">
@@ -78,9 +78,9 @@
 {/if}
 
 {#if size === "small"}
-	<article class="grid gap-9">
-		<div class="px-4 grid gap-6">
-			<div class="grid gap-3">
+	<article class="grid gap-8">
+		<div class="px-4 grid gap-4">
+			<div class="card-header">
 				<Categories {geographic_reach} {topics} />
 				<h3 class="heading">
 					<a {href} class="link">
@@ -92,3 +92,9 @@
 		</div>
 	</article>
 {/if}
+
+<style>
+	.card-header {
+		--uno: "grid gap-2"
+	}
+</style>

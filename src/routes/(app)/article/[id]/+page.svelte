@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { GEOReachEnumeration } from "@schema/article";
-	import { Badge, Button, Collection, Image, Time, Text } from "@components";
+	import { Badge, Button, Collection, Image, Separator, Time, Text } from "@components";
 	import { ButtonBookmark } from "@layout/site-button";
 	import { Settings, Share } from "lucide-svelte";
 	import { f } from "$lib";
@@ -14,7 +14,7 @@
 	</title>
 </svelte:head>
 
-<div class="grid gap-24">
+<div class="grid gap-12">
 	<div class="grid gap-12 lg:grid-cols-12">
 		<main class="lg:col-span-8">
 			<div class="grid gap-16">
@@ -73,6 +73,7 @@
 			<Collection.Article variant="column" title="Reciente" articles={data.featured} />
 		</aside>
 	</div>
+	<Separator />
 	<Collection.Article variant="row-collection" articles={data.related}>
 		<div slot="heading">
 			<h2 class="heading heading--2">

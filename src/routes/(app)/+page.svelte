@@ -1,5 +1,5 @@
 <script>
-	import { Card, Collection } from "@components";
+	import { Card, Collection, Separator } from "@components";
 
 	export let data;
 </script>
@@ -8,15 +8,16 @@
 	<title>LBP Noticias</title>
 </svelte:head>
 
-<main class="grid gap-24">
+<main class="grid gap-12">
 	<h1 class="sr-only">LBP Noticias</h1>
-	<Collection.Article variant="landing" articles={data.featured}>
-		<h2 class="sr-only" slot="heading">Avenida Principal</h2>
-	</Collection.Article>
+	<Collection.Article title="Avenida Principal" variant="landing" articles={data.featured} />
+	<Separator />
 	<Collection.Article title="Política" variant="2-row-collection" articles={data.politics} />
+	<Separator />
 	<Collection.Opinion title="Opinión" variant="landing" opinions={data.opinions} />
-	<section class="grid gap-9">
-		<header class="px-4 sm:px-0">
+	<Separator />
+	<section class="grid gap-8">
+		<header class="px-4">
 			<h2 class="heading heading--2">Crimen</h2>
 		</header>
 		<div class="card-collection-gap grid items-start sm:grid-cols-2 lg:grid-cols-4">

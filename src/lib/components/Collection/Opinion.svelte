@@ -8,8 +8,8 @@
 </script>
 
 {#if variant === "column"}
-	<section class="grid gap-9">
-		<header class="px-4 sm:px-0">
+	<section class="grid gap-8">
+		<header class="px-4">
 			{#if $$slots.heading}
 				<slot name="heading" />
 			{:else}
@@ -29,11 +29,11 @@
 {/if}
 
 {#if variant === "landing"}
-	<section class="grid gap-9">
+	<section class="grid gap-8">
 		<header class="px-4">
 			<h2 class="heading heading--2">{title}</h2>
 		</header>
-		<grid class="grid gap-16">
+		<grid class="grid gap-8">
 			<div>
 				<Opinion size="landing" opinion={opinions[0]} />
 			</div>
@@ -48,8 +48,8 @@
 {/if}
 
 {#if variant === "2-row-collection"}
-	<section class="grid gap-9">
-		<header class="px-4 sm:px-0">
+	<section class="grid gap-8">
+		<header class="px-4">
 			{#if $$slots.heading}
 				<slot name="heading" />
 			{:else}
@@ -72,8 +72,8 @@
 {/if}
 
 {#if variant === "row-collection"}
-	<section class="grid gap-9">
-		<header class="px-4 sm:px-0">
+	<section class="grid gap-8">
+		<header class="px-4">
 			{#if $$slots.heading}
 				<slot name="heading" />
 			{:else}

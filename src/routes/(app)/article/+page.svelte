@@ -1,5 +1,5 @@
 <script>
-	import { Badge, Button, Card, Collection, Image, Time } from "@components";
+	import { Badge, Button, Collection, Image, Separator, Time } from "@components";
 	import { Bookmark, Settings, Share } from "lucide-svelte";
 </script>
 
@@ -95,5 +95,6 @@
 			<Collection.Article title="Recientes" variant="column" />
 		</aside>
 	</div>
+	<Separator />
 	<Collection.Article variant="row-collection" title="Relacionados" rows={2} />
 </div>

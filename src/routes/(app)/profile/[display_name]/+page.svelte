@@ -6,6 +6,7 @@
 		Dialog,
 		Image,
 		Input,
+		Separator,
 		Social,
 		Text,
 		Time,
@@ -52,7 +53,7 @@
 	<title>{data.author.name} (@{data.author.display_name}) - LBP Noticias</title>
 </svelte:head>
 
-<div class="grid gap-20">
+<div class="grid gap-12">
 	<main class="px-4 sm:px-0 grid items-start gap-12 md:grid-cols-12">
 		<div class="hidden md:(grid gap-4 col-span-4) lg:col-span-3">
 			<Image.Profile />
@@ -151,6 +152,8 @@
 			{/if}
 		</div>
 	</main>
+	<Separator />
 	<Collection.Article title="Artículos" variant="row-collection" articles={data.author.articles} />
+	<Separator />
 	<Collection.Opinion title="Opiniones" variant="row-collection" opinions={data.author.opinions} />
 </div>
