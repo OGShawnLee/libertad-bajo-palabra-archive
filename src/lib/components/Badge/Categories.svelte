@@ -18,9 +18,14 @@
 {:else if geographic_reach || topics}
 	<div class="badge-categories flex-wrap gap-y-1">
 		{#if geographic_reach}
-			<span class="badge badge--reach" data-size={size}>
+			<svelte:element
+				this={asLink ? "a" : "span"}
+				class="badge badge--reach"
+				href={asLink ? "/articles/region/" + geographic_reach.toLowerCase() : undefined}
+				data-size={size}
+			>
 				{GEOReachEnumeration[geographic_reach]}
-			</span>
+			</svelte:element>
 		{/if}
 		{#if topics}
 			{#if asLink}
