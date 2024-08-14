@@ -1,7 +1,7 @@
 <script>
 	import Editor from "$lib/editor";
 	import { Avatar } from "bits-ui";
-	import { Button, Collection, Dialog, Input, Social, Text, createToast } from "@components";
+	import { Button, Collection, Dialog, Input, Separator, Social, Text, createToast } from "@components";
 	import { Bookmark, Share } from "lucide-svelte";
 	import { ColumnSchema } from "@schema/column";
 	import { superForm } from "sveltekit-superforms";
@@ -45,7 +45,7 @@
 	</title>
 </svelte:head>
 
-<div class="grid gap-20">
+<div class="grid gap-12">
 	<div class="grid gap-12 lg:grid-cols-12">
 		<main class="lg:col-span-8">
 			<div class="grid gap-16">
@@ -139,5 +139,6 @@
 		</main>
 		<aside class="sm:px-16 lg:(px-0 col-span-4)"></aside>
 	</div>
+	<Separator />
 	<Collection.Opinion variant="row-collection" title="Entregas" opinions={data.column.opinions} />
 </div>
