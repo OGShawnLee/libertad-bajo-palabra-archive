@@ -113,7 +113,7 @@
 							{#if draft.picture}
 								<div class="w-full h-full sm:col-span-4">
 									<img
-										class="w-full h-full object-center object-cover rounded-md"
+										class="w-full aspect-ratio-3/2 sm:rounded-md sm:col-span-4"
 										src={draft.picture.image_url}
 										alt={draft.picture.image_label}
 									/>
