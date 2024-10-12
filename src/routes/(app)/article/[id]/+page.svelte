@@ -17,14 +17,17 @@
 </script>
 
 <svelte:head>
-	<title>
-		{data.article.title} - LBP Noticias
-	</title>
+	<title> {data.article.title} - LBP Noticias </title>
 	<meta name="title" content={data.article.title} />
-	<meta name="description" content={data.article.title} />
+	<meta name="image" content={data.article.picture.image_url} />
 	<meta property="og:title" content={data.article.title} />
-	<meta property="og:description" content={data.article.title} />
+	<meta property="og:description" content="Mira la noticia en LBP Noticias." />
 	<meta property="og:image" content={data.article.picture.image_url} />
+	<meta property="og:type" content="article" />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content={data.article.title} />
+	<meta name="twitter:description" content="Mira la noticia en LBP Noticias." />
+	<meta name="twitter:image" content={data.article.picture.image_url} />
 </svelte:head>
 
 <div class="grid gap-12">

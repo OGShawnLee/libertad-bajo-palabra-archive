@@ -17,7 +17,7 @@
 <link rel="preload" href={Font.GeistSemibold} as="font" type="font/woff2" crossorigin="anonymous" />
 <link rel="preload" href={Font.GeistRegular} as="font" type="font/woff2" crossorigin="anonymous" />
 
-<ModeWatcher defaultMode="dark" />
+<ModeWatcher defaultMode="system" />
 <Toaster />
 
 <slot />
