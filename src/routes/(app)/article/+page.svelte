@@ -37,8 +37,8 @@
 							/>
 						</div>
 						<div class="button-collection">
+							<Button.Rectangle height="h-10" text="Compartir" />
 							<Button.Square size="size-10" icon={Bookmark} label="Añadir a Marcadores" />
-							<Button.Square size="size-10" icon={Share} label="Compartir" />
 							<Button.Square size="size-10" icon={Settings} label="Editar Artículo" />
 						</div>
 					</div>

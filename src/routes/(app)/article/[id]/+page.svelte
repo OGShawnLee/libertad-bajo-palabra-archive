@@ -6,12 +6,25 @@
 	import { f } from "$lib";
 
 	export let data;
+
+	function handleShare() {
+		navigator.share({
+			title: data.article.title,
+			text: data.article.title,
+			url: window.location.href
+		});
+	}
 </script>
 
 <svelte:head>
 	<title>
 		{data.article.title} - LBP Noticias
 	</title>
+	<meta name="title" content={data.article.title} />
+	<meta name="description" content={data.article.title} />
+	<meta property="og:title" content={data.article.title} />
+	<meta property="og:description" content={data.article.title} />
+	<meta property="og:image" content={data.article.picture.image_url} />
 </svelte:head>
 
 <div class="grid gap-12">
@@ -47,11 +60,11 @@
 							/>
 						</div>
 						<div class="button-collection">
+							<Button.Rectangle height="h-10" text="Compartir" on:click={handleShare}/>
 							<ButtonBookmark
 								article_id={data.article.id}
 								bind:is_bookmarked={data.article.is_bookmarked}
 							/>
-							<Button.Square size="size-10" icon={Share} label="Compartir" />
 							{#if data.currentUser && data.currentUser.id === data.article.author.id}
 								{@const href = data.article.draft
 									? f("/dashboard/editor/{0}/article/start", data.article.draft.id)
