@@ -11,3 +11,4 @@ Prototypes for a digital publishing platform, from backend experiments to an edi
 | [libertad-bajo-palabra-edge](./projects/libertad-bajo-palabra-edge/) | Prototype exploring EdgeDB for the publishing app’s backend. | SvelteKit, TypeScript, EdgeDB, UnoCSS |
 | [libertad-bajo-palabra-xata](./projects/libertad-bajo-palabra-xata/) | Prototype exploring Xata as an alternative backend. | SvelteKit, TypeScript, Xata, UnoCSS |
 | [libertad-bajo-palabra-supabase](./projects/libertad-bajo-palabra-supabase/) | Prototype exploring Supabase for backend integration. | SvelteKit, TypeScript, Supabase, UnoCSS |
+| [ultima-linea](./projects/ultima-linea/) | Editorial prototype for drafting, editing, publishing, and searching articles. | SvelteKit, TypeScript, EdgeDB, Tiptap, UnoCSS |
